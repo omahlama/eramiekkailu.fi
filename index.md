@@ -14,9 +14,9 @@ Harjoitukset on maanantaisin, keskiviikkoisin ja perjantaisin:
 
 - Maanantai 18.00-19.00: Minijuniorit
 - Maanantai 19.00-21.00: Kilparyhmä ja aikuiset
-- Keskiviikko 18.00-19.30: Nuoret
+- Keskiviikko 18.00-19.45: Nuoret
 - Keskiviikko 19.30-21.00: Vanhemmat juniorit ja aikuiset
-- Perjantai 18.00-19.30: Nuoret
+- Perjantai 18.00-19.45: Nuoret
 - Perjantai 19.30-21.00: Vanhemmat juniorit ja aikuiset
 
 <div class="logos">
@@ -33,7 +33,7 @@ Minijuniori-kurssi 7-9v tytöille ja pojille pidetään maanantaisin klo 18-19. 
 
 Nuorten ja aikuisten alkeiskurssilla pidetään kahdet harjoitukset viikossa keskiviikkoisin ja perjantaisin:
 
-- 18.00-19.30: 10-15v tytöt ja pojat
+- 18.00-19.45: 10-15v tytöt ja pojat
 - 19.30-21.00: Yli 16v miehet ja naiset
 
 Alkeiskurssin hinta on nuorilta 240€ ja aikuisilta 280€. Kurssille tarvitset mukaan sisäliikuntavarusteet, miekkailuvarusteiden laina kuuluu kurssin hintaan. Alkeiskurssimaksuun sisältyy kausimaksu, eli kurssiosuuden päätyttyä treenit jatkuvat samaan aikaan samassa paikassa ilman lisämaksua toukokuun loppuun! Aikuisten alkeiskurssimaksun voi suorittaa myös liikuntaseteleillä / -kortilla. Alkeiskurssimaksun lisäksi laskutetaan Tapanilan Erä ry:n vuoden 2027 jäsenmaksu 14€.
