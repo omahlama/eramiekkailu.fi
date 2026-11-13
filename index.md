@@ -27,16 +27,16 @@ Harjoitukset on maanantaisin, keskiviikkoisin ja perjantaisin:
 
 ## Alkeiskurssit
 
-Syksyn alkeiskurssit alkavat 31.8.2026 (minijuniorit) ja 2.9.2026 (aikuiset). Kursseille osallistujat otetaan ilmoittautumisjärjestyksessä, joten toimimalla nopeasti varmistat paikan kurssilla!
+Kevään alkeiskurssit alkavat 11.1.2027 (minijuniorit) ja 13.1.2027 (nuoret ja aikuiset). Kursseille osallistujat otetaan ilmoittautumisjärjestyksessä, joten toimimalla nopeasti varmistat paikan kurssilla!
 
-Minijuniori-kurssi 7-9v tytöille ja pojille pidetään maanantaisin klo 18-19. Kerran viikossa koko syksyn jatkuva kurssi maksaa 120€.
+Minijuniori-kurssi 7-9v tytöille ja pojille pidetään maanantaisin klo 18-19. Kerran viikossa koko kevään jatkuva kurssi maksaa 120€.
 
 Nuorten ja aikuisten alkeiskurssilla pidetään kahdet harjoitukset viikossa keskiviikkoisin ja perjantaisin:
 
 - 18.00-19.30: 10-15v tytöt ja pojat
 - 19.30-21.00: Yli 16v miehet ja naiset
 
-Alkeiskurssin hinta on nuorilta 240€ ja aikuisilta 280€. Kurssille tarvitset mukaan sisäliikuntavarusteet, miekkailuvarusteiden laina kuuluu kurssin hintaan. Alkeiskurssimaksuun sisältyy kausimaksu, eli kurssiosuuden päätyttyä treenit jatkuvat samaan aikaan samassa paikassa ilman lisämaksua joulukuun loppuun! Aikuisten alkeiskurssimaksun voi suorittaa myös liikuntaseteleillä / -kortilla. Alkeiskurssimaksun lisäksi laskutetaan Tapanilan Erä ry:n vuoden 2026 jäsenmaksu 14€.
+Alkeiskurssin hinta on nuorilta 240€ ja aikuisilta 280€. Kurssille tarvitset mukaan sisäliikuntavarusteet, miekkailuvarusteiden laina kuuluu kurssin hintaan. Alkeiskurssimaksuun sisältyy kausimaksu, eli kurssiosuuden päätyttyä treenit jatkuvat samaan aikaan samassa paikassa ilman lisämaksua toukokuun loppuun! Aikuisten alkeiskurssimaksun voi suorittaa myös liikuntaseteleillä / -kortilla. Alkeiskurssimaksun lisäksi laskutetaan Tapanilan Erä ry:n vuoden 2027 jäsenmaksu 14€.
 
 Lisätiedot Olli Mahlamäki, sähköpostitse [tapera.miekkailujaosto@gmail.com](mailto:tapera.miekkailujaosto@gmail.com) tai puh 044 320 4841.
 
