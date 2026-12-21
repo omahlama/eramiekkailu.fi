@@ -1,0 +1,14 @@
+<form class="form" data-lomake="kiinnostus" data-to="{{ site.data.seura.sahkoposti }}" data-subject="Ilmoita seuraavasta alkeiskurssista"{% if site.lomakkeet.kiinnostus %} data-endpoint="{{ site.lomakkeet.kiinnostus }}"{% endif %}{% if site.prototype %} data-prototype{% endif %}>
+  <div class="field"><label for="k-email">Sähköposti</label><input id="k-email" name="Sähköposti" type="email" required autocomplete="email" placeholder="nimi@esimerkki.fi"></div>
+  <fieldset class="field">
+    <legend>Mikä ryhmä kiinnostaa?</legend>
+    <div class="chips">
+      {%- for r in site.data.kausi.ryhmat %}
+      <label><input type="checkbox" id="k-{{ r.id }}" name="Ryhmä" value="{{ r.nimi }}"> {{ r.nimi }} {{ r.ika }}</label>
+      {%- endfor %}
+    </div>
+  </fieldset>
+  <button class="btn btn-gold" type="submit">Ilmoita minulle</button>
+  <p class="note" style="margin:0">Käytämme osoitetta vain kurssitiedotteeseen.</p>
+</form>
+<div class="form-done" hidden tabindex="-1"><b>Kiitos! Saat viestin, kun ilmoittautuminen aukeaa.</b><p></p></div>

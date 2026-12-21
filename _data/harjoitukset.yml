@@ -1,0 +1,18 @@
+- paiva: Maanantai
+  vuorot:
+    - aika: 18.00–19.00
+      ryhma: Minijuniorit
+    - aika: 19.00–21.00
+      ryhma: Kilparyhmä ja aikuiset
+- paiva: Keskiviikko
+  vuorot:
+    - aika: 18.00–19.45
+      ryhma: Nuoret
+    - aika: 19.30–21.00
+      ryhma: Vanhemmat juniorit ja aikuiset
+- paiva: Perjantai
+  vuorot:
+    - aika: 18.00–19.45
+      ryhma: Nuoret
+    - aika: 19.30–21.00
+      ryhma: Vanhemmat juniorit ja aikuiset

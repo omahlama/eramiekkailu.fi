@@ -1,0 +1,1 @@
+{%- assign _wd = include.d | date: "%u" | plus: 0 | minus: 1 -%}{%- assign _n = "ma,ti,ke,to,pe,la,su" | split: "," -%}{{ _n[_wd] }} {{ include.d | date: "%-d.%-m." }}

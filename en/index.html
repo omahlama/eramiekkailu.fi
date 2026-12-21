@@ -1,0 +1,76 @@
+---
+layout: default
+navi: en
+lang: en
+otsikko: Fencing team events in Helsinki
+description: Sabre fencing for team days, bachelor and bachelorette parties and groups of friends in Tapanila, Helsinki. 1.5 hours, coach and all equipment included, €300 (VAT 0%) for 1–10 people.
+og_kuva: /img/hero.jpg
+---
+{%- assign seura = site.data.seura -%}
+{%- assign kausi = site.data.kausi -%}
+<section class="hero page-hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow">Team days · bachelor parties · friends</p>
+      <h1>Fencing team events in Helsinki</h1>
+      <p class="lead">A 90-minute introduction to sabre fencing with a club coach. By the end, <strong>everyone fences a real bout</strong>, even if they have never held a sword.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold" href="#tarjous" data-track="Tarjouspyyntö: EN hero">Request a date</a>
+      </div>
+      <ul class="facts">
+        <li>€300 (VAT 0%) for 1–10 people</li>
+        <li>1.5 hours</li>
+        <li>All equipment included</li>
+      </ul>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ '/img/kuvat/aikuinen-mies-2.jpg' | relative_url }}" alt="Fencer holding a mask" width="800" height="1200" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap split">
+    <div style="display:grid;gap:22px">
+      <div class="section-head" style="margin:0"><p class="eyebrow">The session</p><h2>From first lunge to first bout</h2><p class="muted">Approximate timing. The coach adapts it to your group.</p></div>
+      <ol class="timeline">
+        <li><span class="t">0–15 MIN</span><h3>En garde: gear and safety</h3><p class="muted">Jacket, glove and mask on, and a run-through of the safety rules.</p></li>
+        <li><span class="t">15–45 MIN</span><h3>Footwork and cuts</h3><p class="muted">On-guard position, moving on the piste, the lunge and your first cuts with a partner.</p></li>
+        <li><span class="t">45–60 MIN</span><h3>Parries</h3><p class="muted">How to block an attack and hit back straight away.</p></li>
+        <li><span class="t">60–90 MIN</span><h3>Allez! Bouts</h3><p class="muted">Everyone fences at least one bout. Add a mini tournament if you like.</p></li>
+      </ol>
+    </div>
+    <div style="display:grid;gap:20px;align-content:start">
+      <div class="panel" style="display:grid;gap:14px">
+        <h3>Included</h3>
+        <ul class="checklist"><li>Coach for the whole session</li><li>All fencing gear: mask, jacket, glove and sabre</li><li>The fencing hall in Tapanila, Helsinki</li></ul>
+        <p class="price">€300<small>VAT 0% · 1–10 people</small></p>
+      </div>
+      <div class="panel" style="display:grid;gap:14px">
+        <h3>Bring</h3>
+        <ul class="checklist"><li>Indoor sports clothes, trousers at least knee length</li><li>Indoor sports shoes</li><li>A water bottle</li></ul>
+        <p class="muted">{{ seura.paikka }}, {{ seura.osoite }} · <a href="{{ seura.kartta }}" rel="noopener">map</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section band-blue" id="tarjous" style="scroll-margin-top:70px">
+  <div class="wrap split">
+    <div class="section-head" style="margin:0">
+      <p class="eyebrow">Request a date</p>
+      <h2>Tell us about your group</h2>
+      <p class="lead">Group size and a few dates that suit you are enough to get started. Groups over 10 people are welcome to ask.</p>
+    </div>
+    <div class="panel" style="color:var(--ink)">{% include lomake-yritys.html en=true %}</div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap" style="display:grid;gap:16px;max-width:820px;margin-inline:auto">
+    <p class="eyebrow">Want to keep fencing?</p>
+    <h2>Beginner courses</h2>
+    <p class="lead muted">The club runs beginner courses every autumn and spring for children (7–9), young people (10–15) and adults (16+). Course pages are in Finnish, but questions in English are welcome at <a href="mailto:{{ seura.sahkoposti }}">{{ seura.sahkoposti }}</a>.</p>
+    <div class="btn-row"><a class="btn btn-blue" href="{{ '/alkeiskurssit/' | relative_url }}">Beginner courses (in Finnish)</a></div>
+  </div>
+</section>

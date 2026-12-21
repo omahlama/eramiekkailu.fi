@@ -2,13 +2,29 @@ port: 4000
 host: 0.0.0.0
 safe: false
 
-
 ### site serving configuration ###
-exclude: [CNAME, README.md, .gitignore]
+exclude: [CNAME, README.md, .gitignore, Gemfile, Gemfile.lock, scripts, docs, vendor, _config.prototype.yml]
 permalink: / ## disables post output
-timezone: null
+timezone: Europe/Helsinki
 lsi: false
 markdown: kramdown
 highlighter: rouge
 
+url: https://eramiekkailu.fi
 baseurl:
+
+# Prototyyppitila: näyttää prototyyppipalkin ja tilanvaihtimen, poistaa
+# seurantakoodit ja myClub-upotuksen. Päälle: --config _config.yml,_config.prototype.yml
+prototype: false
+
+# Analytiikka. Täytä joko plausible_domain tai ga4 (tai molemmat).
+analytics:
+  plausible_domain:
+  ga4:
+  fb_pixel: "1819297051630934"
+
+# Lomakkeiden vastaanotto (esim. Formspree-osoite). Tyhjänä lomake avaa
+# valmiiksi täytetyn sähköpostiviestin.
+lomakkeet:
+  yritys:
+  kiinnostus:

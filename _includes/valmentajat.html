@@ -1,0 +1,12 @@
+<div class="coaches">
+  {%- for v in site.data.valmentajat %}
+  <div class="coach">
+    <img src="{{ v.kuva | relative_url }}" alt="{{ v.nimi }}" loading="lazy" width="84" height="84">
+    <div>
+      <h3>{{ v.nimi }}</h3>
+      <p class="role">{{ v.rooli }}</p>
+      <p>{{ v.teksti }}</p>
+    </div>
+  </div>
+  {%- endfor %}
+</div>

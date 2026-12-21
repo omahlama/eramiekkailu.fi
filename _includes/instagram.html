@@ -1,0 +1,29 @@
+{%- comment -%}
+  Parametrit: tag (valinnainen hashtag ilman #), maara (oletus 6), cols (6 tai 4)
+  Jos tagilla löytyy liian vähän julkaisuja, täytetään uusimmilla.
+{%- endcomment -%}
+{%- assign ig = site.data.instagram -%}
+{%- assign maara = include.maara | default: 6 -%}
+{%- assign kaikki = ig.posts | sort: "timestamp" | reverse -%}
+{%- if include.tag -%}
+  {%- assign tagatut = "" | split: "" -%}
+  {%- assign muut = "" | split: "" -%}
+  {%- for p in kaikki -%}
+    {%- if p.tags contains include.tag -%}{%- assign tagatut = tagatut | push: p -%}{%- else -%}{%- assign muut = muut | push: p -%}{%- endif -%}
+  {%- endfor -%}
+  {%- assign valitut = tagatut | concat: muut -%}
+{%- else -%}
+  {%- assign valitut = kaikki -%}
+{%- endif -%}
+<div class="insta-grid{% if include.cols == 4 %} cols-4{% endif %}">
+  {%- for p in valitut limit: maara %}
+  <a class="insta-post" href="{{ p.permalink }}" rel="noopener" data-track="Instagram-julkaisu">
+    <img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: 'Instagram-julkaisu' | escape }}" loading="lazy" width="400" height="400">
+    {%- if p.type == "VIDEO" %}<span class="kind">Video</span>{% elsif p.type == "CAROUSEL_ALBUM" %}<span class="kind">Albumi</span>{% endif %}
+    <span class="cap">{{ p.caption | strip_newlines | truncate: 120 }}</span>
+  </a>
+  {%- endfor %}
+</div>
+{%- if ig.source == "placeholder" %}
+<p class="note"><span class="proto-label">Esimerkki</span> Julkaisut ovat esimerkkidataa. Käytössä ne haetaan Instagramista automaattisesti kerran päivässä.</p>
+{%- endif %}

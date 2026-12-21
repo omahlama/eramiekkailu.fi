@@ -1,83 +1,43 @@
+{%- assign kausi = site.data.kausi -%}
+{%- assign seura = site.data.seura -%}
+{%- capture alku -%}{% include pvm.html d=kausi.ryhmat.first.alkaa %}{%- endcapture -%}
+{%- capture oletuskuvaus -%}Haluatko miekkailijaksi? Minijuniorien (7–9 v), nuorten (10–15 v) ja aikuisten (16+ v) alkeiskurssit alkavat Tapanilassa {{ alku | strip }}{{ kausi.ryhmat[0].alkaa | date: "%Y" }}. Varusteet lainataan. Ilmoittaudu heti!{%- endcapture -%}
+{%- assign kuvaus = page.description | default: oletuskuvaus -%}
 <!DOCTYPE html>
-<html>
+<html lang="{{ page.lang | default: 'fi' }}">
     <head>
         <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge,chrome=1">
-        <title>Tapanilan Erä, miekkailujaosto</title>
-        <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta property="og:title" content="Tapanilan Erä miekkailujaosto - miekkailuseura pohjois-Helsingissä">
-        <meta property="og:image" content="https://eramiekkailu.fi/img/hero.jpg">
-        <meta property="og:url" content="https://eramiekkailu.fi/">
-        <meta property="og:site_name" content="Tapanilan Erä, miekkailujaosto"/>
-        <meta property="og:type" content="website"/>
-        <meta property="og:description" content="Haluatko miekkailijaksi? Minijuniorien (7-9v), nuorten (10-15v) ja aikuisten (yli 16v-) kurssit alkavat Tapanilassa tammikuun alussa 2026. Ilmoittaudu heti!">
-        <meta name="description" content="Haluatko miekkailijaksi? Minijuniorien (7-9v), nuorten (10-15v) ja aikuisten (yli 16v-) kurssit alkavat Tapanilassa tammikuun alussa 2026. Ilmoittaudu heti!">
-
-        <!-- Favicon -->
-        <link rel="apple-touch-icon-precomposed" sizes="57x57" href="/img/favico/apple-touch-icon-57x57.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="114x114" href="/img/favico/apple-touch-icon-114x114.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="72x72" href="/img/favico/apple-touch-icon-72x72.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="144x144" href="/img/favico/apple-touch-icon-144x144.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="60x60" href="/img/favico/apple-touch-icon-60x60.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="120x120" href="/img/favico/apple-touch-icon-120x120.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="76x76" href="/img/favico/apple-touch-icon-76x76.png" />
-        <link rel="apple-touch-icon-precomposed" sizes="152x152" href="/img/favico/apple-touch-icon-152x152.png" />
-        <link rel="icon" type="image/png" href="/img/favico/favicon-196x196.png" sizes="196x196" />
-        <link rel="icon" type="image/png" href="/img/favico/favicon-96x96.png" sizes="96x96" />
-        <link rel="icon" type="image/png" href="/img/favico/favicon-32x32.png" sizes="32x32" />
-        <link rel="icon" type="image/png" href="/img/favico/favicon-16x16.png" sizes="16x16" />
-        <link rel="icon" type="image/png" href="/img/favico/favicon-128.png" sizes="128x128" />
-        <link rel="canonical" href="{{ site.url }}{{page.url}}" />
-        <meta name="application-name" content="Tapanilan Erä, miekkailujaosto"/>
-        <meta name="msapplication-TileColor" content="#FFFFFF" />
-        <meta name="msapplication-TileImage" content="/img/favico/mstile-144x144.png" />
-        <meta name="msapplication-square70x70logo" content="/img/favico/mstile-70x70.png" />
-        <meta name="msapplication-square150x150logo" content="/img/favico/mstile-150x150.png" />
-        <meta name="msapplication-wide310x150logo" content="/img/favico/mstile-310x150.png" />
-        <meta name="msapplication-square310x310logo" content="/img/favico/mstile-310x310.png" />
-
+        <title>{% if page.otsikko %}{{ page.otsikko }} · {% endif %}Tapanilan Erä miekkailu</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+        <meta name="description" content="{{ kuvaus | strip }}">
+        <meta property="og:title" content="{% if page.otsikko %}{{ page.otsikko }} · {% endif %}Tapanilan Erä miekkailu">
+        <meta property="og:description" content="{{ kuvaus | strip }}">
+        <meta property="og:image" content="{{ site.url }}{{ page.og_kuva | default: '/img/kuvat/aikuinen-nainen-2.jpg' }}">
+        <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+        <meta property="og:site_name" content="Tapanilan Erä, miekkailujaosto">
+        <meta property="og:type" content="website">
+        <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+        <link rel="icon" type="image/png" href="{{ '/img/favico/favicon-32x32.png' | relative_url }}" sizes="32x32">
+        <link rel="icon" type="image/png" href="{{ '/img/favico/favicon-196x196.png' | relative_url }}" sizes="196x196">
+        <link rel="apple-touch-icon" href="{{ '/img/favico/apple-touch-icon-152x152.png' | relative_url }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,400..900;1,62..125,700..900&family=Figtree:wght@400;500;600;700&display=swap">
         <style>
         {% include main.css %}
         </style>
-        <script>
-          (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
-          (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
-          m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
-          })(window,document,'script','//www.google-analytics.com/analytics.js','ga');
-
-          ga('create', 'UA-71318666-1', 'auto');
-          ga('send', 'pageview');
-
-        </script>
-        <!-- Facebook Pixel Code -->
-        <script>
-        !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;
-        n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,
-        document,'script','//connect.facebook.net/en_US/fbevents.js');
-
-        fbq('init', '1819297051630934');
-        fbq('track', "PageView");</script>
-        <noscript><img height="1" width="1" style="display:none"
-        src="https://www.facebook.com/tr?id=1819297051630934&ev=PageView&noscript=1"
-        /></noscript>
-        <!-- End Facebook Pixel Code -->
+        {% include analytics.html %}
     </head>
-    <body>
-      <div id="main">
-        <div id="navi">
-            <div id="navi-items">
-                <a href="{{ site.url }}/" {% if page.navi == 'frontpage' %}class='active'{% endif %}>Etusivu</a>
-                <a href="{{ site.url }}/salisaannot/" {% if page.navi == 'salisaannot' %}class='active'{% endif %}>Salisäännöt</a>
-                <a href="{{ site.url }}/omat-varusteet/" {% if page.navi == 'omat-varusteet' %}class='active'{% endif %}>Omat varusteet</a>
-                <a href="{{ site.url }}/kauden-miekkailijat/" {% if page.navi == 'kauden-miekkailijat' %}class='active'{% endif %}>Kauden miekkailijat</a>
-                <a href="{{ site.url }}/kilpaileminen/" {% if page.navi == 'kilpaileminen' %}class='active'{% endif %}>Kilpaileminen</a>
-            </div>
-        </div>
-        <div id="container">
+    <body class="{% unless kausi.ilmoittautuminen_auki %}ilmo-kiinni{% endunless %}{% if page.sticky_cta %} has-sticky{% endif %}">
+        {% if site.prototype %}{% include proto-bar.html %}{% endif %}
+        {% include header.html %}
+        <main id="sisalto">
         {{ content }}
-        </div>
-        <script src="{{ site.url }}/js/era.js"></script>
+        </main>
+        {% include footer.html %}
+        {% if page.sticky_cta %}{% include sticky-cta.html %}{% endif %}
+        <script>
+        {% include era.js %}
+        </script>
     </body>
 </html>

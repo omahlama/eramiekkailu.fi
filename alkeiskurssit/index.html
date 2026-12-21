@@ -1,0 +1,132 @@
+---
+layout: default
+navi: alkeiskurssit
+otsikko: Alkeiskurssit
+sticky_cta: true
+---
+{%- assign kausi = site.data.kausi -%}
+{%- assign toka = kausi.ryhmat[1] -%}
+{%- assign seura = site.data.seura -%}
+<section class="hero page-hero">
+  <div class="wrap">
+    <div class="hero-text">
+      <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>Ilmoittautuminen auki</p>
+      <p class="eyebrow vain-kiinni"><span class="lamp lamp-red" aria-hidden="true"></span>Ilmoittautuminen kiinni</p>
+      <h1>{{ kausi.nimi_genetiivi | capitalize }} alkeiskurssit</h1>
+      <p class="lead vain-auki">Minijuniorit aloittavat <strong>{% include pvm.html d=kausi.ryhmat.first.alkaa %}</strong>, nuoret ja aikuiset <strong>{% include pvm.html d=toka.alkaa %}</strong> Kurssille otetaan ilmoittautumisjärjestyksessä, joten nopeimmat saavat paikan.</p>
+      <p class="lead vain-kiinni">{{ kausi.seuraava }} Jätä sähköpostisi alla, niin saat tiedon ensimmäisten joukossa.</p>
+      <div class="btn-row">
+        <a class="btn btn-gold vain-auki" href="#ilmoittaudu" data-track="Ilmoittaudu: kurssisivun hero">Siirry ilmoittautumiseen</a>
+        <a class="btn btn-gold vain-kiinni" href="#ilmoittaudu" data-track="Kiinnostus: kurssisivun hero">Ilmoita minulle</a>
+      </div>
+      <ul class="facts">
+        <li>{{ seura.paikka }}, {{ seura.osoite }}</li>
+      </ul>
+    </div>
+    <div class="hero-photo">
+      <img src="{{ '/img/kuvat/nuori-poika.jpg' | relative_url }}" alt="Nuori miekkailija säilä ja maski käsissä" width="800" height="1200" fetchpriority="high">
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    {%- for r in kausi.ryhmat %}
+    <article class="course" id="{{ r.id }}">
+      <div class="course-photo"><img src="{{ r.kuva | relative_url }}" alt="{{ r.kuva_alt }}" loading="lazy" width="400" height="440"></div>
+      <div class="course-body">
+        <p class="eyebrow">{{ r.ika }} · {{ r.kenelle }}</p>
+        <h2>{{ r.nimi }}</h2>
+        <p>{{ r.kuvaus }}</p>
+        <dl class="course-table">
+          <div><dt>Harjoitukset</dt><dd>{% for a in r.ajat %}{{ a }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+          <div><dt>Alkaa</dt><dd>{% include pvm.html d=r.alkaa %}{{ r.alkaa | date: "%Y" }}</dd></div>
+          <div><dt>Hinta</dt><dd>{{ r.hinta }} €{% if r.liikuntaseteli %}<br><span class="muted" style="font-weight:500">liikuntasetelit käyvät</span>{% endif %}</dd></div>
+        </dl>
+        <ul class="checklist">
+          <li>Kurssi ja kausimaksu {{ kausi.jatkuu_asti }}</li>
+          <li>Miekkailuvarusteiden laina</li>
+          <li>{{ r.kertaa_viikossa }} {% if r.kertaa_viikossa == 1 %}harjoitus{% else %}harjoitusta{% endif %} viikossa koko kevään</li>
+        </ul>
+        <div class="btn-row">
+          <a class="btn btn-gold vain-auki" href="#ilmoittaudu" data-track="Ilmoittaudu: {{ r.nimi }}">Ilmoittaudu: {{ r.nimi | downcase }}</a>
+        </div>
+      </div>
+    </article>
+    {%- endfor %}
+    <p class="muted" style="margin-top:20px">Kurssimaksun lisäksi laskutetaan Tapanilan Erä ry:n vuoden {{ kausi.jasenmaksu_vuosi }} jäsenmaksu {{ kausi.jasenmaksu }} €.</p>
+  </div>
+</section>
+
+<section class="section register" id="ilmoittaudu" style="padding-top:0">
+  <div class="wrap split">
+    <div class="vain-auki" style="display:grid;gap:22px">
+      <div class="section-head" style="margin:0">
+        <p class="eyebrow">Ilmoittautuminen</p>
+        <h2>Näin ilmoittaudut</h2>
+      </div>
+      <ol class="howto">
+        <li><div><strong>Valitse ryhmä lomakkeelta</strong>Ilmoittautuminen tehdään seuran myClub-järjestelmässä.</div></li>
+        <li><div><strong>Täytä tiedot</strong>Nimi, syntymäaika, osoite, sähköposti ja puhelinnumero (alaikäisiltä myös huoltajan).</div></li>
+        <li><div><strong>Maksa lasku</strong>Saat laskun kurssimaksusta ja jäsenmaksusta. Aikuisten maksun voi maksaa myös liikuntaseteleillä.</div></li>
+        <li><div><strong>Tule ensimmäiseen treeniin</strong>{{ seura.paikka }}, {{ seura.osoite }}. Mukaan sisäliikuntavarusteet ja juomapullo.</div></li>
+      </ol>
+      <p class="muted">Kysyttävää? {{ seura.yhteyshenkilo }}, <a href="mailto:{{ seura.sahkoposti }}">{{ seura.sahkoposti }}</a>, {{ seura.puhelin }}.</p>
+    </div>
+    <div class="panel vain-auki">
+      {%- if site.prototype %}
+      <p style="margin-bottom:14px"><span class="proto-label">Esimerkki</span> Oikealla sivulla tässä on myClub-ilmoittautumislomake.</p>
+      <div class="myclub-mock">
+        {%- for r in kausi.ryhmat %}
+        <div class="row"><div><b>Miekkailun alkeisryhmä {{ r.ika | remove: ' v' }}v {{ kausi.nimi | downcase }}</b><span>{% include pvm.html d=r.alkaa %} · {{ r.ajat[0] | split: ' ' | last }}</span></div><a class="btn btn-gold" href="{{ kausi.myclub_embed }}" rel="noopener" data-track="Ilmoittaudu: myClub {{ r.nimi }}">Ilmoittaudu</a></div>
+        {%- endfor %}
+      </div>
+      {%- else %}
+      <div class="myclub-embed" data-url="{{ kausi.myclub_embed }}"></div>
+      <script>(function(d, s, id) { var js, mjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.async = true; js.src = "https://d2ubdm6yoox6gh.cloudfront.net/assets/myclub-embed.js"; mjs.parentNode.insertBefore(js, mjs); }(document, 'script', 'myclub-embed-js'));</script>
+      {%- endif %}
+      <p class="note">Lomake ei näy? <a href="{{ kausi.myclub_embed }}" rel="noopener">Avaa ilmoittautuminen myClubissa</a>.</p>
+    </div>
+
+    <div class="vain-kiinni" style="display:grid;gap:16px">
+      <div class="section-head" style="margin:0">
+        <p class="eyebrow">Seuraava kurssi</p>
+        <h2>Haluatko tiedon, kun ilmoittautuminen aukeaa?</h2>
+      </div>
+      <p class="muted">{{ kausi.seuraava }} Lähetämme yhden viestin, kun ilmoittautuminen aukeaa. Kurssit täyttyvät usein nopeasti.</p>
+    </div>
+    <div class="panel vain-kiinni">
+      {% include lomake-kiinnostus.html %}
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Kurssin jälkeen</p>
+      <h2>Ensimmäisestä treenistä otteluun</h2>
+    </div>
+    {% include polku.html %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap split">
+    <div class="section-head">
+      <p class="eyebrow">Usein kysyttyä</p>
+      <h2>Kysymyksiä kurssista</h2>
+    </div>
+    {% include ukk-alkeis.html %}
+  </div>
+</section>
+
+<section class="section" style="padding-top:0">
+  <div class="wrap">
+    <div class="insta-head">
+      <div class="section-head" style="margin:0"><p class="eyebrow">Instagram #eraalkeet</p><h2>Alkeiskursseilta</h2></div>
+      <a class="btn btn-ghost" href="{{ seura.instagram }}" rel="noopener">Seuraa Instagramissa</a>
+    </div>
+    {% include instagram.html tag="eraalkeet" maara=4 cols=4 %}
+  </div>
+</section>

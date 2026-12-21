@@ -1,0 +1,69 @@
+# ESIMERKKIDATA. scripts/instagram-sync.mjs korvaa tämän tiedoston
+# Instagramin oikeilla julkaisuilla (ks. docs/instagram.md).
+updated: 2026-12-21T12:00:00Z
+source: placeholder
+posts:
+  - id: esim-1
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/minijuniori.jpg
+    alt: Minijuniori miekkailupuvussa
+    caption: "Kevään minijunioreiden kurssi alkaa 11.1.! Mukaan mahtuu vielä 7–9-vuotiaita. #eraalkeet"
+    timestamp: 2026-12-18T16:00:00Z
+    type: IMAGE
+    tags: [eraalkeet]
+  - id: esim-2
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/hero.jpg
+    alt: Kaksi säilämiekkailijaa ottelussa
+    caption: "Syyskauden päättäjäiskisoissa nähtiin tiukkoja otteluita. Kiitos kaikille osallistujille! #erakisat"
+    timestamp: 2026-12-12T18:00:00Z
+    type: IMAGE
+    tags: [erakisat]
+  - id: esim-3
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/aikuinen-nainen.jpg
+    alt: Aikuinen miekkailija maski kainalossa
+    caption: "Aikuisten alkeiskurssille ei tarvita urheilutaustaa. Ilmoittautuminen on auki! #eraalkeet"
+    timestamp: 2026-12-05T17:00:00Z
+    type: IMAGE
+    tags: [eraalkeet]
+  - id: esim-4
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/aikuinen-mies-2.jpg
+    alt: Miekkailija sähkötakissa
+    caption: "Pikkujoulukauden virkistyspäivä salilla: 10 aloittelijaa ja jokainen pääsi otteluun. #erayritys"
+    timestamp: 2026-11-28T15:00:00Z
+    type: IMAGE
+    tags: [erayritys]
+  - id: esim-5
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/nuori-poika.jpg
+    alt: Nuori miekkailija säilä kädessä
+    caption: "Syyskisojen U11-sarjan mitalistit. Hienoa taistelua! #erakisat"
+    timestamp: 2026-11-20T15:00:00Z
+    type: CAROUSEL_ALBUM
+    tags: [erakisat]
+  - id: esim-6
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/aikuinen-nainen-2.jpg
+    alt: Hymyilevä miekkailija säilä kädessä
+    caption: "Polttariporukka kokeili säilää. Morsian voitti finaalin 5–3! #erayritys"
+    timestamp: 2026-11-08T14:00:00Z
+    type: VIDEO
+    tags: [erayritys]
+  - id: esim-7
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/nuori-tytto.jpg
+    alt: Nuori miekkailija maski kädessä
+    caption: "Kuvauspäivä salilla! Kiitos kaikille jotka pääsivät mukaan."
+    timestamp: 2026-10-30T16:00:00Z
+    type: IMAGE
+    tags: []
+  - id: esim-8
+    permalink: https://www.instagram.com/tapanilanerafencing/
+    image: /img/kuvat/aikuinen-mies.jpg
+    alt: Miekkailija maski kädessä
+    caption: "Aikuisten ryhmässä treenaa kuntoilijoita ja kilpamiekkailijoita yhdessä."
+    timestamp: 2026-10-22T18:00:00Z
+    type: IMAGE
+    tags: []

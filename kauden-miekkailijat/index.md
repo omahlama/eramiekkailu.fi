@@ -1,7 +1,7 @@
 ---
-layout: default
-title: Tapanilan Erä miekkailujaosto
-navi: kauden-miekkailijat
+layout: page
+navi: jasenille
+otsikko: Kauden miekkailijat
 ---
 
 # Kauden miekkailija
@@ -21,6 +21,8 @@ Mats Wikström oli Erän pitkäaikainen kalpavalmentaja. Hän kasvatti jaoston h
 Timo Sarpola oli jaoston erittäin pitkäaikainen jäsen, hän aloitti miekkailun Erällä jo ennen Mikan liittymistä seuraan. Timo miekkaili kalvalla ja säilällä ja on voittanut useita joukkuesuomenmestaruuksia. Lisäksi hän on toiminut lukemattomissa valmennus- ja vapaaehtoistehtävissä vuosien aikaana. Sarpola Sword jaetaan aikuismiekkailijalle.
 
 ## Palkitut
+
+<div class="table-scroll" markdown="1">
 
 {:.trophy-table}
 | | Mika Roman Trophy (minit) | Gladius Wikstromensis (junnut) | Sarpola sword (aikuiset) |
@@ -69,3 +71,5 @@ Timo Sarpola oli jaoston erittäin pitkäaikainen jäsen, hän aloitti miekkailu
 | Syksy 2025 | Martti Vilva | Alex Lönnqvist | Maija Raulo |
 | Kevät 2026 | Eelis Pousi | Teemu Raatikainen | Asta Raulo |
 | Syksy 2026 | Eero Mahlamäki | Teresa Wiio | Heikki Niiranen |
+
+</div>

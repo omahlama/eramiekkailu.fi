@@ -1,0 +1,31 @@
+{%- assign kausi = site.data.kausi -%}
+<div class="faq">
+  <details>
+    <summary>Onko miekkailu turvallista?</summary>
+    <div><p>Kaikilla on aina maski, suojapuku ja hanska, ja turvallisuussäännöt käydään läpi heti ensimmäisellä kerralla. Valmentajat valvovat kaikkia harjoituksia. Säilät ovat taipuisia ja niiden päät tylppiä.</p></div>
+  </details>
+  <details>
+    <summary>Tarvitseeko omia varusteita?</summary>
+    <div><p>Ei. Miekkailuvarusteiden laina kuuluu kurssin hintaan, ja seuran varusteita saa käyttää ensimmäisen vuoden ajan. Mukaan tarvitset vain sisäliikuntavaatteet, sisäkengät ja juomapullon.</p><p>Kun miekkailun aloituksesta on kulunut vuosi, hankitaan omat varusteet. <a href="{{ '/omat-varusteet/' | relative_url }}">Ohjeet omien varusteiden hankintaan</a>.</p></div>
+  </details>
+  <details>
+    <summary>Mitä kurssin jälkeen tapahtuu?</summary>
+    <div><p>Kaikki siirtyvät automaattisesti jatkoryhmään. Erillistä ilmoittautumista ei tarvita: harjoitusajat ovat täsmälleen samat, ja kurssimaksuun sisältyvä kausimaksu kattaa treenit {{ kausi.jatkuu_asti }}.</p></div>
+  </details>
+  <details>
+    <summary>Mitä kurssi maksaa kaikkiaan?</summary>
+    <div><p>Minijunioreiden kurssi maksaa {{ kausi.ryhmat[0].hinta }} €, nuorten {{ kausi.ryhmat[1].hinta }} € ja aikuisten {{ kausi.ryhmat[2].hinta }} €. Lisäksi laskutetaan Tapanilan Erä ry:n vuoden {{ kausi.jasenmaksu_vuosi }} jäsenmaksu {{ kausi.jasenmaksu }} €. Aikuisten kurssimaksun voi maksaa myös liikuntaseteleillä tai -kortilla.</p></div>
+  </details>
+  <details>
+    <summary>Pitääkö kilpailla?</summary>
+    <div><p>Ei tarvitse. Moni miekkailee pelkästään treenaten. Kilpailuihin voi halutessaan lähteä jo kurssin jälkeen, eikä Erällä aseteta kenellekään tulostavoitteita. <a href="{{ '/kilpaileminen/' | relative_url }}">Lisää kilpailemisesta</a>.</p></div>
+  </details>
+  <details>
+    <summary>Mikä on säilä?</summary>
+    <div><p>Säilä on yksi miekkailun kolmesta aseesta, ja Erällä miekkaillaan vain säilällä. Säilässä osuman voi tehdä sekä lyönnillä että pistolla, ja osuma-alue on koko yläruumis vyötäröstä ylöspäin. Laji on nopea, ja ottelut kestävät vain muutamia minuutteja.</p></div>
+  </details>
+  <details>
+    <summary>Kurssi on jo alkanut. Voiko vielä tulla mukaan?</summary>
+    <div><p>Kysy vapaita paikkoja: <a href="mailto:{{ site.data.seura.sahkoposti }}">{{ site.data.seura.sahkoposti }}</a> tai {{ site.data.seura.puhelin }} ({{ site.data.seura.yhteyshenkilo }}).</p></div>
+  </details>
+</div>

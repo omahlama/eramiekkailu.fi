@@ -1,0 +1,23 @@
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="{{ '/' | relative_url }}">
+      <img src="{{ '/img/logo_miekkailu_merkki.png' | relative_url }}" alt="" width="106" height="44">
+      <span>Tapanilan Erä<small>Miekkailujaosto</small></span>
+    </a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Valikko</button>
+    <nav class="nav" id="nav" aria-label="Päävalikko">
+      {%- assign n = page.navi -%}
+      <a href="{{ '/alkeiskurssit/' | relative_url }}"{% if n == 'alkeiskurssit' %} aria-current="page"{% endif %}>Alkeiskurssit</a>
+      <a href="{{ '/yrityksille/' | relative_url }}"{% if n == 'yrityksille' %} aria-current="page"{% endif %}>Yritys- ja kaveriryhmät</a>
+      <a href="{{ '/#valmentajat' | relative_url }}">Valmentajat</a>
+      <a href="{{ '/jasenille/' | relative_url }}"{% if n == 'jasenille' %} aria-current="page"{% endif %}>Jäsenille</a>
+      <a class="nav-lang" href="{{ '/en/' | relative_url }}" lang="en"{% if n == 'en' %} aria-current="page"{% endif %}>In English</a>
+      {%- if n == 'yrityksille' or n == 'en' -%}
+      <a class="btn btn-gold" href="#tarjous" data-track="Tarjouspyyntö: valikko">{% if n == 'en' %}Request a date{% else %}Kysy tarjous{% endif %}</a>
+      {%- else -%}
+      <a class="btn btn-gold vain-auki" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: valikko">Ilmoittaudu</a>
+      <a class="btn btn-gold vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: valikko">Seuraava kurssi</a>
+      {%- endif -%}
+    </nav>
+  </div>
+</header>

@@ -1,7 +1,7 @@
 ---
-layout: default
-title: Tapanilan Erä miekkailujaosto
-navi: kilpaileminen
+layout: page
+navi: jasenille
+otsikko: Kilpaileminen
 ---
 
 # Kilpaileminen

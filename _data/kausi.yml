@@ -1,0 +1,52 @@
+# Kauden tiedot. Tätä tiedostoa päivittämällä etusivu, kurssisivu,
+# hakukonekuvaus ja mobiilin ilmoittautumispainike päivittyvät kaikki kerralla.
+nimi: Kevät 2027
+nimi_genetiivi: kevään
+ilmoittautuminen_auki: true
+# Näytetään kun ilmoittautuminen on kiinni
+seuraava: Syksyn 2027 alkeiskurssit alkavat elokuussa. Ilmoittautuminen aukeaa kesällä.
+jatkuu_asti: toukokuun loppuun
+jasenmaksu: 14
+jasenmaksu_vuosi: 2027
+myclub_embed: https://tapanilanera.myclub.fi/groups/18430/course_embeds/36575?token=5a413f0fe51bf5ee5861ff442ec675969161fd3e
+
+ryhmat:
+  - id: minijuniorit
+    nimi: Minijuniorit
+    ika: 7–9 v
+    kenelle: tytöt ja pojat
+    kuva: /img/kuvat/minijuniori.jpg
+    kuva_alt: Minijuniori miekkailupuvussa, maski kainalossa
+    alkaa: 2027-01-11
+    ajat:
+      - Ma 18.00–19.00
+    kertaa_viikossa: 1
+    hinta: 120
+    kuvaus: Leikinomaisia harjoituksia, joissa opetellaan liikkumista, tasapainoa ja säilän käsittelyä. Kerran viikossa koko kevään.
+  - id: nuoret
+    nimi: Nuoret
+    ika: 10–15 v
+    kenelle: tytöt ja pojat
+    kuva: /img/kuvat/nuori-tytto.jpg
+    kuva_alt: Nuori miekkailija miekkailupuvussa, maski kädessä
+    alkaa: 2027-01-13
+    ajat:
+      - Ke 18.00–19.45
+      - Pe 18.00–19.45
+    kertaa_viikossa: 2
+    hinta: 240
+    kuvaus: Kahdet harjoitukset viikossa. Opetellaan jalkatyö, lyönnit ja väistöt, ja päästään otteluihin samanikäisten kanssa.
+  - id: aikuiset
+    nimi: Aikuiset
+    ika: 16+ v
+    kenelle: naiset ja miehet
+    kuva: /img/kuvat/aikuinen-mies.jpg
+    kuva_alt: Aikuinen miekkailija sähkötakissa, maski kädessä
+    alkaa: 2027-01-13
+    ajat:
+      - Ke 19.30–21.00
+      - Pe 19.30–21.00
+    kertaa_viikossa: 2
+    hinta: 280
+    liikuntaseteli: true
+    kuvaus: Kahdet harjoitukset viikossa. Aiempaa urheilutaustaa ei tarvita; samassa salissa treenaa kuntoilijoita ja kilpamiekkailijoita.

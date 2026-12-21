@@ -1,0 +1,47 @@
+---
+layout: default
+otsikko: Prototyypin muutokset
+---
+{%- unless site.prototype -%}<meta name="robots" content="noindex">{%- endunless -%}
+<section class="section">
+  <div class="wrap" style="display:grid;gap:56px;max-width:900px">
+    <div class="section-head" style="margin:0">
+      <p class="eyebrow">Uudistuksen prototyyppi · joulukuu 2026</p>
+      <h1 style="font-size:clamp(2.2rem,5vw,3.6rem)">Mitä muuttui ja miksi</h1>
+      <p class="lead muted">Uudistuksella on kaksi tavoitetta: <b>enemmän ilmoittautumisia alkeiskursseille</b> (tärkein) ja <b>enemmän yritystapahtumia</b>. Sivun sisältö on nykyisen sivun sisältö järjestettynä uudelleen. Keltaisella merkityt kohdat ovat esimerkkejä.</p>
+    </div>
+
+    <div class="changes">
+      <h2>Muutokset</h2>
+      <div class="change"><span class="tag">Etusivu</span><div><b>Ilmoittautuminen heti ensimmäisessä näkymässä.</b> Ennen ensimmäisenä oli koristekuva, harjoitusajat ja logot, ja kurssi-ilmoittautuminen löytyi vasta pitkän tekstin alta. Nyt otsikko, kurssin alkamispäivä ja ilmoittautumispainike näkyvät heti, ja kolme ryhmäkorttia kertovat ajat ja hinnat yhdellä silmäyksellä.</div></div>
+      <div class="change"><span class="tag">Kuvat</span><div><b>Ihmisiä, ei vain kilpamiekkailua.</b> Uudet potrettikuvat näyttävät, että mukaan tulee lapsia, nuoria ja aikuisia. Herossa kuvan tausta on sama harmaa kuin kuvauspäivän taustakangas, joten kuva sulautuu sivuun.</div></div>
+      <div class="change"><span class="tag">Valikko</span><div><b>Valikko uusille kävijöille.</b> Alkeiskurssit, yritysryhmät ja valmentajat ovat valikossa. Jäsenten sivut (salisäännöt, varusteet, kilpaileminen, kauden miekkailijat ja harjoitusajat) ovat koottu Jäsenille-sivulle.</div></div>
+      <div class="change"><span class="tag">Kurssisivu</span><div><b>Oma sivu alkeiskursseille.</b> Ryhmäkohtaiset tiedot, ilmoittautumisen vaiheet, myClub-lomake ja usein kysytyt kysymykset (turvallisuus, varusteet, hinta, mitä kurssin jälkeen).</div></div>
+      <div class="change"><span class="tag">Kurssien välissä</span><div><b>Kiinnostuneet talteen myös silloin, kun ilmoittautuminen ei ole auki.</b> Ennen sivulla ei voinut tehdä mitään kurssien välissä. Nyt kävijä voi jättää sähköpostinsa. Kokeile tilaa yläpalkin valinnalla <i>kurssien välissä</i>.</div></div>
+      <div class="change"><span class="tag">Mobiili</span><div><b>Ilmoittautumispainike aina näkyvissä.</b> Puhelimella näytön alareunaan ilmestyy ilmoittautumispalkki, kun hero on rullattu ohi.</div></div>
+      <div class="change"><span class="tag">Yritykset</span><div><b>Oma sivu ja tarjouspyyntölomake.</b> Ennen tarjous oli yksi kappale sivun lopussa ja yhteydenotto vain sähköpostilla. Nyt sivulla on ohjelma, hinta per henkilö, mitä hintaan sisältyy ja lomake, joka kysyy heti tarvittavat tiedot (ryhmän koko, ajankohta, tilaisuus).</div></div>
+      <div class="change"><span class="tag">English</span><div><b>Englanninkielinen yritystapahtumasivu.</b> Moni pääkaupunkiseudun tiimipäivän järjestäjä hakee englanniksi, esim. "fencing team event Helsinki".</div></div>
+      <div class="change"><span class="tag">Instagram</span><div><b>Instagram-julkaisut sivuston osaksi automaattisesti.</b> GitHub Action hakee julkaisut kerran päivässä Instagramin virallisen rajapinnan kautta ja tallentaa kuvat sivustolle. Hashtagit ohjaavat julkaisut oikeille sivuille: <code>#eraalkeet</code> → kurssisivu, <code>#erayritys</code> → yrityssivu, <code>#erakisat</code> → kilpailusivu. Hakukoneet näkevät julkaisut, eikä kolmannen osapuolen widgettiä tarvita.</div></div>
+      <div class="change"><span class="tag">Ylläpito</span><div><b>Kauden vaihto yhdestä tiedostosta.</b> Päivät, hinnat ja tieto siitä, onko ilmoittautuminen auki, ovat tiedostossa <code>_data/kausi.yml</code>. Etusivu, kurssisivu, hakukonekuvaus ja mobiilipalkki päivittyvät siitä. (Nykyisen sivun hakukonekuvauksessa lukee yhä "tammikuun alussa 2026".)</div></div>
+      <div class="change"><span class="tag">Mittaus</span><div><b>Mittaus kuntoon.</b> Nykyinen Google Analytics (Universal Analytics) lakkasi toimimasta 2023, joten dataa ei ole kertynyt. Uusi versio tukee Plausiblea tai GA4:ää ja kirjaa jokaisen ilmoittautumis- ja tarjouspyyntöpainikkeen klikkauksen.</div></div>
+      <div class="change"><span class="tag">Nopeus</span><div><b>Kevyemmät kuvat.</b> Valmentajakuvat olivat 0,8–1 Mt kappale, nyt alle 0,1 Mt.</div></div>
+    </div>
+
+    <div class="changes">
+      <h2>Tarkistettavaa ennen julkaisua</h2>
+      <div class="change"><span class="tag">Paikka</span><div>myClubissa paikaksi on merkitty "TEMPO Tapanila / Monitoimihalli", sivulla "Tapanilan urheilukeskus, Erätie 3". Kumpi nimi on oikea?</div></div>
+      <div class="change"><span class="tag">myClub</span><div>myClub-lomakkeella näkyy vanha kohde "Muu miekkailun aloitus" (ilmoittautuminen 31.12.2030 asti). Poistetaanko?</div></div>
+      <div class="change"><span class="tag">Yritys</span><div>Ohjelman minuuttijako on arvio, ja tekstissä mainitaan, että yli 10 hengen ryhmästä voi kysyä. Vastaavatko nämä todellisuutta?</div></div>
+      <div class="change"><span class="tag">Sisältö</span><div>Ryhmäkorttien lyhyet kuvaukset ja usein kysytyt kysymykset ovat uutta tekstiä, joka on kirjoitettu nykyisen sivun tietojen pohjalta. Valmentajat voivat tarkistaa ne.</div></div>
+      <div class="change"><span class="tag">Kuvat</span><div>Lupa käyttää potretteja verkkosivuilla, erityisesti alaikäisten kuvia.</div></div>
+    </div>
+
+    <div class="changes">
+      <h2>Käyttöönotto</h2>
+      <div class="change"><span class="tag">1</span><div>Analytiikan tunnus (<code>_config.yml</code>: <code>plausible_domain</code> tai <code>ga4</code>).</div></div>
+      <div class="change"><span class="tag">2</span><div>Lomakkeiden vastaanotto, esim. Formspree (<code>_config.yml</code>: <code>lomakkeet</code>). Ilman sitä lomake avaa valmiin sähköpostiviestin.</div></div>
+      <div class="change"><span class="tag">3</span><div>Instagram-tili ammattilaistiliksi ja Meta-sovellus. Ohjeet: <code>docs/instagram.md</code>. Siihen asti sivulla näkyy esimerkkijulkaisuja.</div></div>
+      <div class="change"><span class="tag">4</span><div>Jatkossa julkaisuihin hashtagit <code>#eraalkeet</code> ja <code>#erayritys</code>, niin oikeat kuvat näkyvät oikeilla sivuilla.</div></div>
+    </div>
+  </div>
+</section>

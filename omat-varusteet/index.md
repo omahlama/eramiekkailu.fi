@@ -1,7 +1,7 @@
 ---
-layout: default
-title: Tapanilan Erä miekkailujaosto
-navi: omat-varusteet
+layout: page
+navi: jasenille
+otsikko: Omat varusteet
 ---
 
 # Omat varusteet
