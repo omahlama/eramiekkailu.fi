@@ -68,3 +68,4 @@ Timo Sarpola oli jaoston erittäin pitkäaikainen jäsen, hän aloitti miekkailu
 | Kevät 2025 | Netta Aamulehto | Amina Berber | Pihlaja Apunen |
 | Syksy 2025 | Martti Vilva | Alex Lönnqvist | Maija Raulo |
 | Kevät 2026 | Eelis Pousi | Teemu Raatikainen | Asta Raulo |
+| Syksy 2026 | Eero Mahlamäki | Teresa Wiio | Heikki Niiranen |
