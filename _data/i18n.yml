@@ -3,7 +3,7 @@
 fi:
   sivusto: Tapanilan Erä miekkailu
   sivusto_og: Tapanilan Erä, miekkailujaosto
-  kuvaus: "Haluatko miekkailijaksi? Minijuniorien (7–9 v), nuorten (10–15 v) ja aikuisten (16+ v) alkeiskurssit alkavat Tapanilassa %ALKU%. Varusteet lainataan. Ilmoittaudu heti!"
+  kuvaus: "Haluatko miekkailijaksi? Miekkailun alkeiskurssit lapsille (7–9 v), nuorille (10–15 v) ja aikuisille (16+ v) alkavat Helsingin Tapanilassa %ALKU%. Varusteet lainataan."
   polku:
     etusivu: /
     alkeiskurssit: /alkeiskurssit/
@@ -84,7 +84,7 @@ fi:
 en:
   sivusto: Tapanilan Erä fencing
   sivusto_og: Tapanilan Erä fencing
-  kuvaus: "Want to learn to fence? Sabre beginner courses for children (7–9), young people (10–15) and adults (16+) start in Tapanila, Helsinki on %ALKU%. Equipment provided. Sign up now!"
+  kuvaus: "Want to learn to fence in Helsinki? Sabre beginner courses for children (7–9), young people (10–15) and adults (16+) start in Tapanila on %ALKU%. Equipment provided."
   polku:
     etusivu: /en/
     alkeiskurssit: /en/beginner-courses/

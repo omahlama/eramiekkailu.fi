@@ -2,6 +2,7 @@
 layout: default
 ref: etusivu
 navi: etusivu
+otsikko: Miekkailuseura Helsingissä
 sticky_cta: true
 ---
 {%- assign kausi = site.data.kausi -%}
@@ -14,8 +15,8 @@ sticky_cta: true
       <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>{{ k.nimi }} · ilmoittautuminen auki</p>
       <p class="eyebrow vain-kiinni"><span class="lamp lamp-red" aria-hidden="true"></span>Seuraavat kurssit elokuussa</p>
       <h1>Miekkailijaksi Tapanilassa</h1>
-      <p class="lead vain-auki">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ k.nimi_genetiivi | capitalize }} kurssit alkavat <strong>{% include pvm.html d=kausi.ryhmat.first.alkaa %}</strong> ja <strong>{% include pvm.html d=toka.alkaa %}</strong> Paikat täytetään ilmoittautumisjärjestyksessä.</p>
-      <p class="lead vain-kiinni">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ k.seuraava }} Jätä sähköpostisi, niin kerromme heti kun ilmoittautuminen aukeaa.</p>
+      <p class="lead vain-auki">Säilämiekkailun alkeiskurssit lapsille, nuorille ja aikuisille Helsingin Tapanilassa. {{ k.nimi_genetiivi | capitalize }} kurssit alkavat <strong>{% include pvm.html d=kausi.ryhmat.first.alkaa %}</strong> ja <strong>{% include pvm.html d=toka.alkaa %}</strong> Paikat täytetään ilmoittautumisjärjestyksessä.</p>
+      <p class="lead vain-kiinni">Säilämiekkailun alkeiskurssit lapsille, nuorille ja aikuisille Helsingin Tapanilassa. {{ k.seuraava }} Jätä sähköpostisi, niin kerromme heti kun ilmoittautuminen aukeaa.</p>
       <div class="btn-row">
         <a class="btn btn-gold vain-auki" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: hero">Ilmoittaudu kurssille</a>
         <a class="btn btn-gold vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: hero">Ilmoita minulle</a>
@@ -89,7 +90,7 @@ sticky_cta: true
     <div class="section-head">
       <p class="eyebrow">Valmentajat</p>
       <h2>Opit suomenmestareilta</h2>
-      <p class="lead muted">Erällä harjoittelevat yhdessä kuntoilijat ja maailmalla kilpailevat urheilijat. Valmentajilla on vuosikymmenten kokemus ja useita suomenmestaruuksia.</p>
+      <p class="lead muted">Tapanilan Erän miekkailujaosto on säilään keskittynyt miekkailuseura Pohjois-Helsingissä. Erällä harjoittelevat yhdessä kuntoilijat ja maailmalla kilpailevat urheilijat. Valmentajilla on vuosikymmenten kokemus ja useita suomenmestaruuksia.</p>
     </div>
     {% include valmentajat.html %}
   </div>
