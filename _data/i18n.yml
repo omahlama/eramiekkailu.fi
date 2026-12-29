@@ -52,6 +52,7 @@ fi:
   harjoitukset: Harjoitukset
   alkaa: Alkaa
   hinta: Hinta
+  maksu: Maksu
   liikuntasetelit: liikuntasetelit käyvät
   lue_lisaa: Lue lisää
   ilmoita_seuraavasta: Ilmoita seuraavasta kurssista
@@ -128,6 +129,7 @@ en:
   harjoitukset: Training
   alkaa: Starts
   hinta: Price
+  maksu: Payment
   liikuntasetelit: sports and culture vouchers accepted
   lue_lisaa: Read more
   ilmoita_seuraavasta: Notify me about the next course

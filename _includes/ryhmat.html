@@ -16,10 +16,15 @@
         {%- assign osat = a | split: " " %}
         <div><dt>{% if forloop.first %}{{ t.harjoitukset }}{% endif %}</dt><dd><span class="pv">{{ osat[0] }}</span>{{ osat[1] }}</dd></div>
         {%- endfor %}
-        <div><dt>{{ t.alkaa }}</dt><dd>{% include pvm.html d=r.alkaa vuosi=true iso=true %}</dd></div>
+        {%- capture alkupv %}{% include pvm.html d=r.alkaa vuosi=true iso=true %}{% endcapture %}
+        {%- assign alkuosat = alkupv | split: " " %}
+        <div><dt>{{ t.alkaa }}</dt><dd><span class="pv">{{ alkuosat[0] }}</span>{{ alkupv | remove_first: alkuosat[0] | strip }}</dd></div>
+        {%- if r.liikuntaseteli %}
+        <div><dt>{{ t.maksu }}</dt><dd class="meta-note">{{ t.liikuntasetelit | capitalize }}</dd></div>
+        {%- endif %}
       </dl>
       <p class="muted">{{ rt.kuvaus }}</p>
-      <div class="price-block"><p class="price">{{ r.hinta }} €<small>{{ k.koko_kausi }}</small></p>{% if r.liikuntaseteli %}<p class="price-note">{{ t.liikuntasetelit | capitalize }}</p>{% else %}<p class="price-note" aria-hidden="true">&nbsp;</p>{% endif %}</div>
+      <p class="price">{{ r.hinta }} €<small>{{ k.koko_kausi }}</small></p>
       <a class="btn btn-blue vain-auki" href="{{ t.polku.alkeiskurssit | relative_url }}#{{ r.id }}" data-track="Ryhmäkortti: {{ r.fi.nimi }}">{{ t.lue_lisaa }}</a>
       <a class="btn btn-blue vain-kiinni" href="{{ t.polku.alkeiskurssit | append: '#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: {{ r.fi.nimi }}">{{ t.ilmoita_seuraavasta }}</a>
     </div>
