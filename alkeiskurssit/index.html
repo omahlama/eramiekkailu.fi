@@ -40,8 +40,8 @@ sticky_cta: true
         <h2>{{ rt.nimi }}</h2>
         <p>{{ rt.kuvaus }}</p>
         <dl class="course-table">
-          <div><dt>Harjoitukset</dt><dd>{% for a in rt.ajat %}{{ a }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
-          <div><dt>Alkaa</dt><dd>{% include pvm.html d=r.alkaa vuosi=true %}</dd></div>
+          <div><dt>Harjoitukset</dt><dd>{% for a in rt.ajat %}{% assign osat = a | split: " " %}<span class="pv">{{ osat[0] }}</span>{{ osat[1] }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
+          <div><dt>Alkaa</dt><dd>{% include pvm.html d=r.alkaa vuosi=true iso=true %}</dd></div>
           <div><dt>Hinta</dt><dd>{{ r.hinta }} €{% if r.liikuntaseteli %}<br><span class="muted" style="font-weight:500">liikuntasetelit käyvät</span>{% endif %}</dd></div>
         </dl>
         <ul class="checklist">
