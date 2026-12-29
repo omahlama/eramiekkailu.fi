@@ -1,0 +1,22 @@
+# Etusivun herokaruselli. Kuvat seuran Instagramista (@tapanilanerafencing).
+# fokus = CSS object-position: mikä kohta kuvasta pysyy näkyvissä rajattaessa.
+- kuva: /img/hero/treeni-syoksy.jpg
+  alt: Kaksi miekkailijaa harjoittelee syöksyä Tapanilan salilla
+  fokus: 40% 55%
+  instagram: https://www.instagram.com/p/DPEwiS8DCXd/
+- kuva: /img/hero/kisa-tempo.jpg
+  alt: Säilämiekkailijan pitkä syöksy kilpailussa
+  fokus: 55% 62%
+  instagram: https://www.instagram.com/p/DI5xVO8AR-M/
+- kuva: /img/hero/minijuniorit.jpg
+  alt: Minijuniorit otteluharjoituksissa maskit päässä
+  fokus: 55% 62%
+  instagram: https://www.instagram.com/p/DUQ7JTmAFq2/
+- kuva: /img/hero/kisa-syoksy.jpg
+  alt: Kaksi miekkailijaa syöksyy samanaikaisesti kilpailussa
+  fokus: 45% 70%
+  instagram: https://www.instagram.com/p/DUf8KFNDOfg/
+- kuva: /img/hero/kisa-tempo-2.jpg
+  alt: Säiläottelu, toinen miekkailija hyökkää syöksyllä
+  fokus: 62% 72%
+  instagram: https://www.instagram.com/p/DI6GdecA6m1/

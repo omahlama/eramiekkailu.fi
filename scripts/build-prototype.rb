@@ -20,10 +20,15 @@ Dir[File.join(out, "**/*.html")].each do |file|
   depth = Pathname.new(file).relative_path_from(Pathname.new(out)).each_filename.count - 1
   prefix = "../" * depth
   html = File.read(file)
-  html.gsub!(/(href|src)="\/(?!\/)([^"#?]*)([^"]*)"/) do
+  html.gsub!(/((?:data-)?(?:href|src))="\/(?!\/)([^"#?]*)([^"]*)"/) do
     attr, path, rest = $1, $2, $3
     path = "#{path}index.html" if path.empty? || path.end_with?("/")
     %(#{attr}="#{prefix}#{path}#{rest}")
+  end
+  # srcset: pilkuilla eroteltu lista "polku leveys"
+  html.gsub!(/((?:data-)?srcset)="([^"]*)"/) do
+    attr, list = $1, $2
+    %(#{attr}="#{list.gsub(%r{(^|,\s*)/(?!/)}) { "#{$1}#{prefix}" }}")
   end
   File.write(file, html)
 end

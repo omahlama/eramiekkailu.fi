@@ -167,6 +167,34 @@ p { margin: 0; }
   .hero-photo { max-width: 420px; margin-inline: auto; }
   .hero-photo img { max-height: 420px; }
 }
+/* Etusivun hero: kuvakaruselli oikealla, liukuu tekstin taustan siniseen */
+.hero-karuselli { position: relative; background: var(--era-deep); color: var(--on-era); isolation: isolate; }
+.hero-karuselli .wrap { grid-template-columns: minmax(0, 1fr); min-height: clamp(520px, 44vw, 640px); }
+.hero-karuselli .hero-text { max-width: 540px; position: relative; z-index: 2; }
+.hero-karuselli .hero-text .eyebrow, .hero-karuselli .lead { color: color-mix(in srgb, var(--on-era) 82%, transparent); }
+.hero-karuselli .lead strong, .hero-karuselli .facts { color: var(--on-era); }
+.karuselli { position: absolute; inset: 0 0 0 auto; width: 64%; z-index: 1; overflow: hidden; }
+.karuselli::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(to right, var(--era-deep) 0, color-mix(in srgb, var(--era-deep) 55%, transparent) 24%, transparent 52%),
+              linear-gradient(to top, color-mix(in srgb, var(--era-deep) 70%, transparent) 0, transparent 30%); }
+.karuselli .dia { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transform: scale(1.04);
+  transition: opacity 1.4s ease, transform 7s ease-out; }
+.karuselli .dia.nyt { opacity: 1; transform: scale(1); }
+.karuselli-ohjaus { position: absolute; right: max(16px, calc((100vw - var(--wrap)) / 2)); bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 4px; }
+.piste-nappi, .tauko { width: 28px; height: 28px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.piste-nappi::before { content: ""; width: 9px; height: 9px; border-radius: 50%; background: rgba(255,255,255,.5); transition: background .2s, transform .2s; }
+.piste-nappi[aria-current="true"]::before { background: var(--kulta); transform: scale(1.25); }
+.tauko span { width: 10px; height: 12px; border-inline: 3px solid rgba(255,255,255,.8); }
+.tauko[aria-pressed="true"] span { border: 0; width: 0; height: 0; border-block: 7px solid transparent; border-left: 11px solid rgba(255,255,255,.9); }
+.piste-nappi:focus-visible, .tauko:focus-visible { outline: 2px solid var(--kulta); outline-offset: 1px; border-radius: 50%; }
+@media (max-width: 760px) {
+  .hero-karuselli { display: flex; flex-direction: column-reverse; }
+  .hero-karuselli .wrap { min-height: 0; }
+  .hero-karuselli .hero-text { padding-top: 22px; }
+  .karuselli { position: relative; inset: auto; width: 100%; aspect-ratio: 16 / 10; }
+  .karuselli::after { background: linear-gradient(to top, var(--era-deep) 0, transparent 35%); }
+  .karuselli-ohjaus { right: 8px; bottom: 6px; }
+}
 @media (min-width: 761px) { .page-hero .wrap { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); } }
 .page-hero h1 { font-size: clamp(2.3rem, 6vw, 4.2rem); }
 

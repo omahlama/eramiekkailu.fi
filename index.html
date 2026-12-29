@@ -6,7 +6,7 @@ sticky_cta: true
 {%- assign kausi = site.data.kausi -%}
 {%- assign toka = kausi.ryhmat[1] -%}
 {%- assign seura = site.data.seura -%}
-<section class="hero">
+<section class="hero hero-karuselli">
   <div class="wrap">
     <div class="hero-text">
       <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>{{ kausi.nimi }} · ilmoittautuminen auki</p>
@@ -25,8 +25,17 @@ sticky_cta: true
         <li>Ei urheilutaustaa vaadita</li>
       </ul>
     </div>
-    <div class="hero-photo">
-      <img src="{{ '/img/kuvat/aikuinen-nainen-2.jpg' | relative_url }}" alt="Hymyilevä miekkailija, säilä ja maski käsissä" width="800" height="1200" fetchpriority="high">
+  </div>
+  <div class="karuselli" aria-roledescription="karuselli" aria-label="Kuvia seuran treeneistä ja kilpailuista">
+    {%- for k in site.data.hero %}
+    {%- assign pieni = k.kuva | replace: ".jpg", "-800.jpg" %}
+    <img class="dia{% if forloop.first %} nyt{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ k.kuva | relative_url }}" {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ pieni | relative_url }} 800w, {{ k.kuva | relative_url }} 1440w" sizes="(max-width: 760px) 100vw, 62vw" alt="{{ k.alt | escape }}" style="object-position:{{ k.fokus }}" width="1440" height="1080"{% if forloop.first %} fetchpriority="high"{% else %} aria-hidden="true"{% endif %}>
+    {%- endfor %}
+    <div class="karuselli-ohjaus">
+      {%- for k in site.data.hero %}
+      <button type="button" class="piste-nappi" aria-label="Kuva {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
+      {%- endfor %}
+      <button type="button" class="tauko" aria-label="Pysäytä kuvien vaihtuminen" aria-pressed="false"><span aria-hidden="true"></span></button>
     </div>
   </div>
 </section>
