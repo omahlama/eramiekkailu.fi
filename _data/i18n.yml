@@ -22,6 +22,7 @@ fi:
   valikko: Valikko
   paavalikko: Päävalikko
   miekkailujaosto: Miekkailujaosto
+  copyright: © Tapanilan Erä ry, miekkailujaosto
   nav_alkeiskurssit: Alkeiskurssit
   nav_yrityksille: Yritys- ja kaveriryhmät
   nav_valmentajat: Valmentajat
@@ -81,7 +82,7 @@ fi:
   viikonpaivat: ma,ti,ke,to,pe,la,su
 en:
   sivusto: Tapanilan Erä fencing
-  sivusto_og: Tapanilan Erä fencing section
+  sivusto_og: Tapanilan Erä fencing
   kuvaus: "Want to learn to fence? Sabre beginner courses for children (7–9), young people (10–15) and adults (16+) start in Tapanila, Helsinki on %ALKU%. Equipment provided. Sign up now!"
   polku:
     etusivu: /en/
@@ -99,7 +100,8 @@ en:
   muu_etusivu: /
   valikko: Menu
   paavalikko: Main menu
-  miekkailujaosto: Fencing section
+  miekkailujaosto: Fencing
+  copyright: © Tapanilan Erä ry, fencing
   nav_alkeiskurssit: Beginner courses
   nav_yrityksille: Team events
   nav_valmentajat: Coaches
@@ -107,7 +109,7 @@ en:
   cta_ilmoittaudu: Sign up
   cta_seuraava: Next course
   cta_tarjous: Request a date
-  footer_otsikko: Tapanilan Erä · fencing section
+  footer_otsikko: Tapanilan Erä fencing
   footer_kartta: Show on map
   footer_seura: The fencing section is part of Tapanilan Erä ry, a sports club founded in 1933.
   footer_yhteystiedot: Contact
