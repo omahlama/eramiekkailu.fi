@@ -7,7 +7,7 @@ sticky_cta: true
 {%- assign kausi = site.data.kausi -%}
 {%- assign toka = kausi.ryhmat[1] -%}
 {%- assign seura = site.data.seura -%}
-<section class="hero page-hero">
+<section class="hero page-hero hero-karuselli">
   <div class="wrap">
     <div class="hero-text">
       <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>Ilmoittautuminen auki</p>
@@ -23,10 +23,8 @@ sticky_cta: true
         <li>{{ seura.paikka }}, {{ seura.osoite }}</li>
       </ul>
     </div>
-    <div class="hero-photo">
-      <img src="{{ '/img/kuvat/nuori-poika.jpg' | relative_url }}" alt="Nuori miekkailija säilä ja maski käsissä" width="800" height="1200" fetchpriority="high">
-    </div>
   </div>
+  {% include hero-karuselli.html %}
 </section>
 
 <section class="section">

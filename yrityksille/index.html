@@ -6,7 +6,7 @@ description: Miekkailua virkistyspäivään, polttareihin tai kaveriporukalle He
 og_kuva: /img/hero.jpg
 ---
 {%- assign seura = site.data.seura -%}
-<section class="hero page-hero">
+<section class="hero page-hero hero-karuselli">
   <div class="wrap">
     <div class="hero-text">
       <p class="eyebrow">Yritys-, kaveri- ja polttariryhmät</p>
@@ -22,10 +22,8 @@ og_kuva: /img/hero.jpg
         <li>Kaikki varusteet</li>
       </ul>
     </div>
-    <div class="hero-photo">
-      <img src="{{ '/img/kuvat/aikuinen-nainen.jpg' | relative_url }}" alt="Miekkailija maski kainalossa ja säilä kädessä" width="800" height="1200" fetchpriority="high">
-    </div>
   </div>
+  {% include hero-karuselli.html %}
 </section>
 
 <section class="section">

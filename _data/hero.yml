@@ -1,22 +1,77 @@
-# Etusivun herokaruselli. Kuvat seuran Instagramista (@tapanilanerafencing).
+# Sivujen herokaruselli: jokainen sivulataus näyttää 5 satunnaista kuvaa tästä listasta. Kuvat seuran Instagramista (@tapanilanerafencing).
 # fokus = CSS object-position: mikä kohta kuvasta pysyy näkyvissä rajattaessa.
 - kuva: /img/hero/treeni-syoksy.jpg
   alt: Kaksi miekkailijaa harjoittelee syöksyä Tapanilan salilla
+  alt_en: Two fencers practising the lunge in training
   fokus: 40% 55%
   instagram: https://www.instagram.com/p/DPEwiS8DCXd/
 - kuva: /img/hero/kisa-tempo.jpg
   alt: Säilämiekkailijan pitkä syöksy kilpailussa
+  alt_en: A sabre fencer lunging at a competition
   fokus: 55% 62%
   instagram: https://www.instagram.com/p/DI5xVO8AR-M/
 - kuva: /img/hero/minijuniorit.jpg
   alt: Minijuniorit otteluharjoituksissa maskit päässä
+  alt_en: Young children fencing bouts in training, masks on
   fokus: 55% 62%
   instagram: https://www.instagram.com/p/DUQ7JTmAFq2/
 - kuva: /img/hero/kisa-syoksy.jpg
   alt: Kaksi miekkailijaa syöksyy samanaikaisesti kilpailussa
+  alt_en: Two fencers lunging at the same time at a competition
   fokus: 45% 70%
   instagram: https://www.instagram.com/p/DUf8KFNDOfg/
 - kuva: /img/hero/kisa-tempo-2.jpg
   alt: Säiläottelu, toinen miekkailija hyökkää syöksyllä
+  alt_en: A sabre bout, one fencer attacking with a lunge
   fokus: 62% 72%
   instagram: https://www.instagram.com/p/DI6GdecA6m1/
+- kuva: /img/hero/treeni-ryhma.jpg
+  alt: Juniorit harjoittelevat pareittain maskit päässä
+  alt_en: Junior fencers practising in pairs, masks on
+  fokus: 45% 55%
+  instagram: https://www.instagram.com/p/DOgoGO_DND3/
+- kuva: /img/hero/treeni-hyokkays.jpg
+  alt: Miekkailija hyökkää harjoitusottelussa
+  alt_en: A fencer attacking in a practice bout
+  fokus: 50% 60%
+  instagram: https://www.instagram.com/p/DOgoGO_DND3/
+- kuva: /img/hero/minijuniorit-2.jpg
+  alt: Minijuniorien ottelu harjoituksissa
+  alt_en: Young children fencing a bout in training
+  fokus: 55% 65%
+  instagram: https://www.instagram.com/p/DUQ7JTmAFq2/
+- kuva: /img/hero/treeni-syoksy-2.jpg
+  alt: Nuori miekkailija syöksyy harjoitusottelussa
+  alt_en: A young fencer lunging in a practice bout
+  fokus: 55% 60%
+  instagram: https://www.instagram.com/p/DYkeEO6gKpC/
+- kuva: /img/hero/treeni-sali.jpg
+  alt: Syöksy harjoituksissa, taustalla muita pareja
+  alt_en: A lunge in training, other pairs fencing in the background
+  fokus: 40% 65%
+  instagram: https://www.instagram.com/p/DbquQ_lAHQX/
+- kuva: /img/hero/kisa-tempo-3.jpg
+  alt: Hyppäävä hyökkäys kilpailussa Tempo-areenalla
+  alt_en: A jumping attack at a competition
+  fokus: 60% 60%
+  instagram: https://www.instagram.com/p/DI6GdecA6m1/
+- kuva: /img/hero/kisa-tempo-4.jpg
+  alt: Kaksi miekkailijaa ottelee kilpailussa
+  alt_en: Two fencers in a competition bout
+  fokus: 55% 65%
+  instagram: https://www.instagram.com/p/DI6GdecA6m1/
+- kuva: /img/hero/kisa-tempo-5.jpg
+  alt: Pitkä syöksy kilpailussa
+  alt_en: A long lunge at a competition
+  fokus: 50% 65%
+  instagram: https://www.instagram.com/p/DI7BS7nA5lS/
+- kuva: /img/hero/kisa-ottelu.jpg
+  alt: Ottelu kilpailussa, tulostaulu taustalla
+  alt_en: A competition bout with the scoreboard behind
+  fokus: 50% 60%
+  instagram: https://www.instagram.com/p/DN--ukQDLRW/
+- kuva: /img/hero/kisa-syoksy-2.jpg
+  alt: Kaksi miekkailijaa syöksyy kilpailussa
+  alt_en: Two fencers lunging at a competition
+  fokus: 55% 60%
+  instagram: https://www.instagram.com/p/DUf8KFNDOfg/

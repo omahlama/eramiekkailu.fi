@@ -39,15 +39,15 @@
       diat.forEach(function (d, k) { d.classList.toggle('nyt', k === i); d.setAttribute('aria-hidden', k === i ? 'false' : 'true'); });
       pisteet.forEach(function (p, k) { if (k === i) p.setAttribute('aria-current', 'true'); else p.removeAttribute('aria-current'); });
     }
-    function kaynnista() { pysayta(); ajastin = setInterval(function () { nayta(i + 1); }, 6000); tauko.setAttribute('aria-pressed', 'false'); tauko.setAttribute('aria-label', 'Pysäytä kuvien vaihtuminen'); }
+    function kaynnista() { pysayta(); ajastin = setInterval(function () { nayta(i + 1); }, 6000); tauko.setAttribute('aria-pressed', 'false'); tauko.setAttribute('aria-label', tauko.dataset.pysayta); }
     function pysayta() { if (ajastin) clearInterval(ajastin); ajastin = null; }
     pisteet.forEach(function (p, k) { p.addEventListener('click', function () { nayta(k); if (ajastin) kaynnista(); }); });
     tauko.addEventListener('click', function () {
-      if (ajastin) { pysayta(); tauko.setAttribute('aria-pressed', 'true'); tauko.setAttribute('aria-label', 'Jatka kuvien vaihtumista'); }
+      if (ajastin) { pysayta(); tauko.setAttribute('aria-pressed', 'true'); tauko.setAttribute('aria-label', tauko.dataset.jatka); }
       else kaynnista();
     });
     window.addEventListener('load', function () { lataa(diat[1 % diat.length]); });
-    if (vahemmanLiiketta) { tauko.setAttribute('aria-pressed', 'true'); tauko.setAttribute('aria-label', 'Jatka kuvien vaihtumista'); }
+    if (vahemmanLiiketta) { tauko.setAttribute('aria-pressed', 'true'); tauko.setAttribute('aria-label', tauko.dataset.jatka); }
     else kaynnista();
   }
 

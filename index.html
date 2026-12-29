@@ -26,18 +26,7 @@ sticky_cta: true
       </ul>
     </div>
   </div>
-  <div class="karuselli" aria-roledescription="karuselli" aria-label="Kuvia seuran treeneistä ja kilpailuista">
-    {%- for k in site.data.hero %}
-    {%- assign pieni = k.kuva | replace: ".jpg", "-800.jpg" %}
-    <img class="dia{% if forloop.first %} nyt{% endif %}" {% if forloop.first %}src{% else %}data-src{% endif %}="{{ k.kuva | relative_url }}" {% if forloop.first %}srcset{% else %}data-srcset{% endif %}="{{ pieni | relative_url }} 800w, {{ k.kuva | relative_url }} 1440w" sizes="(max-width: 760px) 100vw, 62vw" alt="{{ k.alt | escape }}" style="object-position:{{ k.fokus }}" width="1440" height="1080"{% if forloop.first %} fetchpriority="high"{% else %} aria-hidden="true"{% endif %}>
-    {%- endfor %}
-    <div class="karuselli-ohjaus">
-      {%- for k in site.data.hero %}
-      <button type="button" class="piste-nappi" aria-label="Kuva {{ forloop.index }}"{% if forloop.first %} aria-current="true"{% endif %}></button>
-      {%- endfor %}
-      <button type="button" class="tauko" aria-label="Pysäytä kuvien vaihtuminen" aria-pressed="false"><span aria-hidden="true"></span></button>
-    </div>
-  </div>
+  {% include hero-karuselli.html %}
 </section>
 
 <section class="section" id="ryhmat">
