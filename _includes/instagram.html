@@ -7,7 +7,13 @@
 {%- assign maara = include.maara | default: 4 -%}
 {%- capture nl %}
 {% endcapture -%}
-{%- assign kaikki = ig.posts | sort: "timestamp" | reverse -%}
+{%- assign kaikki = "" | split: "" -%}
+{%- for p in ig.posts -%}
+  {%- assign piilossa = false -%}
+  {%- for h in site.data.instagram_piilotetut -%}{%- if p.permalink contains h.tunnus -%}{%- assign piilossa = true -%}{%- endif -%}{%- endfor -%}
+  {%- unless piilossa -%}{%- assign kaikki = kaikki | push: p -%}{%- endunless -%}
+{%- endfor -%}
+{%- assign kaikki = kaikki | sort: "timestamp" | reverse -%}
 {%- if include.tag -%}
   {%- assign valitut = "" | split: "" -%}
   {%- assign tagit = include.tag | split: "," -%}

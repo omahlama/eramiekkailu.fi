@@ -22,6 +22,11 @@ Julkaisu saa aihetagin, jos kuvatekstissä on hashtag tai jokin avainsanoista
 Jos sopivia julkaisuja on liian vähän, sivu täyttää paikat uusimmilla julkaisuilla.
 Hashtagilla (esim. `#erayritys`) julkaisun voi ohjata sivulle, vaikka avainsanaa ei olisi.
 
+## Julkaisun piilottaminen
+
+Lisää julkaisun tunnus (osoitteen `instagram.com/p/<tunnus>/` loppuosa) tiedostoon
+`_data/instagram_piilotetut.yml`. Piilotus säilyy, vaikka julkaisut haetaan uudelleen.
+
 ## Tuonti Instaloader-viennistä
 
 Ennen API-tunnusta julkaisut voi tuoda Instaloaderilla ladatusta hakemistosta:
