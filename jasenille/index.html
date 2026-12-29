@@ -1,5 +1,6 @@
 ---
 layout: default
+ref: jasenille
 navi: jasenille
 otsikko: Jäsenille
 ---
@@ -10,9 +11,9 @@ otsikko: Jäsenille
       <div class="schedule">
         {%- for d in site.data.harjoitukset %}
         <div class="day">
-          <h3>{{ d.paiva }}</h3>
+          <h3>{{ d[page.lang] }}</h3>
           {%- for v in d.vuorot %}
-          <div class="slot"><b>{{ v.aika }}</b><span>{{ v.ryhma }}</span></div>
+          <div class="slot"><b>{{ v.aika }}</b><span>{{ v[page.lang] }}</span></div>
           {%- endfor %}
         </div>
         {%- endfor %}

@@ -1,8 +1,8 @@
 {%- comment -%}
   Herokaruselli: kaikki _data/hero.yml-kuvat tulostetaan, ja heti perään oleva
-  skripti valitsee niistä 5 satunnaista ja lataa ensimmäisen. Parametri: en=true
+  skripti valitsee niistä 5 satunnaista ja lataa ensimmäisen. Kieli tulee sivun lang-arvosta.
 {%- endcomment -%}
-{%- assign en = include.en -%}
+{%- assign t = site.data.i18n[page.lang] -%}{%- if page.lang == "en" -%}{%- assign en = true -%}{%- else -%}{%- assign en = false -%}{%- endif -%}
 {%- assign maara = 5 -%}
 <div class="karuselli" aria-roledescription="{% if en %}carousel{% else %}karuselli{% endif %}" aria-label="{% if en %}Photos from club training and competitions{% else %}Kuvia seuran treeneistä ja kilpailuista{% endif %}">
   {%- for k in site.data.hero %}

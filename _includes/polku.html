@@ -1,6 +1,23 @@
-{%- assign kausi = site.data.kausi -%}
+{%- assign k = site.data.kausi[page.lang] -%}
 {% include piste.html %}
 <ol class="steps">
+  {%- if page.lang == "en" %}
+  <li>
+    <p class="step-call">En garde!<small>On guard · sign up and turn up</small></p>
+    <h3>Come as you are</h3>
+    <p>Bring indoor sports clothes, indoor shoes and a water bottle. The club lends you a mask, jacket, glove and sabre, and the coach shows you how to put them on.</p>
+  </li>
+  <li>
+    <p class="step-call">Prêts?<small>Ready? · beginner course</small></p>
+    <h3>Learn the basics in a group</h3>
+    <p>The course covers the on-guard position, footwork, cuts and parries. Sessions run at the same time as the continuing group, so you get to know the club's other fencers too.</p>
+  </li>
+  <li>
+    <p class="step-call">Allez!<small>Fence! · keep fencing</small></p>
+    <h3>Carry on in the same group</h3>
+    <p>The course fee includes the season fee, so training continues at the same time and place {{ k.jatkuu_asti }} at no extra cost. You can use the club's equipment for your first year.</p>
+  </li>
+  {%- else %}
   <li>
     <p class="step-call">En garde!<small>Valmiusasentoon · ilmoittaudu ja tule paikalle</small></p>
     <h3>Tule sellaisena kuin olet</h3>
@@ -14,6 +31,7 @@
   <li>
     <p class="step-call">Allez!<small>Aloittakaa! · jatka miekkailua</small></p>
     <h3>Jatkat samassa ryhmässä</h3>
-    <p>Kurssimaksuun sisältyy kausimaksu, joten treenit jatkuvat samaan aikaan samassa paikassa {{ kausi.jatkuu_asti }} ilman lisämaksua. Seuran varusteita saa käyttää ensimmäisen vuoden.</p>
+    <p>Kurssimaksuun sisältyy kausimaksu, joten treenit jatkuvat samaan aikaan samassa paikassa {{ k.jatkuu_asti }} ilman lisämaksua. Seuran varusteita saa käyttää ensimmäisen vuoden.</p>
   </li>
+  {%- endif %}
 </ol>

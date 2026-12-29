@@ -1,18 +1,27 @@
-- paiva: Maanantai
+- fi: Maanantai
+  en: Monday
   vuorot:
     - aika: 18.00–19.00
-      ryhma: Minijuniorit
+      fi: Minijuniorit
+      en: Mini juniors
     - aika: 19.00–21.00
-      ryhma: Kilparyhmä ja aikuiset
-- paiva: Keskiviikko
+      fi: Kilparyhmä ja aikuiset
+      en: Competition group and adults
+- fi: Keskiviikko
+  en: Wednesday
   vuorot:
     - aika: 18.00–19.45
-      ryhma: Nuoret
+      fi: Nuoret
+      en: Youth
     - aika: 19.30–21.00
-      ryhma: Vanhemmat juniorit ja aikuiset
-- paiva: Perjantai
+      fi: Vanhemmat juniorit ja aikuiset
+      en: Older juniors and adults
+- fi: Perjantai
+  en: Friday
   vuorot:
     - aika: 18.00–19.45
-      ryhma: Nuoret
+      fi: Nuoret
+      en: Youth
     - aika: 19.30–21.00
-      ryhma: Vanhemmat juniorit ja aikuiset
+      fi: Vanhemmat juniorit ja aikuiset
+      en: Older juniors and adults

@@ -1,4 +1,4 @@
-{%- assign en = include.en -%}
+{%- if page.lang == "en" -%}{%- assign en = true -%}{%- else -%}{%- assign en = false -%}{%- endif -%}
 <form class="form" data-lomake="yritys" data-to="{{ site.data.seura.sahkoposti }}" data-subject="{% if en %}Fencing event request{% else %}Tarjouspyyntö: miekkailutapahtuma{% endif %}"{% if site.lomakkeet.yritys %} data-endpoint="{{ site.lomakkeet.yritys }}"{% endif %}{% if site.prototype %} data-prototype{% endif %}>
   <div class="row2">
     <div class="field"><label for="y-nimi">{% if en %}Your name{% else %}Nimi{% endif %}</label><input id="y-nimi" name="Nimi" required autocomplete="name"></div>

@@ -4,6 +4,7 @@
   täytetään uusimmilla. Aihetagit: scripts/instagram-common.mjs.
 {%- endcomment -%}
 {%- assign ig = site.data.instagram -%}
+{%- assign t = site.data.i18n[page.lang] -%}
 {%- assign maara = include.maara | default: 4 -%}
 {%- capture nl %}
 {% endcapture -%}
@@ -31,12 +32,12 @@
 <div class="insta-grid">
   {%- for p in valitut limit: maara %}
   <a class="insta-post" href="{{ p.permalink }}" rel="noopener" data-track="Instagram-julkaisu">
-    <img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: 'Instagram-julkaisu' | escape }}" loading="lazy" width="800" height="800">
-    {%- if p.type == "VIDEO" %}<span class="kind">Video</span>{% elsif p.type == "CAROUSEL_ALBUM" %}<span class="kind">Albumi</span>{% endif %}
-    <span class="cap"><span>{{ p.caption | replace: nl, " " | normalize_whitespace | truncate: 260 }}</span></span>
+    <img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: t.insta_julkaisu | escape }}" loading="lazy" width="800" height="800">
+    {%- if p.type == "VIDEO" %}<span class="kind">{{ t.insta_video }}</span>{% elsif p.type == "CAROUSEL_ALBUM" %}<span class="kind">{{ t.insta_albumi }}</span>{% endif %}
+    <span class="cap" lang="fi"><span>{{ p.caption | replace: nl, " " | normalize_whitespace | truncate: 260 }}</span></span>
   </a>
   {%- endfor %}
 </div>
 {%- if ig.source == "placeholder" %}
-<p class="note"><span class="proto-label">Esimerkki</span> Julkaisut ovat esimerkkidataa. Käytössä ne haetaan Instagramista automaattisesti kerran päivässä.</p>
+<p class="note"><span class="proto-label">Esimerkki</span> {{ t.insta_esimerkki }}</p>
 {%- endif %}

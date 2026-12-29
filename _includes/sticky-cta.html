@@ -1,7 +1,10 @@
 {%- assign kausi = site.data.kausi -%}
+{%- assign k = kausi[page.lang] -%}
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign ilmo = t.polku.alkeiskurssit | append: '#ilmoittaudu' | relative_url -%}
 <div class="sticky-cta" id="sticky-cta">
-  <p class="vain-auki"><b>{{ kausi.nimi_genetiivi | capitalize }} alkeiskurssit</b>alkavat {% include pvm.html d=kausi.ryhmat.first.alkaa %}</p>
-  <a class="btn btn-gold vain-auki" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: mobiilipalkki">Ilmoittaudu</a>
-  <p class="vain-kiinni"><b>Seuraava kurssi</b>Saat tiedon sähköpostiin</p>
-  <a class="btn btn-gold vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: mobiilipalkki">Ilmoita minulle</a>
+  <p class="vain-auki"><b>{{ k.nimi_genetiivi | capitalize }} {{ t.sticky_alkavat }}</b>{{ t.sticky_alkaa }} {% include pvm.html d=kausi.ryhmat.first.alkaa %}</p>
+  <a class="btn btn-gold vain-auki" href="{{ ilmo }}" data-track="Ilmoittaudu: mobiilipalkki">{{ t.cta_ilmoittaudu }}</a>
+  <p class="vain-kiinni"><b>{{ t.sticky_seuraava }}</b>{{ t.sticky_tieto }}</p>
+  <a class="btn btn-gold vain-kiinni" href="{{ ilmo }}" data-track="Kiinnostus: mobiilipalkki">{{ t.ilmoita_minulle }}</a>
 </div>

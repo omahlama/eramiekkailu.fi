@@ -1,22 +1,27 @@
+{%- assign t = site.data.i18n[page.lang] -%}
+{%- assign n = page.navi -%}
+{%- assign vastine = nil -%}
+{%- if page.ref -%}{%- assign vastine = site.pages | where: "ref", page.ref | where: "lang", t.muu_kieli_koodi | first -%}{%- endif -%}
+{%- if vastine -%}{%- assign kieli_url = vastine.url -%}{%- else -%}{%- assign kieli_url = t.muu_etusivu -%}{%- endif -%}
 <header class="site-header">
   <div class="wrap">
-    <a class="brand" href="{{ '/' | relative_url }}">
+    <a class="brand" href="{{ t.polku.etusivu | relative_url }}">
       <img src="{{ '/img/logo_miekkailu_merkki.png' | relative_url }}" alt="" width="106" height="44">
-      <span>Tapanilan Erä<small>Miekkailujaosto</small></span>
+      <span>Tapanilan Erä<small>{{ t.miekkailujaosto }}</small></span>
     </a>
-    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">Valikko</button>
-    <nav class="nav" id="nav" aria-label="Päävalikko">
-      {%- assign n = page.navi -%}
-      <a href="{{ '/alkeiskurssit/' | relative_url }}"{% if n == 'alkeiskurssit' %} aria-current="page"{% endif %}>Alkeiskurssit</a>
-      <a href="{{ '/yrityksille/' | relative_url }}"{% if n == 'yrityksille' %} aria-current="page"{% endif %}>Yritys- ja kaveriryhmät</a>
-      <a href="{{ '/#valmentajat' | relative_url }}">Valmentajat</a>
-      <a href="{{ '/jasenille/' | relative_url }}"{% if n == 'jasenille' %} aria-current="page"{% endif %}>Jäsenille</a>
-      <a class="nav-lang" href="{{ '/en/' | relative_url }}" lang="en"{% if n == 'en' %} aria-current="page"{% endif %}>In English</a>
-      {%- if n == 'yrityksille' or n == 'en' -%}
-      <a class="btn btn-gold" href="#tarjous" data-track="Tarjouspyyntö: valikko">{% if n == 'en' %}Request a date{% else %}Kysy tarjous{% endif %}</a>
+    <a class="nav-lang nav-lang-mobile" href="{{ kieli_url | relative_url }}" lang="{{ t.muu_kieli_koodi }}" hreflang="{{ t.muu_kieli_koodi }}" aria-label="{{ t.muu_kieli }}" data-track="Kielivalinta: {{ t.muu_kieli_koodi }}">{{ t.muu_kieli_lyhyt }}</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">{{ t.valikko }}</button>
+    <nav class="nav" id="nav" aria-label="{{ t.paavalikko }}">
+      <a href="{{ t.polku.alkeiskurssit | relative_url }}"{% if n == 'alkeiskurssit' %} aria-current="page"{% endif %}>{{ t.nav_alkeiskurssit }}</a>
+      <a href="{{ t.polku.yrityksille | relative_url }}"{% if n == 'yrityksille' %} aria-current="page"{% endif %}>{{ t.nav_yrityksille }}</a>
+      <a href="{{ t.polku.valmentajat | relative_url }}">{{ t.nav_valmentajat }}</a>
+      <a href="{{ t.polku.jasenille | relative_url }}"{% if n == 'jasenille' %} aria-current="page"{% endif %}>{{ t.nav_jasenille }}</a>
+      <a class="nav-lang" href="{{ kieli_url | relative_url }}" lang="{{ t.muu_kieli_koodi }}" hreflang="{{ t.muu_kieli_koodi }}" data-track="Kielivalinta: {{ t.muu_kieli_koodi }}">{{ t.muu_kieli }}</a>
+      {%- if n == 'yrityksille' -%}
+      <a class="btn btn-gold" href="#tarjous" data-track="Tarjouspyyntö: valikko">{{ t.cta_tarjous }}</a>
       {%- else -%}
-      <a class="btn btn-gold vain-auki" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: valikko">Ilmoittaudu</a>
-      <a class="btn btn-gold vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: valikko">Seuraava kurssi</a>
+      <a class="btn btn-gold vain-auki" href="{{ t.polku.alkeiskurssit | append: '#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: valikko">{{ t.cta_ilmoittaudu }}</a>
+      <a class="btn btn-gold vain-kiinni" href="{{ t.polku.alkeiskurssit | append: '#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: valikko">{{ t.cta_seuraava }}</a>
       {%- endif -%}
     </nav>
   </div>

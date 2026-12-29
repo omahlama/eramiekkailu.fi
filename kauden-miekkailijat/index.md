@@ -1,6 +1,7 @@
 ---
 layout: page
 navi: jasenille
+ref: kauden-miekkailijat
 otsikko: Kauden miekkailijat
 ---
 

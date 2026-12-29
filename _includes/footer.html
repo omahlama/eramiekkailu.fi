@@ -1,21 +1,22 @@
 {%- assign seura = site.data.seura -%}
+{%- assign t = site.data.i18n[page.lang] -%}
 <footer class="site-footer">
   <div class="wrap">
     <div class="footer-grid">
       <div>
-        <h3>Tapanilan Erä · miekkailujaosto</h3>
+        <h3>{{ t.footer_otsikko }}</h3>
         <p>{{ seura.paikka }}<br>{{ seura.osoite }}</p>
-        <p style="margin-top:8px"><a href="{{ seura.kartta }}" rel="noopener">Näytä kartalla</a></p>
+        <p style="margin-top:8px"><a href="{{ seura.kartta }}" rel="noopener">{{ t.footer_kartta }}</a></p>
         <div class="footer-logos">
-          <img src="{{ '/img/logo_miekkailu.png' | relative_url }}" alt="Tapanilan Erä miekkailujaosto" width="150" height="96" style="height:96px">
+          <img src="{{ '/img/logo_miekkailu.png' | relative_url }}" alt="{{ t.sivusto_og }}" width="150" height="96" style="height:96px">
         </div>
         <div class="footer-club">
           <img src="{{ '/img/logo_tapanilan_era.png' | relative_url }}" alt="Tapanilan Erä ry" width="72" height="72">
-          <p>Miekkailujaosto on osa Tapanilan Erä ry:tä, joka on perustettu vuonna 1933.</p>
+          <p>{{ t.footer_seura }}</p>
         </div>
       </div>
       <div>
-        <h3>Yhteystiedot</h3>
+        <h3>{{ t.footer_yhteystiedot }}</h3>
         <ul>
           <li>{{ seura.yhteyshenkilo }}</li>
           <li><a href="mailto:{{ seura.sahkoposti }}">{{ seura.sahkoposti }}</a></li>
@@ -24,24 +25,24 @@
         </ul>
       </div>
       <div>
-        <h3>Aloita</h3>
+        <h3>{{ t.footer_aloita }}</h3>
         <ul>
-          <li><a href="{{ '/alkeiskurssit/' | relative_url }}">Alkeiskurssit</a></li>
-          <li><a href="{{ '/yrityksille/' | relative_url }}">Yritys- ja kaveriryhmät</a></li>
-          <li><a href="{{ '/en/' | relative_url }}" lang="en">Fencing in English</a></li>
+          <li><a href="{{ t.polku.alkeiskurssit | relative_url }}">{{ t.nav_alkeiskurssit }}</a></li>
+          <li><a href="{{ t.polku.yrityksille | relative_url }}">{{ t.nav_yrityksille }}</a></li>
+          <li><a href="{{ t.muu_etusivu | relative_url }}" lang="{{ t.muu_kieli_koodi }}">{{ t.muu_kieli }}</a></li>
         </ul>
       </div>
       <div>
-        <h3>Jäsenille</h3>
+        <h3>{{ t.footer_jasenille }}</h3>
         <ul>
-          <li><a href="{{ '/jasenille/' | relative_url }}">Harjoitusajat</a></li>
-          <li><a href="{{ '/salisaannot/' | relative_url }}">Salisäännöt</a></li>
-          <li><a href="{{ '/omat-varusteet/' | relative_url }}">Omat varusteet</a></li>
-          <li><a href="{{ '/kilpaileminen/' | relative_url }}">Kilpaileminen</a></li>
-          <li><a href="{{ '/kauden-miekkailijat/' | relative_url }}">Kauden miekkailijat</a></li>
+          <li><a href="{{ t.polku.jasenille | relative_url }}">{{ t.harjoitusajat }}</a></li>
+          <li><a href="{{ t.polku.salisaannot | relative_url }}">{{ t.salisaannot }}</a></li>
+          <li><a href="{{ t.polku.omat_varusteet | relative_url }}">{{ t.omat_varusteet }}</a></li>
+          <li><a href="{{ t.polku.kilpaileminen | relative_url }}">{{ t.kilpaileminen }}</a></li>
+          <li><a href="{{ t.polku.kauden_miekkailijat | relative_url }}">{{ t.kauden_miekkailijat }}</a></li>
         </ul>
       </div>
     </div>
-    <p class="footer-small">© Tapanilan Erä ry, miekkailujaosto</p>
+    <p class="footer-small">© Tapanilan Erä ry, {{ t.miekkailujaosto | downcase }}</p>
   </div>
 </footer>

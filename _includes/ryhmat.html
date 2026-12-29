@@ -1,23 +1,26 @@
 {%- assign kausi = site.data.kausi -%}
+{%- assign k = kausi[page.lang] -%}
+{%- assign t = site.data.i18n[page.lang] -%}
 <div class="groups">
   {%- for r in kausi.ryhmat %}
+  {%- assign rt = r[page.lang] %}
   <article class="group">
     <div class="group-photo">
-      <img src="{{ r.kuva | relative_url }}" alt="{{ r.kuva_alt }}" loading="lazy" width="600" height="510">
-      <span class="group-age">{{ r.ika }}</span>
+      <img src="{{ r.kuva | relative_url }}" alt="{{ rt.kuva_alt }}" loading="lazy" width="600" height="510">
+      <span class="group-age">{{ rt.ika }}</span>
     </div>
     <div class="group-body">
-      <h3>{{ r.nimi }}</h3>
+      <h3>{{ rt.nimi }}</h3>
       <dl class="group-meta">
-        {%- for a in r.ajat %}
-        <div><dt>{% if forloop.first %}Harjoitukset{% endif %}</dt><dd>{{ a }}</dd></div>
+        {%- for a in rt.ajat %}
+        <div><dt>{% if forloop.first %}{{ t.harjoitukset }}{% endif %}</dt><dd>{{ a }}</dd></div>
         {%- endfor %}
-        <div><dt>Alkaa</dt><dd>{% include pvm.html d=r.alkaa %}{{ r.alkaa | date: "%Y" }}</dd></div>
+        <div><dt>{{ t.alkaa }}</dt><dd>{% include pvm.html d=r.alkaa vuosi=true %}</dd></div>
       </dl>
-      <p class="muted">{{ r.kuvaus }}</p>
-      <p class="price">{{ r.hinta }} €<small>koko kevät{% if r.liikuntaseteli %} · liikuntasetelit käyvät{% endif %}</small></p>
-      <a class="btn btn-blue vain-auki" href="{{ '/alkeiskurssit/' | relative_url }}#{{ r.id }}" data-track="Ryhmäkortti: {{ r.nimi }}">Lue lisää</a>
-      <a class="btn btn-blue vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: {{ r.nimi }}">Ilmoita seuraavasta kurssista</a>
+      <p class="muted">{{ rt.kuvaus }}</p>
+      <p class="price">{{ r.hinta }} €<small>{{ k.koko_kausi }}{% if r.liikuntaseteli %} · {{ t.liikuntasetelit }}{% endif %}</small></p>
+      <a class="btn btn-blue vain-auki" href="{{ t.polku.alkeiskurssit | relative_url }}#{{ r.id }}" data-track="Ryhmäkortti: {{ r.fi.nimi }}">{{ t.lue_lisaa }}</a>
+      <a class="btn btn-blue vain-kiinni" href="{{ t.polku.alkeiskurssit | append: '#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: {{ r.fi.nimi }}">{{ t.ilmoita_seuraavasta }}</a>
     </div>
   </article>
   {%- endfor %}

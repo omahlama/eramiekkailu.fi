@@ -1,6 +1,7 @@
 ---
 layout: page
 navi: jasenille
+ref: kilpaileminen
 otsikko: Kilpaileminen
 ---
 

@@ -1,24 +1,48 @@
 - nimi: Samuli Korpimäki
   kuva: /img/samuli.jpg
-  rooli: Päävalmentaja
-  teksti: Opettaa sekä nuoria että aikuisia säilistejä. Kävi keväällä 2022 FIE:n kolmen kuukauden valmentajakoulutuksen Unkarissa. SM5L valitsi hänet vuoden 2022 miekkailuvalmentajaksi.
+  fi:
+    rooli: Päävalmentaja
+    teksti: Opettaa sekä nuoria että aikuisia säilistejä. Kävi keväällä 2022 FIE:n kolmen kuukauden valmentajakoulutuksen Unkarissa. SM5L valitsi hänet vuoden 2022 miekkailuvalmentajaksi.
+  en:
+    rooli: Head coach
+    teksti: Coaches both young and adult sabre fencers. Completed the FIE's three-month coaching course in Hungary in spring 2022, and was named Finland's fencing coach of the year 2022.
 - nimi: Olli Mahlamäki
   kuva: /img/olli.jpg
-  rooli: Kilparyhmä ja minijuniorit
-  teksti: Säilämiekkailun 13-kertainen suomenmestari, joka kilpailee edelleen itse. Miekkailujaoston puheenjohtaja.
+  fi:
+    rooli: Kilparyhmä ja minijuniorit
+    teksti: Säilämiekkailun 13-kertainen suomenmestari, joka kilpailee edelleen itse. Miekkailujaoston puheenjohtaja.
+  en:
+    rooli: Competition group and mini juniors
+    teksti: 13-time Finnish sabre champion who still competes. Chair of the fencing section.
 - nimi: Tommi Högman
   kuva: /img/tommi.jpg
-  rooli: Nuoret ja alkeiskurssit
-  teksti: Erän oma kasvatti, joka miekkailee itse aikuisten ryhmässä.
+  fi:
+    rooli: Nuoret ja alkeiskurssit
+    teksti: Erän oma kasvatti, joka miekkailee itse aikuisten ryhmässä.
+  en:
+    rooli: Youth and beginner courses
+    teksti: Learned to fence at Erä and still fences in the adult group.
 - nimi: Sara Salminen
   kuva: /img/sara.jpg
-  rooli: Kilparyhmä
-  teksti: Säilän suomenmestari U17-, U20- (kahdesti) ja naisten sarjassa.
+  fi:
+    rooli: Kilparyhmä
+    teksti: Säilän suomenmestari U17-, U20- (kahdesti) ja naisten sarjassa.
+  en:
+    rooli: Competition group
+    teksti: Finnish sabre champion in the U17, U20 (twice) and women's categories.
 - nimi: Max Asplund
   kuva: /img/max.jpg
-  rooli: Nuoret
-  teksti: Miekkaillut Erällä nuoresta asti ja miekkailee itse aikuisten ryhmässä.
+  fi:
+    rooli: Nuoret
+    teksti: Miekkaillut Erällä nuoresta asti ja miekkailee itse aikuisten ryhmässä.
+  en:
+    rooli: Youth
+    teksti: Has fenced at Erä since childhood and fences in the adult group.
 - nimi: Jussi Pirinen
   kuva: /img/jussi.jpg
-  rooli: Minijuniorit ja nuoret
-  teksti: Aloitti miekkailun Erän aikuisryhmässä. Antaa myös oppitunteja nuorille miekkailijoille.
+  fi:
+    rooli: Minijuniorit ja nuoret
+    teksti: Aloitti miekkailun Erän aikuisryhmässä. Antaa myös oppitunteja nuorille miekkailijoille.
+  en:
+    rooli: Mini juniors and youth
+    teksti: Started fencing in Erä's adult group. Also gives individual lessons to young fencers.

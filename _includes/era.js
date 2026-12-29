@@ -89,7 +89,7 @@
         if (done) { if (msg) done.querySelector('p').textContent = msg; done.hidden = false; form.hidden = true; done.focus(); }
       }
       if (form.hasAttribute('data-prototype')) {
-        finish('Prototyypissä lomaketta ei lähetetä. Oikealla sivulla viesti menee seuran sähköpostiin, ja vahvistus näkyy tässä.');
+        finish({{ site.data.i18n[page.lang].lomake_prototyyppi | jsonify }});
         return;
       }
       var endpoint = form.getAttribute('data-endpoint');
@@ -105,7 +105,7 @@
         data.forEach(function (v, k) { if (v) lines.push(k + ': ' + v); });
         var subject = form.getAttribute('data-subject') || 'Yhteydenotto';
         window.location.href = 'mailto:' + form.getAttribute('data-to') + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lines.join('\n'));
-        finish('Sähköpostiohjelmasi avautui valmiin viestin kanssa. Lähetä viesti sieltä.');
+        finish({{ site.data.i18n[page.lang].lomake_sahkoposti | jsonify }});
       }
     });
   });

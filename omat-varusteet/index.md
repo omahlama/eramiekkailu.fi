@@ -1,6 +1,7 @@
 ---
 layout: page
 navi: jasenille
+ref: omat-varusteet
 otsikko: Omat varusteet
 ---
 

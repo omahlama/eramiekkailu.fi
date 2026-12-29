@@ -28,3 +28,11 @@ analytics:
 lomakkeet:
   yritys:
   kiinnostus:
+
+# Kielet: suomi oletuksena, englanninkieliset sivut hakemistossa /en/.
+# Sivupari yhdistetään front matterin ref-arvolla (kielivalitsin).
+defaults:
+  - scope: { path: "" }
+    values: { lang: fi }
+  - scope: { path: "en" }
+    values: { lang: en }

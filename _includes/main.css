@@ -121,7 +121,9 @@ p { margin: 0; }
 .nav { display: flex; align-items: center; gap: 22px; }
 .nav a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.98rem; padding-block: 6px; border-bottom: 2px solid transparent; }
 .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--era); }
+.nav-lang { font-size: 0.85rem; font-weight: 600; color: var(--ink); text-decoration: none; }
 .nav .nav-lang { font-size: 0.85rem; color: var(--muted); }
+.nav-lang-mobile { display: none; }
 .nav .btn { min-height: 42px; padding: 0 18px; font-size: 0.95rem; border-bottom: 0; }
 .nav-toggle { display: none; }
 @media (max-width: 860px) {
@@ -138,6 +140,13 @@ p { margin: 0; }
   .nav a { padding: 14px 0; border-bottom: 1px solid var(--line); }
   .nav a:hover, .nav a[aria-current="page"] { border-bottom-color: var(--line); color: var(--link); }
   .nav .btn { margin-top: 12px; min-height: 52px; }
+  .nav .nav-lang { display: none; }
+  .nav-lang-mobile { display: inline-flex; align-items: center; min-height: 40px; padding: 0 10px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .site-header .wrap { gap: 10px; }
+  .brand { gap: 8px; }
+  .brand img { height: 36px; }
+  .brand span { white-space: nowrap; font-size: 0.95rem; }
+  .brand small { font-size: 0.72rem; }
 }
 
 /* Hero: text sits on the same grey as the portrait backdrop */

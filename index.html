@@ -1,19 +1,21 @@
 ---
 layout: default
+ref: etusivu
 navi: etusivu
 sticky_cta: true
 ---
 {%- assign kausi = site.data.kausi -%}
+{%- assign k = kausi[page.lang] -%}
 {%- assign toka = kausi.ryhmat[1] -%}
 {%- assign seura = site.data.seura -%}
 <section class="hero hero-karuselli">
   <div class="wrap">
     <div class="hero-text">
-      <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>{{ kausi.nimi }} · ilmoittautuminen auki</p>
+      <p class="eyebrow vain-auki"><span class="lamp lamp-green" aria-hidden="true"></span>{{ k.nimi }} · ilmoittautuminen auki</p>
       <p class="eyebrow vain-kiinni"><span class="lamp lamp-red" aria-hidden="true"></span>Seuraavat kurssit elokuussa</p>
       <h1>Miekkailijaksi Tapanilassa</h1>
-      <p class="lead vain-auki">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ kausi.nimi_genetiivi | capitalize }} kurssit alkavat <strong>{% include pvm.html d=kausi.ryhmat.first.alkaa %}</strong> ja <strong>{% include pvm.html d=toka.alkaa %}</strong> Paikat täytetään ilmoittautumisjärjestyksessä.</p>
-      <p class="lead vain-kiinni">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ kausi.seuraava }} Jätä sähköpostisi, niin kerromme heti kun ilmoittautuminen aukeaa.</p>
+      <p class="lead vain-auki">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ k.nimi_genetiivi | capitalize }} kurssit alkavat <strong>{% include pvm.html d=kausi.ryhmat.first.alkaa %}</strong> ja <strong>{% include pvm.html d=toka.alkaa %}</strong> Paikat täytetään ilmoittautumisjärjestyksessä.</p>
+      <p class="lead vain-kiinni">Säilämiekkailun alkeiskurssit 7-vuotiaista aikuisiin. {{ k.seuraava }} Jätä sähköpostisi, niin kerromme heti kun ilmoittautuminen aukeaa.</p>
       <div class="btn-row">
         <a class="btn btn-gold vain-auki" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Ilmoittaudu: hero">Ilmoittaudu kurssille</a>
         <a class="btn btn-gold vain-kiinni" href="{{ '/alkeiskurssit/#ilmoittaudu' | relative_url }}" data-track="Kiinnostus: hero">Ilmoita minulle</a>
@@ -21,7 +23,7 @@ sticky_cta: true
       </div>
       <ul class="facts">
         <li>Varusteet lainaksi</li>
-        <li>Treenit jatkuvat {{ kausi.jatkuu_asti }}</li>
+        <li>Treenit jatkuvat {{ k.jatkuu_asti }}</li>
         <li>Ei urheilutaustaa vaadita</li>
       </ul>
     </div>
@@ -32,7 +34,7 @@ sticky_cta: true
 <section class="section" id="ryhmat">
   <div class="wrap">
     <div class="section-head">
-      <p class="eyebrow">Alkeiskurssit · {{ kausi.nimi }}</p>
+      <p class="eyebrow">Alkeiskurssit · {{ k.nimi }}</p>
       <h2>Valitse ryhmä</h2>
       <p class="lead muted">Kaikissa ryhmissä on sama ajatus: perusteet kuntoon pätevien valmentajien kanssa, ja kurssin jälkeen jatketaan samassa ryhmässä.</p>
     </div>
@@ -58,7 +60,7 @@ sticky_cta: true
       <p class="lead">Puolessatoista tunnissa opetellaan jalkatyö, lyönnit ja väistöt niin, että jokainen pystyy turvallisesti ottelemaan kaveria vastaan. Valmentaja ja kaikki varusteet sisältyvät hintaan.</p>
       <div class="btn-row">
         <a class="btn btn-gold" href="{{ '/yrityksille/' | relative_url }}" data-track="Yritykset: etusivun nosto">Katso ohjelma ja kysy päivää</a>
-        <a class="btn btn-ghost" href="{{ '/en/' | relative_url }}" lang="en">In English</a>
+        <a class="btn btn-ghost" href="{{ '/en/team-events/' | relative_url }}" lang="en">In English</a>
       </div>
     </div>
     <div class="corp-price">
