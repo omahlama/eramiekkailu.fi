@@ -5,6 +5,8 @@
 {%- endcomment -%}
 {%- assign ig = site.data.instagram -%}
 {%- assign maara = include.maara | default: 4 -%}
+{%- capture nl %}
+{% endcapture -%}
 {%- assign kaikki = ig.posts | sort: "timestamp" | reverse -%}
 {%- if include.tag -%}
   {%- assign valitut = "" | split: "" -%}
@@ -25,7 +27,7 @@
   <a class="insta-post" href="{{ p.permalink }}" rel="noopener" data-track="Instagram-julkaisu">
     <img src="{{ p.image | relative_url }}" alt="{{ p.alt | default: 'Instagram-julkaisu' | escape }}" loading="lazy" width="800" height="800">
     {%- if p.type == "VIDEO" %}<span class="kind">Video</span>{% elsif p.type == "CAROUSEL_ALBUM" %}<span class="kind">Albumi</span>{% endif %}
-    <span class="cap">{{ p.caption | strip_newlines | truncate: 120 }}</span>
+    <span class="cap"><span>{{ p.caption | replace: nl, " " | normalize_whitespace | truncate: 260 }}</span></span>
   </a>
   {%- endfor %}
 </div>
