@@ -43,7 +43,7 @@ sticky_cta: true
         <dl class="course-table">
           <div><dt>Training</dt><dd>{% for a in rt.ajat %}{% assign osat = a | split: " " %}<span class="pv">{{ osat[0] }}</span>{{ osat[1] }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}</dd></div>
           <div><dt>Starts</dt><dd>{% include pvm.html d=r.alkaa vuosi=true iso=true %}</dd></div>
-          <div><dt>Price</dt><dd>{{ r.hinta }} €{% if r.liikuntaseteli %}<br><span class="muted" style="font-weight:500">sports and culture vouchers accepted</span>{% endif %}</dd></div>
+          <div><dt>Price</dt><dd>{{ r.hinta }} €{% if r.liikuntaseteli %}<br><span class="muted" style="font-weight:500">sports vouchers accepted</span>{% endif %}</dd></div>
         </dl>
         <ul class="checklist">
           <li>Course and season fee {{ k.jatkuu_asti }}</li>
@@ -70,7 +70,7 @@ sticky_cta: true
       <ol class="howto">
         <li><div><strong>Choose a group on the form</strong>Registration happens in the club's myClub system. The form is in Finnish: "Ilmoittaudu" means "sign up".</div></li>
         <li><div><strong>Fill in your details</strong>Name, date of birth, address, email and phone number (for under-18s, also a parent's or guardian's).</div></li>
-        <li><div><strong>Pay the invoice</strong>You'll get an invoice for the course fee and the membership fee. Adults can also pay with sports and culture vouchers.</div></li>
+        <li><div><strong>Pay the invoice</strong>You'll get an invoice for the course fee and the membership fee. Adults can also pay with sports vouchers.</div></li>
         <li><div><strong>Come to your first session</strong>{{ seura.paikka }}, {{ seura.osoite }}. Bring indoor sports clothes and a water bottle.</div></li>
       </ol>
       <p class="muted">Questions, in English or Finnish? {{ seura.yhteyshenkilo }}, <a href="mailto:{{ seura.sahkoposti }}">{{ seura.sahkoposti }}</a>, {{ seura.puhelin }}.</p>
