@@ -13,6 +13,7 @@ import { mkdir, readdir, rm, writeFile, access } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { altFrom, tagsFor, toYaml } from "./instagram-common.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_FILE = path.join(ROOT, "_data", "instagram.yml");
@@ -62,7 +63,7 @@ for (const m of media.data) {
     caption,
     timestamp: m.timestamp,
     type: m.media_type,
-    tags: [...new Set((caption.match(/#[\p{L}\p{N}_]+/gu) || []).map((t) => t.slice(1).toLowerCase()))],
+    tags: tagsFor(caption),
   });
 }
 
@@ -70,39 +71,10 @@ for (const m of media.data) {
 const keep = new Set(posts.map((p) => path.basename(p.image)));
 for (const f of await readdir(IMG_DIR)) if (!keep.has(f)) await rm(path.join(IMG_DIR, f));
 
-await writeFile(DATA_FILE, toYaml(posts));
+await writeFile(DATA_FILE, toYaml(posts, { generator: "scripts/instagram-sync.mjs", source: "instagram" }));
 console.log(`Tallennettu ${posts.length} julkaisua tiedostoon _data/instagram.yml`);
 
 // ---------------------------------------------------------------------------
-
-function toYaml(list) {
-  // JSON-merkkijonot ovat kelvollista YAMLia, joten lainausmerkit hoituvat oikein.
-  const q = (v) => JSON.stringify(v ?? "");
-  const lines = [
-    "# Tämä tiedosto generoidaan: scripts/instagram-sync.mjs. Älä muokkaa käsin.",
-    `updated: ${q(new Date().toISOString())}`,
-    "source: instagram",
-    "posts:",
-  ];
-  for (const p of list) {
-    lines.push(
-      `  - id: ${q(p.id)}`,
-      `    permalink: ${q(p.permalink)}`,
-      `    image: ${q(p.image)}`,
-      `    alt: ${q(p.alt)}`,
-      `    caption: ${q(p.caption)}`,
-      `    timestamp: ${q(p.timestamp)}`,
-      `    type: ${q(p.type)}`,
-      `    tags: [${p.tags.map(q).join(", ")}]`,
-    );
-  }
-  return lines.join("\n") + "\n";
-}
-
-function altFrom(caption) {
-  const text = caption.replace(/#[\p{L}\p{N}_]+/gu, "").replace(/\s+/g, " ").trim();
-  return text ? `Instagram: ${text.slice(0, 110)}${text.length > 110 ? "…" : ""}` : "Instagram-julkaisu";
-}
 
 async function getJson(url) {
   const res = await fetch(url);

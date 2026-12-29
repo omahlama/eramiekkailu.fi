@@ -1,17 +1,22 @@
 {%- comment -%}
-  Parametrit: tag (valinnainen hashtag ilman #), maara (oletus 6), cols (6 tai 4)
-  Jos tagilla löytyy liian vähän julkaisuja, täytetään uusimmilla.
+  Parametrit: tag (valinnainen aihetagi ilman #, useampi pilkulla etusijajärjestyksessä),
+  maara (oletus 6), cols (6 tai 4). Jos tageilla löytyy liian vähän julkaisuja,
+  täytetään uusimmilla. Aihetagit: scripts/instagram-common.mjs.
 {%- endcomment -%}
 {%- assign ig = site.data.instagram -%}
 {%- assign maara = include.maara | default: 6 -%}
 {%- assign kaikki = ig.posts | sort: "timestamp" | reverse -%}
 {%- if include.tag -%}
-  {%- assign tagatut = "" | split: "" -%}
-  {%- assign muut = "" | split: "" -%}
-  {%- for p in kaikki -%}
-    {%- if p.tags contains include.tag -%}{%- assign tagatut = tagatut | push: p -%}{%- else -%}{%- assign muut = muut | push: p -%}{%- endif -%}
+  {%- assign valitut = "" | split: "" -%}
+  {%- assign tagit = include.tag | split: "," -%}
+  {%- for t in tagit -%}
+    {%- for p in kaikki -%}
+      {%- if p.tags contains t -%}{%- unless valitut contains p -%}{%- assign valitut = valitut | push: p -%}{%- endunless -%}{%- endif -%}
+    {%- endfor -%}
   {%- endfor -%}
-  {%- assign valitut = tagatut | concat: muut -%}
+  {%- for p in kaikki -%}
+    {%- unless valitut contains p -%}{%- assign valitut = valitut | push: p -%}{%- endunless -%}
+  {%- endfor -%}
 {%- else -%}
   {%- assign valitut = kaikki -%}
 {%- endif -%}

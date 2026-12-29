@@ -6,16 +6,33 @@ päivässä Instagramin virallisesta rajapinnasta, tallentaa kuvat hakemistoon
 `img/insta/` ja tiedot tiedostoon `_data/instagram.yml`. Uusi commit käynnistää
 GitHub Pagesin päivityksen.
 
-## Hashtagit ohjaavat julkaisut sivuille
+## Aiheet ohjaavat julkaisut sivuille
 
-| Hashtag       | Näkyy sivulla                     |
-|---------------|-----------------------------------|
-| `#eraalkeet`  | Alkeiskurssit                     |
-| `#erayritys`  | Yritys- ja kaveriryhmät           |
-| `#erakisat`   | Kilpaileminen (tuleva)            |
-| (mikä tahansa) | Etusivun "Salilta"-osio, uusimmat ensin |
+Julkaisu saa aihetagin, jos kuvatekstissä on hashtag tai jokin avainsanoista
+(`scripts/instagram-common.mjs`):
 
-Jos tagattuja julkaisuja on liian vähän, sivu täyttää paikat uusimmilla julkaisuilla.
+| Aihetagi      | Avainsanoja                          | Näkyy sivulla                     |
+|---------------|--------------------------------------|-----------------------------------|
+| `eraalkeet`   | alkeis-, avoimet ovet, aloittelija   | Alkeiskurssit                     |
+| `erayritys`   | polttarit, yritys, työporukka, tyky  | Yritys- ja kaveriryhmät           |
+| `eratreenit`  | treenit, harjoitukset                | Yritys- ja kaveriryhmät (toissijainen) |
+| `erakisat`    | kisa, kilpailu, mitali               | (ei vielä käytössä)               |
+| (mikä tahansa) |                                     | Etusivun "Salilta"-osio, uusimmat ensin |
+
+Jos sopivia julkaisuja on liian vähän, sivu täyttää paikat uusimmilla julkaisuilla.
+Hashtagilla (esim. `#erayritys`) julkaisun voi ohjata sivulle, vaikka avainsanaa ei olisi.
+
+## Tuonti Instaloader-viennistä
+
+Ennen API-tunnusta julkaisut voi tuoda Instaloaderilla ladatusta hakemistosta:
+
+```sh
+node scripts/instagram-import.mjs ~/code/personal/instagram-pictures/tapanilanerafencing
+```
+
+Tuonti ottaa 24 uusinta julkaisua ja tarvittaessa vanhempia alkeiskurssi- ja
+yritysryhmäjulkaisuja (enintään 3 vuotta vanhoja). Kun API-synkronointi otetaan
+käyttöön, se korvaa tuodut julkaisut.
 
 ## Käyttöönotto (kerran)
 

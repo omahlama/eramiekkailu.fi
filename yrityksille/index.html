@@ -95,9 +95,9 @@ og_kuva: /img/hero.jpg
 <section class="section">
   <div class="wrap">
     <div class="insta-head">
-      <div class="section-head" style="margin:0"><p class="eyebrow">Instagram #erayritys</p><h2>Ryhmiä salilla</h2></div>
+      <div class="section-head" style="margin:0"><p class="eyebrow">Instagram @{{ seura.instagram_tunnus }}</p><h2>Tältä salilla näyttää</h2></div>
       <a class="btn btn-ghost" href="{{ seura.instagram }}" rel="noopener">Seuraa Instagramissa</a>
     </div>
-    {% include instagram.html tag="erayritys" maara=4 cols=4 %}
+    {% include instagram.html tag="erayritys,eratreenit" maara=4 cols=4 %}
   </div>
 </section>
