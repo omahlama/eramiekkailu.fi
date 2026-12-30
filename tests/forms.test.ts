@@ -128,8 +128,13 @@ describe('verifyTurnstile', () => {
 });
 
 describe('form recipient', () => {
+  const read = (file: string) => readFileSync(new URL(`../${file}`, import.meta.url), 'utf8');
+
   it('is the club address in src/content/club.yaml', () => {
-    const club = readFileSync(new URL('../src/content/club.yaml', import.meta.url), 'utf8');
-    expect(club).toContain(`email: ${site.forms.recipient}`);
+    expect(read('src/content/club.yaml')).toContain(`email: ${site.forms.recipient}`);
+  });
+
+  it('is the only address the e-mail binding in cloudflare.config.ts can send to', () => {
+    expect(read('cloudflare.config.ts')).toContain(`const FORM_RECIPIENT = '${site.forms.recipient}';`);
   });
 });

@@ -15,8 +15,8 @@ export const site = {
     endpoint: '/api/forms/',
     /**
      * Inbox that receives the form e-mails. Must be a verified destination
-     * address in Cloudflare Email Service; the same address as in
-     * src/content/club.yaml (a test checks they match).
+     * address in Cloudflare Email Service, and the same address as in
+     * src/content/club.yaml and cloudflare.config.ts (a test checks they match).
      */
     recipient: 'tapera.miekkailujaosto@gmail.com',
     /** Sender address of the form e-mails; any address on the site's domain. */
