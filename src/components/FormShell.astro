@@ -1,0 +1,43 @@
+---
+import { site } from '../config';
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { forms, HONEYPOT_FIELD, type FormId } from '../lib/forms/fields';
+import { getClub } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  form: FormId;
+  /** Shown in place of the form after a successful submission. */
+  thanks: string;
+}
+
+// Shared wrapper of both forms. Submitting is handled in src/scripts/forms.ts:
+// POST to the endpoint, or a pre-filled e-mail when that is not possible.
+const { lang, form, thanks } = Astro.props;
+const t = ui(lang);
+const club = await getClub();
+const { endpoint, turnstileSiteKey } = site.forms;
+const labels = Object.fromEntries(Object.entries(forms[form].fields).map(([name, spec]) => [name, spec.label]));
+---
+
+<form
+  class="form"
+  data-form={form}
+  data-to={club.email}
+  data-subject={forms[form].subject[lang]}
+  data-labels={JSON.stringify(labels)}
+  data-endpoint={turnstileSiteKey ? endpoint : undefined}
+  data-mail-fallback={t.formMailFallback}
+>
+  <input type="hidden" name="form" value={form} />
+  <input type="hidden" name="lang" value={lang} />
+  <div class="hp" aria-hidden="true">
+    <label>Website <input name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <slot />
+  {turnstileSiteKey && <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-language={lang} data-appearance="interaction-only" />}
+  <slot name="after" />
+</form>
+<div class="form-done" hidden tabindex="-1"><b>{thanks}</b><p></p></div>
+{turnstileSiteKey && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer />}

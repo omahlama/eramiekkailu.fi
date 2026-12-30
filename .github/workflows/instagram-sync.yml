@@ -2,8 +2,8 @@ name: Instagram sync
 
 on:
   schedule:
-    - cron: "15 5 * * *"     # joka päivä n. klo 7–8 Suomen aikaa
-    - cron: "0 4 1 * *"      # kuun 1. päivä: tokenin uusinta
+    - cron: "15 5 * * *"     # every day around 7–8 Finnish time
+    - cron: "0 4 1 * *"      # 1st of the month: token refresh
   workflow_dispatch:
 
 permissions:
@@ -16,43 +16,39 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: gh-pages
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Hae julkaisut
+          node-version-file: .nvmrc
+      - name: Fetch posts
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
-        run: node scripts/instagram-sync.mjs
-      - name: Tallenna muutokset
+        run: node scripts/instagram/sync.mjs
+      - name: Commit changes
         run: |
-          git add _data/instagram.yml img/insta
+          git add src/content/instagram/posts.json src/assets/images/instagram
           if git diff --cached --quiet; then
-            echo "Ei uusia julkaisuja."
+            echo "No new posts."
           else
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git commit -m "Päivitä Instagram-julkaisut"
+            git commit -m "Update Instagram posts"
             git push
           fi
 
   refresh-token:
-    # Pitkäikäinen token vanhenee 60 päivässä, joten se uusitaan kuukausittain.
+    # The long-lived token expires in 60 days, so it is refreshed monthly.
     if: github.event.schedule == '0 4 1 * *' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: gh-pages
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - name: Uusi token
+          node-version-file: .nvmrc
+      - name: Refresh token
         env:
           IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
           GH_TOKEN: ${{ secrets.GH_PAT }}
         run: |
-          NEW=$(node scripts/instagram-sync.mjs --refresh-token)
+          NEW=$(node scripts/instagram/sync.mjs --refresh-token)
           echo "::add-mask::$NEW"
           gh secret set IG_ACCESS_TOKEN --body "$NEW" --repo "$GITHUB_REPOSITORY"

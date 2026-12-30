@@ -1,0 +1,93 @@
+---
+import { getImage } from 'astro:assets';
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { getHeroImages } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+// All photos in src/content/hero.yaml are printed, and the inline script right
+// after picks VISIBLE random ones and loads the first. Rotation, dots and the
+// pause button are handled in src/scripts/carousel.ts.
+const VISIBLE = 5;
+
+const { lang } = Astro.props;
+const t = ui(lang);
+const slides = await Promise.all(
+  (await getHeroImages()).map(async (photo) => {
+    const [small, large] = await Promise.all([
+      getImage({ src: photo.image, width: 800 }),
+      getImage({ src: photo.image, width: 1440 }),
+    ]);
+    return {
+      src: large.src,
+      srcset: `${small.src} 800w, ${large.src} 1440w`,
+      alt: photo.alt[lang],
+      focus: photo.focus,
+      width: photo.image.width,
+      height: photo.image.height,
+    };
+  }),
+);
+const first = slides[0]!;
+---
+
+<div class="carousel" aria-roledescription={t.carousel} aria-label={t.carouselLabel}>
+  {
+    slides.map((s) => (
+      <img
+        class="slide"
+        data-src={s.src}
+        data-srcset={s.srcset}
+        sizes="(max-width: 760px) 100vw, 64vw"
+        alt={s.alt}
+        style={`object-position:${s.focus}`}
+        width={s.width}
+        height={s.height}
+        aria-hidden="true"
+      />
+    ))
+  }
+  <noscript><img class="slide current" src={first.src} alt={first.alt} style={`object-position:${first.focus}`} /></noscript>
+  <div class="carousel-controls">
+    {
+      Array.from({ length: VISIBLE }, (_, i) => (
+        <button
+          type="button"
+          class="carousel-dot"
+          aria-label={`${t.photo} ${i + 1}`}
+          aria-current={i === 0 ? 'true' : undefined}
+        />
+      ))
+    }
+    <button
+      type="button"
+      class="carousel-pause"
+      aria-pressed="false"
+      data-pause-label={t.pause}
+      data-resume-label={t.resume}
+      aria-label={t.pause}><span aria-hidden="true"></span></button
+    >
+  </div>
+</div>
+<script is:inline define:vars={{ VISIBLE }}>
+  (function () {
+    var carousel = document.currentScript.previousElementSibling;
+    var slides = [].slice.call(carousel.querySelectorAll('.slide'));
+    for (var i = slides.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var tmp = slides[i]; slides[i] = slides[j]; slides[j] = tmp;
+    }
+    slides.slice(VISIBLE).forEach(function (s) { s.parentNode.removeChild(s); });
+    var controls = carousel.querySelector('.carousel-controls');
+    slides = slides.slice(0, VISIBLE);
+    slides.forEach(function (s) { carousel.insertBefore(s, controls); });
+    var first = slides[0];
+    first.setAttribute('fetchpriority', 'high');
+    first.srcset = first.getAttribute('data-srcset'); first.src = first.getAttribute('data-src');
+    first.removeAttribute('data-src'); first.removeAttribute('data-srcset');
+    first.className += ' current'; first.setAttribute('aria-hidden', 'false');
+  })();
+</script>

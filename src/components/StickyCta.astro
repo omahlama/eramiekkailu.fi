@@ -1,0 +1,44 @@
+---
+import { formatDate } from '../i18n/date';
+import { registerPath, type Lang } from '../i18n/routes';
+import { capitalize, ui } from '../i18n/ui';
+import { getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+// Mobile sign-up bar; shown by src/scripts/site.ts once the hero is scrolled past.
+const { lang } = Astro.props;
+const t = ui(lang);
+const season = await getSeason();
+const href = registerPath(lang);
+---
+
+<div class="sticky-cta" id="sticky-cta">
+  {
+    season.registrationOpen ? (
+      <>
+        <p>
+          <b>
+            {capitalize(season[lang].nameGenitive)} {t.stickyCourses}
+          </b>
+          {t.stickyStart} {formatDate(season.groups[0]!.startsOn, lang)}
+        </p>
+        <a class="btn btn-gold" href={href} data-track="Ilmoittaudu: mobiilipalkki">
+          {t.ctaSignUp}
+        </a>
+      </>
+    ) : (
+      <>
+        <p>
+          <b>{t.stickyNextCourse}</b>
+          {t.stickyNotify}
+        </p>
+        <a class="btn btn-gold" href={href} data-track="Kiinnostus: mobiilipalkki">
+          {t.notifyMe}
+        </a>
+      </>
+    )
+  }
+</div>

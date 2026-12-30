@@ -1,0 +1,35 @@
+---
+import { Image } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { captionExcerpt, selectPosts } from '../lib/instagram';
+
+interface Props {
+  lang: Lang;
+  /** Topic tags in priority order, e.g. ['erayritys', 'eratreenit']. */
+  topics?: string[];
+  count?: number;
+}
+
+const { lang, topics, count = 4 } = Astro.props;
+const t = ui(lang);
+const all = (await getCollection('instagramPosts')).map((e) => ({ id: e.id, ...e.data }));
+const hiddenIds = (await getCollection('instagramHidden')).map((e) => e.id);
+const posts = selectPosts(all, { hiddenIds, topics, count });
+---
+
+<div class="insta-grid">
+  {
+    posts.map((post) => (
+      <a class="insta-post" href={post.permalink} rel="noopener" data-track="Instagram-julkaisu">
+        <Image src={post.image} alt={post.alt || t.instaPost} width={Math.min(600, post.image.width)} />
+        {post.type === 'VIDEO' && <span class="kind">{t.instaVideo}</span>}
+        {post.type === 'CAROUSEL_ALBUM' && <span class="kind">{t.instaAlbum}</span>}
+        <span class="cap" lang="fi">
+          <span>{captionExcerpt(post.caption)}</span>
+        </span>
+      </a>
+    ))
+  }
+</div>

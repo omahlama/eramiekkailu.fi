@@ -1,0 +1,315 @@
+---
+import ogImage from '../assets/images/video-poster.jpg';
+import CorporateForm from '../components/CorporateForm.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import InstagramSection from '../components/InstagramSection.astro';
+import { anchors, path, type Lang } from '../i18n/routes';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getClub } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const club = await getClub();
+const mail = `<a href="mailto:${club.email}">${club.email}</a>`;
+const quote = `#${anchors.quote}`;
+
+interface Titled {
+  title: string;
+  text: string;
+}
+
+// Page texts. `en` is typed after `fi`: a missing translation is a type error.
+// Texts with markup are HTML strings.
+const fi = {
+  title: 'Yritystapahtumat, tyky-päivät ja polttarit',
+  description:
+    'Miekkailua yritystapahtumaan, tyky-päivään, polttareihin tai kaveriporukalle Helsingissä. 1,5 tuntia, valmentaja ja kaikki varusteet, 300 € (alv 0 %) 1–10 hengelle.',
+  hero: {
+    eyebrow: 'Yritys-, kaveri- ja polttariryhmät',
+    heading: 'Miekkailua virkistyspäivään',
+    lead: 'Puolentoista tunnin tutustuminen säilämiekkailuun valmentajan johdolla. Lopuksi <strong>jokainen ottelee</strong>, myös ne jotka eivät ole koskaan pitäneet miekkaa kädessä.',
+    cta: 'Kysy vapaita päiviä',
+    ctaTrack: 'Tarjouspyyntö: hero',
+    /** Link to the English page; only on the Finnish page. */
+    inEnglish: 'In English' as string | null,
+    facts: ['300 € (alv 0 %) 1–10 hengelle', '1,5 tuntia', 'Kaikki varusteet'],
+  },
+  occasions: {
+    eyebrow: 'Kenelle',
+    heading: 'Sopii porukalle kuin porukalle',
+    items: [
+      {
+        title: 'Virkistys- ja tyky-päivä',
+        text: 'Yritystapahtuma, jossa tiimi oppii yhdessä jotain täysin uutta. Liikuntaa, kilpailua ja paljon naurua ilman, että kenenkään tarvitsee olla urheilija.',
+      },
+      {
+        title: 'Polttarit',
+        text: 'Päivän päähenkilö miekkailupuvussa ja maskissa, ja lopuksi kaksintaistelu koko porukan edessä.',
+      },
+      {
+        title: 'Kaveriporukka',
+        text: 'Synttärit, harrastusporukan vaihtelu tai muuten vain erilainen ilta. Mukaan mahtuu 1–10 henkeä.',
+      },
+    ] as Titled[],
+  },
+  programme: {
+    eyebrow: 'Ohjelma',
+    heading: 'Puolessatoista tunnissa otteluun',
+    steps: [
+      {
+        time: '0–30 MIN',
+        title: 'Lämmittely ja jalkatyö',
+        text: 'Lämmitellään ja opetellaan perusasento, liikkuminen eteen ja taakse sekä syöksy.',
+      },
+      {
+        time: '30–40 MIN',
+        title: 'En garde: varusteet ja turvallisuus',
+        text: 'Puetaan takki, hanska ja maski, ja käydään läpi salin turvallisuussäännöt.',
+      },
+      {
+        time: '40–60 MIN',
+        title: 'Lyönnit ja väistöt',
+        text: 'Ensimmäiset lyönnit parin kanssa, ja miten torjut vastustajan lyönnin ja vastaat heti perään.',
+      },
+      { time: '60–90 MIN', title: 'Allez! Ottelut', text: 'Jokainen ottelee vähintään yhden ottelun kaveria vastaan.' },
+    ],
+  },
+  included: {
+    heading: 'Hintaan sisältyy',
+    items: ['Valmentaja koko ajaksi', 'Kaikki miekkailuvarusteet: maski, takki, hanska ja säilä', 'Salivuoro Tempo Tapanilassa'],
+    price: '300 €',
+    priceNote: 'alv 0 % · 1–10 henkeä',
+  },
+  bring: {
+    heading: 'Ota mukaan',
+    items: ['Sisäliikuntavaatteet', 'Sisäliikuntakengät', 'Juomapullo, täällä tulee hiki'],
+    map: 'kartta',
+  },
+  quote: {
+    eyebrow: 'Tarjouspyyntö',
+    heading: 'Kerro porukasta, niin ehdotamme päivää',
+    lead: 'Kerro ryhmän koko ja muutama sopiva ajankohta. Yli 10 hengen ryhmästä voi myös kysyä.',
+  },
+  /** Pointer to the beginner courses; only on the English page. */
+  keepFencing: null as null | { eyebrow: string; heading: string; paragraphs: string[]; cta: string },
+  instagramHeading: 'Tältä salilla näyttää',
+};
+
+const en: typeof fi = {
+  title: 'Fencing team building in Helsinki',
+  description:
+    'Sabre fencing for team building, corporate events, bachelor and bachelorette parties and groups of friends in Tapanila, Helsinki. 1.5 hours, coach and all equipment included, €300 (VAT 0%) for 1–10 people.',
+  hero: {
+    eyebrow: 'Team building · corporate events · bachelor and bachelorette parties · friends',
+    heading: 'Fencing team events in Helsinki',
+    lead: 'A 90-minute introduction to sabre fencing with a club coach. By the end, <strong>everyone fences a real bout</strong>, even if they have never held a sword.',
+    cta: 'Request a date',
+    ctaTrack: 'Tarjouspyyntö: EN hero',
+    inEnglish: null,
+    facts: ['€300 (VAT 0%) for 1–10 people', '1.5 hours', 'All equipment included'],
+  },
+  occasions: {
+    eyebrow: "Who it's for",
+    heading: 'Works for any group',
+    items: [
+      {
+        title: 'Team building day',
+        text: 'A corporate event where your team learns something completely new together. Exercise, competition and plenty of laughs, and nobody needs to be an athlete.',
+      },
+      {
+        title: 'Bachelor or bachelorette party',
+        text: 'The guest of honour in fencing whites and a mask, finishing with a duel in front of the whole group.',
+      },
+      {
+        title: 'Group of friends',
+        text: 'A birthday, a change from your usual hobby, or just a different kind of evening. Groups of 1–10 people.',
+      },
+    ],
+  },
+  programme: {
+    eyebrow: 'The session',
+    heading: 'From first lunge to first bout',
+    steps: [
+      {
+        time: '0–30 MIN',
+        title: 'Warm-up and footwork',
+        text: 'Warm up, then learn the on-guard position, moving forwards and back, and the lunge.',
+      },
+      {
+        time: '30–40 MIN',
+        title: 'En garde: gear and safety',
+        text: 'Jacket, glove and mask on, and a run-through of the safety rules.',
+      },
+      {
+        time: '40–60 MIN',
+        title: 'Cuts and parries',
+        text: 'Your first cuts with a partner, and how to block an attack and hit back straight away.',
+      },
+      { time: '60–90 MIN', title: 'Allez! Bouts', text: 'Everyone fences at least one bout against someone from the group.' },
+    ],
+  },
+  included: {
+    heading: 'Included',
+    items: ['Coach for the whole session', 'All fencing gear: mask, jacket, glove and sabre', 'Hall time at Tempo Tapanila'],
+    price: '€300',
+    priceNote: 'VAT 0% · 1–10 people',
+  },
+  bring: {
+    heading: 'Bring',
+    items: ['Indoor sports clothes', 'Indoor sports shoes', 'A water bottle, you will sweat'],
+    map: 'map',
+  },
+  quote: {
+    eyebrow: 'Request a date',
+    heading: 'Tell us about your group',
+    lead: 'Group size and a few dates that suit you are enough to get started. Groups over 10 people are welcome to ask.',
+  },
+  keepFencing: {
+    eyebrow: 'Want to keep fencing?',
+    heading: 'Beginner courses',
+    paragraphs: [
+      'The club runs beginner courses every autumn and spring for children (7–9), young people (10–15) and adults (16+).',
+      `The courses are taught in Finnish, but English speakers are welcome. Some of our members don't speak Finnish, and our coaches can explain things in English during training. Questions in English are welcome at ${mail}.`,
+    ],
+    cta: 'Beginner courses',
+  },
+  instagramHeading: 'What it looks like',
+};
+
+const t = { fi, en }[lang];
+// The two language versions space these sections slightly differently.
+const flush = 'padding-top:0';
+---
+
+<BaseLayout
+  lang={lang}
+  page="teamEvents"
+  nav="teamEvents"
+  title={t.title}
+  description={t.description}
+  ogImage={ogImage}
+>
+  <section class="hero page-hero hero-carousel">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">{t.hero.eyebrow}</p>
+        <h1>{t.hero.heading}</h1>
+        <p class="lead" set:html={t.hero.lead} />
+        <div class="btn-row">
+          <a class="btn btn-gold" href={quote} data-track={t.hero.ctaTrack}>{t.hero.cta}</a>
+          {
+            t.hero.inEnglish && (
+              <a class="btn btn-ghost" href={path('teamEvents', 'en')} lang="en">
+                {t.hero.inEnglish}
+              </a>
+            )
+          }
+        </div>
+        <ul class="facts">
+          {t.hero.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </div>
+    <HeroCarousel lang={lang} />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{t.occasions.eyebrow}</p>
+        <h2>{t.occasions.heading}</h2>
+      </div>
+      <div class="occasions">
+        {
+          t.occasions.items.map((item) => (
+            <div class="occasion">
+              <h3>{item.title}</h3>
+              <p class="muted">{item.text}</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style={lang === 'fi' ? flush : undefined}>
+    <div class="wrap split">
+      <div style="display:grid;gap:22px">
+        <div class="section-head" style="margin:0">
+          <p class="eyebrow">{t.programme.eyebrow}</p>
+          <h2>{t.programme.heading}</h2>
+        </div>
+        <ol class="timeline">
+          {
+            t.programme.steps.map((step) => (
+              <li>
+                <span class="t">{step.time}</span>
+                <h3>{step.title}</h3>
+                <p class="muted">{step.text}</p>
+              </li>
+            ))
+          }
+        </ol>
+      </div>
+      <div style="display:grid;gap:20px;align-content:start">
+        <div class="panel" style="display:grid;gap:14px">
+          <h3>{t.included.heading}</h3>
+          <ul class="checklist">
+            {t.included.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="price">{t.included.price}<small>{t.included.priceNote}</small></p>
+        </div>
+        <div class="panel" style="display:grid;gap:14px">
+          <h3>{t.bring.heading}</h3>
+          <ul class="checklist">
+            {t.bring.items.map((item) => <li>{item}</li>)}
+          </ul>
+          <p class="muted">
+            {club.venue}, {club.address} · <a href={club.mapUrl} rel="noopener">{t.bring.map}</a>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section band-blue" id={anchors.quote} style="scroll-margin-top:70px">
+    <div class="wrap split">
+      <div class="section-head" style="margin:0">
+        <p class="eyebrow">{t.quote.eyebrow}</p>
+        <h2>{t.quote.heading}</h2>
+        <p class="lead">{t.quote.lead}</p>
+      </div>
+      <div class="panel" style="color:var(--ink)">
+        <CorporateForm lang={lang} />
+      </div>
+    </div>
+  </section>
+
+  {
+    t.keepFencing && (
+      <section class="section">
+        <div class="wrap" style="display:grid;gap:16px;max-width:820px;margin-inline:auto">
+          <p class="eyebrow">{t.keepFencing.eyebrow}</p>
+          <h2>{t.keepFencing.heading}</h2>
+          {t.keepFencing.paragraphs.map((paragraph) => (
+            <p class="lead muted" set:html={paragraph} />
+          ))}
+          <div class="btn-row">
+            <a class="btn btn-blue" href={path('beginnerCourses', lang)}>
+              {t.keepFencing.cta}
+            </a>
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  <section class="section" style={t.keepFencing ? flush : undefined}>
+    <div class="wrap">
+      <InstagramSection lang={lang} heading={t.instagramHeading} topics={['erayritys', 'eratreenit']} />
+    </div>
+  </section>
+</BaseLayout>

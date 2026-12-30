@@ -1,0 +1,78 @@
+---
+import type { Lang } from '../i18n/routes';
+import { getSeason } from '../lib/content';
+import Piste from './Piste.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Step {
+  call: string;
+  callNote: string;
+  title: string;
+  text: string;
+}
+
+// The three steps from signing up to fencing on: En garde, Prêts, Allez.
+const { lang } = Astro.props;
+const season = (await getSeason())[lang];
+
+const fi: Step[] = [
+  {
+    call: 'En garde!',
+    callNote: 'Valmiusasentoon · ilmoittaudu ja tule paikalle',
+    title: 'Tule sellaisena kuin olet',
+    text: 'Mukaan sisäliikuntavaatteet, sisäkengät ja juomapullo. Maski, takki, hanska ja säilä lainataan seuralta, ja valmentaja näyttää miten ne puetaan.',
+  },
+  {
+    call: 'Prêts?',
+    callNote: 'Valmiina? · alkeiskurssi',
+    title: 'Opit perusteet ryhmässä',
+    text: 'Kurssilla opetellaan perusasento, jalkatyö, lyönnit ja väistöt. Harjoitukset ovat samaan aikaan kuin jatkoryhmällä, joten tutustut samalla seuran muihin miekkailijoihin.',
+  },
+  {
+    call: 'Allez!',
+    callNote: 'Aloittakaa! · jatka miekkailua',
+    title: 'Jatkat samassa ryhmässä',
+    text: `Kurssimaksuun sisältyy kausimaksu, joten treenit jatkuvat samaan aikaan samassa paikassa ${season.continuesUntil} ilman lisämaksua. Seuran varusteita saa käyttää ensimmäisen vuoden.`,
+  },
+];
+const en: Step[] = [
+  {
+    call: 'En garde!',
+    callNote: 'On guard · sign up and turn up',
+    title: 'Come as you are',
+    text: 'Bring indoor sports clothes, indoor shoes and a water bottle. The club lends you a mask, jacket, glove and sabre, and the coach shows you how to put them on.',
+  },
+  {
+    call: 'Prêts?',
+    callNote: 'Ready? · beginner course',
+    title: 'Learn the basics in a group',
+    text: "The course covers the on-guard position, footwork, cuts and parries. Sessions run at the same time as the continuing group, so you get to know the club's other fencers too.",
+  },
+  {
+    call: 'Allez!',
+    callNote: 'Fence! · keep fencing',
+    title: 'Carry on in the same group',
+    text: `The course fee includes the season fee, so training continues at the same time and place ${season.continuesUntil} at no extra cost. You can use the club's equipment for your first year.`,
+  },
+];
+const steps = { fi, en }[lang];
+---
+
+<Piste lang={lang} />
+<ol class="steps">
+  {
+    steps.map((step) => (
+      <li>
+        <p class="step-call">
+          {step.call}
+          <small>{step.callNote}</small>
+        </p>
+        <h3>{step.title}</h3>
+        <p>{step.text}</p>
+      </li>
+    ))
+  }
+</ol>

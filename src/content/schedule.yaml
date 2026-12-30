@@ -1,0 +1,32 @@
+# Weekly training times on the members page.
+days:
+  - id: monday
+    fi: Maanantai
+    en: Monday
+    slots:
+    - time: 18.00–19.00
+      fi: Minijuniorit
+      en: Mini juniors
+    - time: 19.00–21.00
+      fi: Kilparyhmä ja aikuiset
+      en: Competition group and adults
+  - id: wednesday
+    fi: Keskiviikko
+    en: Wednesday
+    slots:
+    - time: 18.00–19.45
+      fi: Nuoret
+      en: Youth
+    - time: 19.30–21.00
+      fi: Vanhemmat juniorit ja aikuiset
+      en: Older juniors and adults
+  - id: friday
+    fi: Perjantai
+    en: Friday
+    slots:
+    - time: 18.00–19.45
+      fi: Nuoret
+      en: Youth
+    - time: 19.30–21.00
+      fi: Vanhemmat juniorit ja aikuiset
+      en: Older juniors and adults

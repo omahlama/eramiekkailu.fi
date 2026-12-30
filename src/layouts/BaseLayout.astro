@@ -1,0 +1,77 @@
+---
+import '@fontsource-variable/archivo/wdth.css';
+import '@fontsource-variable/archivo/wdth-italic.css';
+import '@fontsource-variable/figtree';
+import '../styles/global.css';
+import { getImage } from 'astro:assets';
+import defaultOgImage from '../assets/images/portraits/aikuinen-nainen-2.jpg';
+import Analytics from '../components/Analytics.astro';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import StickyCta from '../components/StickyCta.astro';
+import { formatDate } from '../i18n/date';
+import { otherLang, path, type Lang, type NavSection, type PageKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+  page: PageKey;
+  nav: NavSection;
+  title: string;
+  /** Defaults to the course description with the season start date. */
+  description?: string;
+  ogImage?: ImageMetadata;
+  /** Show the mobile sign-up bar. */
+  stickyCta?: boolean;
+}
+
+const { lang, page, nav, title, description, ogImage = defaultOgImage, stickyCta = false } = Astro.props;
+const t = ui(lang);
+const season = await getSeason();
+const other = otherLang(lang);
+
+const absolute = (p: string) => new URL(p, Astro.site).href;
+const url = absolute(path(page, lang));
+const otherUrl = absolute(path(page, other));
+const start = formatDate(season.groups[0]!.startsOn, lang, { year: true });
+const metaDescription = (description ?? t.description.replace('%START%', start)).trim();
+const fullTitle = `${title} · ${t.siteName}`;
+const og = await getImage({ src: ogImage, format: 'jpg' });
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <title>{fullTitle}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="description" content={metaDescription} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={metaDescription} />
+    <meta property="og:image" content={absolute(og.src)} />
+    <meta property="og:url" content={url} />
+    <meta property="og:site_name" content={t.siteNameOg} />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta property="og:type" content="website" />
+    <link rel="canonical" href={url} />
+    <link rel="alternate" hreflang={lang} href={url} />
+    <link rel="alternate" hreflang={other} href={otherUrl} />
+    <link rel="alternate" hreflang="x-default" href={lang === 'fi' ? url : otherUrl} />
+    <link rel="icon" type="image/png" href="/img/favico/favicon-32x32.png" sizes="32x32" />
+    <link rel="icon" type="image/png" href="/img/favico/favicon-196x196.png" sizes="196x196" />
+    <link rel="apple-touch-icon" href="/img/favico/apple-touch-icon-152x152.png" />
+    <Analytics />
+  </head>
+  <body class:list={{ 'has-sticky': stickyCta }}>
+    <Header lang={lang} page={page} nav={nav} />
+    <main id="content">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+    {stickyCta && <StickyCta lang={lang} />}
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

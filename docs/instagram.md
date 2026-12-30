@@ -1,81 +1,73 @@
-# Instagram-julkaisut sivustolle
+# Instagram posts on the site
 
-Sivusto näyttää seuran Instagram-julkaisut ilman kolmannen osapuolen widgettiä.
-GitHub Action (`.github/workflows/instagram-sync.yml`) hakee julkaisut kerran
-päivässä Instagramin virallisesta rajapinnasta, tallentaa kuvat hakemistoon
-`img/insta/` ja tiedot tiedostoon `_data/instagram.yml`. Uusi commit käynnistää
-GitHub Pagesin päivityksen.
+The site shows the club's Instagram posts without a third-party widget. A
+GitHub Action (`.github/workflows/instagram-sync.yml`) fetches the posts once a
+day from the official Instagram API, saves the images to
+`src/assets/images/instagram/` and the post data to
+`src/content/instagram/posts.json` (generated; do not edit by hand). The new
+commit triggers a deploy.
 
-## Aiheet ohjaavat julkaisut sivuille
+## Topics route posts to pages
 
-Julkaisu saa aihetagin, jos kuvatekstissä on hashtag tai jokin avainsanoista
-(`scripts/instagram-common.mjs`):
+A post gets a topic tag when its caption has the hashtag or one of the keywords
+(`scripts/instagram/common.mjs`):
 
-| Aihetagi      | Avainsanoja                          | Näkyy sivulla                     |
-|---------------|--------------------------------------|-----------------------------------|
-| `eraalkeet`   | alkeis-, avoimet ovet, aloittelija   | Alkeiskurssit                     |
-| `erayritys`   | polttarit, yritys, työporukka, tyky  | Yritys- ja kaveriryhmät           |
-| `eratreenit`  | treenit, harjoitukset                | Yritys- ja kaveriryhmät (toissijainen) |
-| `erakisat`    | kisa, kilpailu, mitali               | (ei vielä käytössä)               |
-| (mikä tahansa) |                                     | Etusivun "Salilta"-osio, uusimmat ensin |
+| Topic tag     | Keywords (Finnish captions)          | Shown on                         |
+|---------------|--------------------------------------|----------------------------------|
+| `eraalkeet`   | alkeis-, avoimet ovet, aloittelija   | Beginner courses                 |
+| `erayritys`   | polttarit, yritys, työporukka, tyky  | Team events                      |
+| `eratreenit`  | treenit, harjoitukset                | Team events (second priority)    |
+| `erakisat`    | kisa, kilpailu, mitali               | (not used yet)                   |
+| (any)         |                                      | Home page, newest first          |
 
-Jos sopivia julkaisuja on liian vähän, sivu täyttää paikat uusimmilla julkaisuilla.
-Hashtagilla (esim. `#erayritys`) julkaisun voi ohjata sivulle, vaikka avainsanaa ei olisi.
+If there are too few matching posts, the page fills the grid with the newest
+posts. A hashtag (e.g. `#erayritys`) routes a post to a page even without a
+keyword. The selection logic is `selectPosts` in `src/lib/instagram.ts`.
 
-## Julkaisun piilottaminen
+## Hiding a post
 
-Lisää julkaisun tunnus (osoitteen `instagram.com/p/<tunnus>/` loppuosa) tiedostoon
-`_data/instagram_piilotetut.yml`. Piilotus säilyy, vaikka julkaisut haetaan uudelleen.
+Add the post's id (the last part of `instagram.com/p/<id>/`) to
+`src/content/instagram/hidden.yaml`. It stays hidden when posts are fetched again.
 
-## Tuonti Instaloader-viennistä
+## Importing from an Instaloader export
 
-Ennen API-tunnusta julkaisut voi tuoda Instaloaderilla ladatusta hakemistosta:
-
-```sh
-node scripts/instagram-import.mjs ~/code/personal/instagram-pictures/tapanilanerafencing
-```
-
-Tuonti ottaa 24 uusinta julkaisua ja tarvittaessa vanhempia alkeiskurssi- ja
-yritysryhmäjulkaisuja (enintään 3 vuotta vanhoja). Kun API-synkronointi otetaan
-käyttöön, se korvaa tuodut julkaisut.
-
-## Käyttöönotto (kerran)
-
-Meta muuttaa kehittäjäportaalia usein, joten tarkista vaiheet ajantasaisista
-ohjeista: <https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login>.
-Vanha Instagram Basic Display API suljettiin joulukuussa 2024, eikä sitä voi käyttää.
-
-1. Muuta @tapanilanerafencing **ammattilaistiliksi** (Business tai Creator):
-   Instagram-sovellus → Asetukset → Tilin tyyppi ja työkalut.
-2. Luo sovellus osoitteessa <https://developers.facebook.com/apps>
-   (tyyppi Business) ja lisää siihen tuote **Instagram** →
-   *API setup with Instagram login*.
-3. Lisää seuran Instagram-tili sovelluksen testaajaksi (Roles → Instagram testers)
-   ja hyväksy kutsu Instagramissa. Omien julkaisujen lukemiseen sovellusta ei
-   tarvitse lähettää Metan tarkistukseen.
-4. Luo sovelluksen asetuksista tilille **pitkäikäinen access token**
-   (oikeus `instagram_business_basic`).
-5. Lisää GitHubissa repositorion asetuksiin (Settings → Secrets and variables → Actions):
-   - `IG_ACCESS_TOKEN`: edellisen kohdan token
-   - `GH_PAT`: fine-grained personal access token tähän repositorioon, oikeus
-     *Secrets: Read and write*. Tällä Action uusii Instagram-tokenin kuukausittain,
-     jottei se vanhene 60 päivän jälkeen.
-6. Käynnistä Actions-välilehdeltä **Instagram sync → Run workflow** ja tarkista,
-   että `_data/instagram.yml` päivittyi.
-
-## Ajo omalla koneella
+Without an API token, posts can be imported from a directory downloaded with
+Instaloader:
 
 ```sh
-IG_ACCESS_TOKEN=... node scripts/instagram-sync.mjs
-bundle exec jekyll serve
+node scripts/instagram/import.mjs ~/code/personal/instagram-pictures/tapanilanerafencing
 ```
 
-## Prototyypin jakaminen
+The import takes the 24 newest posts and, when needed, older beginner-course and
+team-event posts (at most 3 years old). Once the API sync runs, it replaces the
+imported posts.
+
+## One-time setup
+
+Meta changes its developer portal often, so check the steps against the current
+guide: <https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login>.
+The old Instagram Basic Display API was shut down in December 2024 and cannot be used.
+
+1. Make @tapanilanerafencing a **professional account** (Business or Creator):
+   Instagram app → Settings → Account type and tools.
+2. Create an app at <https://developers.facebook.com/apps> (type Business) and
+   add the **Instagram** product → *API setup with Instagram login*.
+3. Add the club's Instagram account as a tester of the app (Roles → Instagram
+   testers) and accept the invitation in Instagram. Reading your own posts does
+   not require Meta's app review.
+4. In the app settings, generate a **long-lived access token** for the account
+   (permission `instagram_business_basic`).
+5. In the GitHub repository settings (Settings → Secrets and variables → Actions) add:
+   - `IG_ACCESS_TOKEN`: the token from the previous step
+   - `GH_PAT`: a fine-grained personal access token for this repository with
+     *Secrets: Read and write*. The Action uses it to refresh the Instagram
+     token monthly so that it does not expire after 60 days.
+6. On the Actions tab run **Instagram sync → Run workflow** and check that
+   `src/content/instagram/posts.json` was updated.
+
+## Running locally
 
 ```sh
-ruby scripts/build-prototype.rb _prototype
+IG_ACCESS_TOKEN=... npm run instagram:sync
+npm run dev
 ```
-
-Rakentaa sivuston prototyyppitilassa (keltainen palkki, ilmoittautumistilan
-vaihdin, ei seurantakoodeja) ja muuttaa linkit suhteellisiksi, jolloin
-`_prototype/index.html` toimii ilman palvelinta.

@@ -1,0 +1,56 @@
+# Coaches on the home page, in display order.
+coaches:
+  - id: samuli
+    name: Samuli Korpimäki
+    photo: "../assets/images/coaches/samuli.jpg"
+    fi:
+      role: Päävalmentaja
+      bio: Opettaa sekä nuoria että aikuisia säilistejä. Kävi keväällä 2022 FIE:n kolmen kuukauden valmentajakoulutuksen Unkarissa. SM5L valitsi hänet vuoden 2022 miekkailuvalmentajaksi.
+    en:
+      role: Head coach
+      bio: Coaches both young and adult sabre fencers. Completed the FIE's three-month coaching course in Hungary in spring 2022, and was named Finland's fencing coach of the year 2022.
+  - id: olli
+    name: Olli Mahlamäki
+    photo: "../assets/images/coaches/olli.jpg"
+    fi:
+      role: Kilparyhmä ja minijuniorit
+      bio: Säilämiekkailun 13-kertainen suomenmestari, joka kilpailee edelleen itse. Miekkailujaoston puheenjohtaja.
+    en:
+      role: Competition group and mini juniors
+      bio: 13-time Finnish sabre champion who still competes. Chair of the fencing section.
+  - id: tommi
+    name: Tommi Högman
+    photo: "../assets/images/coaches/tommi.jpg"
+    fi:
+      role: Nuoret ja alkeiskurssit
+      bio: Erän oma kasvatti, joka miekkailee itse aikuisten ryhmässä.
+    en:
+      role: Youth and beginner courses
+      bio: Learned to fence at Erä and still fences in the adult group.
+  - id: sara
+    name: Sara Salminen
+    photo: "../assets/images/coaches/sara.jpg"
+    fi:
+      role: Kilparyhmä
+      bio: Säilän suomenmestari U17-, U20- (kahdesti) ja naisten sarjassa.
+    en:
+      role: Competition group
+      bio: Finnish sabre champion in the U17, U20 (twice) and women's categories.
+  - id: max
+    name: Max Asplund
+    photo: "../assets/images/coaches/max.jpg"
+    fi:
+      role: Nuoret
+      bio: Miekkaillut Erällä nuoresta asti ja miekkailee itse aikuisten ryhmässä.
+    en:
+      role: Youth
+      bio: Has fenced at Erä since childhood and fences in the adult group.
+  - id: jussi
+    name: Jussi Pirinen
+    photo: "../assets/images/coaches/jussi.jpg"
+    fi:
+      role: Minijuniorit ja nuoret
+      bio: Aloitti miekkailun Erän aikuisryhmässä. Antaa myös oppitunteja nuorille miekkailijoille.
+    en:
+      role: Mini juniors and youth
+      bio: Started fencing in Erä's adult group. Also gives individual lessons to young fencers.

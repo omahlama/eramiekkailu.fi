@@ -1,4 +1,18 @@
-_site
-.jekyll-metadata
+# build output
+dist/
+# generated types
+.astro/
+.cloudflare/
+worker-configuration.d.ts
+
+node_modules/
+npm-debug.log*
+
+# local secrets
+.env
+.env.production
+.dev.vars
+.secrets
+
+.wrangler/
 .DS_Store
-_prototype

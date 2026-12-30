@@ -1,0 +1,31 @@
+{
+  "name": "eramiekkailu-fi",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": ">=22.23.4"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check",
+    "test": "vitest run",
+    "deploy": "cf deploy",
+    "instagram:sync": "node scripts/instagram/sync.mjs",
+    "instagram:import": "node scripts/instagram/import.mjs"
+  },
+  "dependencies": {
+    "@astrojs/cloudflare": "^15.0.1",
+    "@fontsource-variable/archivo": "^6.0.1",
+    "@fontsource-variable/figtree": "^6.0.0",
+    "astro": "^7.5.5",
+    "cf": "^1.4.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "typescript": "^6.0.3",
+    "vitest": "^5.1.2"
+  }
+}

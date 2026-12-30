@@ -1,0 +1,13 @@
+# Club contact details, used in the footer, forms and page texts.
+# The e-mail address is also the form destination in cloudflare.config.ts.
+name: Tapanilan Erä
+section: miekkailujaosto
+email: tapera.miekkailujaosto@gmail.com
+phone: 044 320 4841
+contactPerson: Olli Mahlamäki
+address: Erätie 3, 00700 Helsinki
+venue: Tempo Tapanila
+mapUrl: https://www.google.com/maps/search/?api=1&query=Er%C3%A4tie+3%2C+00700+Helsinki
+instagramUrl: https://www.instagram.com/tapanilanerafencing/
+instagramHandle: tapanilanerafencing
+videoUrl: https://www.youtube.com/watch?v=nFLRsasWPwo
