@@ -1,0 +1,9 @@
+// Cloudflare Workers -asetukset: staattinen Jekyll-sivusto hakemistosta _site.
+// Tuotanto: npx wrangler deploy · esikatselu: npx wrangler versions upload
+{
+  "name": "eramiekkailu-fi",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": "./_site"
+  }
+}

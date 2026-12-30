@@ -3,7 +3,7 @@ host: 0.0.0.0
 safe: false
 
 ### site serving configuration ###
-exclude: [CNAME, README.md, .gitignore, Gemfile, Gemfile.lock, scripts, docs, vendor, _config.prototype.yml]
+exclude: [CNAME, README.md, .gitignore, Gemfile, Gemfile.lock, scripts, docs, vendor, _config.prototype.yml, wrangler.jsonc]
 permalink: / ## disables post output
 timezone: Europe/Helsinki
 lsi: false
