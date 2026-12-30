@@ -81,12 +81,15 @@ came to.
 Configuration:
 
 - Turnstile widget "eramiekkailu.fi forms" (dashboard → Turnstile), registered
-  for `eramiekkailu.fi`, `localhost` and `127.0.0.1`. Its public site key is
-  `forms.turnstileSiteKey` in `src/config.ts`. Preview deployments
-  (`*.workers.dev`) are not registered, so the forms cannot be submitted there.
+  for `eramiekkailu.fi`, `localhost`, `127.0.0.1` and the account's
+  `olli-mahlamaki-cloudflare.workers.dev` (covers every preview URL). Its public
+  site key is `forms.turnstileSiteKey` in `src/config.ts`.
 - Its secret is the Worker secret `TURNSTILE_SECRET_KEY` (dashboard → Worker →
   Settings → Variables and Secrets) and, for `npm run dev` and `npm run
   preview`, the same line in `.dev.vars` (git-ignored, never commit it).
+- Previews do not get the Worker's secrets. A preview gets the secret once with
+  `cf previews deploy --secrets-file .dev.vars` (from that branch) and keeps it
+  in later builds. Until then its form endpoint answers 503.
 - Email Service sending is enabled for `eramiekkailu.fi`. On the Free plan the
   binding can only send to verified destination addresses, so `forms.recipient`
   (`src/config.ts`, also in `cloudflare.config.ts`) must be verified under
