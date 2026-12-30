@@ -2,7 +2,7 @@
 # hakukonekuvaus ja mobiilin ilmoittautumispainike päivittyvät kaikki kerralla
 # molemmilla kielillä. Kielikohtaiset tekstit ovat fi:- ja en:-lohkoissa.
 ilmoittautuminen_auki: true
-jasenmaksu: 14
+jasenmaksu: 16
 jasenmaksu_vuosi: 2027
 myclub_embed: https://tapanilanera.myclub.fi/groups/18430/course_embeds/36575?token=5a413f0fe51bf5ee5861ff442ec675969161fd3e
 fi:
@@ -12,12 +12,15 @@ fi:
   seuraava: Syksyn 2027 alkeiskurssit alkavat elokuussa. Ilmoittautuminen aukeaa kesällä.
   jatkuu_asti: toukokuun loppuun
   koko_kausi: koko kevään
+  # Milloin kurssi- ja jäsenmaksu laskutetaan
+  laskutus: tammikuun aikana
 en:
   nimi: Spring 2027
   nimi_genetiivi: spring
   seuraava: The autumn 2027 beginner courses start in August. Registration opens in the summer.
   jatkuu_asti: until the end of May
   koko_kausi: all spring
+  laskutus: during January
 
 ryhmat:
   - id: minijuniorit
