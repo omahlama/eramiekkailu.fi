@@ -22,9 +22,10 @@ export const site = {
     /** Sender address of the form e-mails; any address on the site's domain. */
     sender: 'lomake@eramiekkailu.fi',
     /**
-     * Cloudflare Turnstile site key (public). While empty, the forms skip the
-     * endpoint and open a pre-filled e-mail instead.
+     * Cloudflare Turnstile site key (public) of the widget "eramiekkailu.fi
+     * forms" (domains eramiekkailu.fi, localhost, 127.0.0.1). Its secret is the
+     * TURNSTILE_SECRET_KEY Worker secret and, locally, in .dev.vars.
      */
-    turnstileSiteKey: '',
+    turnstileSiteKey: '0x4AAAAAAHJfUp5rHlH3KRKS',
   },
 } as const;

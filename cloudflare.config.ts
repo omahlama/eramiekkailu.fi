@@ -15,7 +15,9 @@ export default defineConfig({
     env: {
       ASSETS: bindings.assets(),
       // Sends the form e-mails; can only deliver to the club inbox.
-      EMAIL: bindings.sendEmail({ destinationAddress: FORM_RECIPIENT }),
+      // In `npm run dev` this sends real e-mail through Cloudflare (a remote
+      // binding), so you need to be signed in with `cf auth login`.
+      EMAIL: bindings.sendEmail({ destinationAddress: FORM_RECIPIENT, dev: { remote: true } }),
       // Turnstile secret key for the form endpoint. The value is set outside
       // this file: in the Cloudflare dashboard (Worker > Settings > Variables
       // and Secrets) and, for local dev and preview, in .dev.vars.

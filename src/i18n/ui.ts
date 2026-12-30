@@ -59,7 +59,7 @@ const fi = {
   emailUse: 'Käytämme osoitetta vain kurssitiedotteeseen.',
   interestThanks: 'Kiitos! Saat viestin, kun ilmoittautuminen aukeaa.',
   interestSubject: 'Ilmoita seuraavasta alkeiskurssista',
-  formMailFallback: 'Sähköpostiohjelmasi avautui valmiin viestin kanssa. Lähetä viesti sieltä.',
+  formError: 'Lähetys ei onnistunut. Yritä hetken päästä uudelleen.',
   // Instagram
   instaVideo: 'Video',
   instaAlbum: 'Albumi',
@@ -123,7 +123,7 @@ const en: typeof fi = {
   emailUse: 'We only use your address to tell you about the course.',
   interestThanks: "Thanks! We'll email you when registration opens.",
   interestSubject: 'Notify me about the next beginner course',
-  formMailFallback: 'Your email app opened with the message ready. Send it from there.',
+  formError: 'Sending failed. Please try again in a moment.',
   instaVideo: 'Video',
   instaAlbum: 'Album',
   instaPost: 'Instagram post',

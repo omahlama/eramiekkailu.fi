@@ -106,24 +106,32 @@ describe('composeEmail', () => {
 });
 
 describe('verifyTurnstile', () => {
+  const expected = { action: 'corporate', hostname: 'eramiekkailu.fi' };
+  const good = { success: true, action: 'corporate', hostname: 'eramiekkailu.fi' };
   const respond = (body: unknown, ok = true) =>
     vi.fn(async () => ({ ok, json: async () => body }) as Response) as unknown as typeof fetch;
 
-  it('passes only when Cloudflare confirms the token', async () => {
-    const fetch = respond({ success: true });
-    expect(await verifyTurnstile('token', 'secret', { ip: '1.2.3.4', fetch })).toBe(true);
+  it('passes only when Cloudflare confirms the token for this form and hostname', async () => {
+    const fetch = respond(good);
+    expect(await verifyTurnstile('token', 'secret', expected, { ip: '1.2.3.4', fetch })).toBe(true);
     const body = vi.mocked(fetch).mock.calls[0]![1]!.body as URLSearchParams;
     expect(Object.fromEntries(body)).toEqual({ secret: 'secret', response: 'token', remoteip: '1.2.3.4' });
   });
 
-  it('fails without a token, on rejection and on errors', async () => {
-    expect(await verifyTurnstile('', 'secret', { fetch: respond({ success: true }) })).toBe(false);
-    expect(await verifyTurnstile('token', 'secret', { fetch: respond({ success: false }) })).toBe(false);
-    expect(await verifyTurnstile('token', 'secret', { fetch: respond({}, false) })).toBe(false);
+  it('rejects a token issued for another form or hostname', async () => {
+    expect(await verifyTurnstile('token', 'secret', expected, { fetch: respond({ ...good, action: 'interest' }) })).toBe(false);
+    expect(await verifyTurnstile('token', 'secret', expected, { fetch: respond({ ...good, hostname: 'localhost' }) })).toBe(false);
+  });
+
+  it('fails without a usable token, on rejection and on errors', async () => {
+    expect(await verifyTurnstile('', 'secret', expected, { fetch: respond(good) })).toBe(false);
+    expect(await verifyTurnstile('x'.repeat(2049), 'secret', expected, { fetch: respond(good) })).toBe(false);
+    expect(await verifyTurnstile('token', 'secret', expected, { fetch: respond({ ...good, success: false }) })).toBe(false);
+    expect(await verifyTurnstile('token', 'secret', expected, { fetch: respond(good, false) })).toBe(false);
     const failing = vi.fn(async () => {
       throw new Error('network');
     }) as unknown as typeof fetch;
-    expect(await verifyTurnstile('token', 'secret', { fetch: failing })).toBe(false);
+    expect(await verifyTurnstile('token', 'secret', expected, { fetch: failing })).toBe(false);
   });
 });
 

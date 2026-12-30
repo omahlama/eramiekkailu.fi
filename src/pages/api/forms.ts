@@ -17,7 +17,7 @@ const json = (status: number, body: Record<string, unknown>) =>
  * them to the club inbox. On any non-2xx answer the browser falls back to a
  * pre-filled e-mail, so failing closed here never loses a message.
  */
-export const POST: APIRoute = async ({ request, clientAddress }) => {
+export const POST: APIRoute = async ({ request, url, clientAddress }) => {
   let data: FormData;
   try {
     data = await request.formData();
@@ -35,7 +35,12 @@ export const POST: APIRoute = async ({ request, clientAddress }) => {
   const secret = env.TURNSTILE_SECRET_KEY;
   if (!secret) return json(503, { ok: false, error: 'not-configured' });
   const token = data.get(TURNSTILE_FIELD);
-  const human = await verifyTurnstile(typeof token === 'string' ? token : null, secret, { ip: clientAddress });
+  const human = await verifyTurnstile(
+    typeof token === 'string' ? token : null,
+    secret,
+    { action: submission.form, hostname: url.hostname },
+    { ip: clientAddress },
+  );
   if (!human) return json(403, { ok: false, error: 'turnstile' });
 
   try {

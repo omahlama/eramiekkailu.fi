@@ -71,19 +71,42 @@ The team-event request and the "notify me" form post to `/api/forms/`
 Turnstile token and e-mails the submission to the club through a Cloudflare
 `send_email` binding, with the visitor as Reply-To. Nothing is stored.
 
-If the endpoint is not configured or fails, the form opens a pre-filled e-mail
-in the visitor's mail app instead, so a message is never lost.
+If sending fails, the form keeps what the visitor typed, shows an error and
+gets a fresh Turnstile token so they can try again.
+
+The endpoint accepts a Turnstile token only if it was issued for that form
+(the widget's `data-action` is the form name) on the same hostname the request
+came to.
 
 Configuration:
 
-- `src/config.ts` → `forms.turnstileSiteKey`: the public Turnstile site key.
-  While it is empty, the forms always use the e-mail fallback.
-- Secret `TURNSTILE_SECRET_KEY` on the Worker (dashboard → Worker → Settings →
-  Variables and Secrets). For `npm run preview` put it in `.dev.vars`.
-  Cloudflare's [test keys](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
-  work locally.
-- `src/config.ts` → `forms.recipient` must be a verified destination address in
-  Cloudflare Email Service, and `forms.sender` an address on the site's domain.
+- Turnstile widget "eramiekkailu.fi forms" (dashboard → Turnstile), registered
+  for `eramiekkailu.fi`, `localhost` and `127.0.0.1`. Its public site key is
+  `forms.turnstileSiteKey` in `src/config.ts`. Preview deployments
+  (`*.workers.dev`) are not registered, so the forms cannot be submitted there.
+- Its secret is the Worker secret `TURNSTILE_SECRET_KEY` (dashboard → Worker →
+  Settings → Variables and Secrets) and, for `npm run dev` and `npm run
+  preview`, the same line in `.dev.vars` (git-ignored, never commit it).
+- Email Service sending is enabled for `eramiekkailu.fi`. On the Free plan the
+  binding can only send to verified destination addresses, so `forms.recipient`
+  (`src/config.ts`, also in `cloudflare.config.ts`) must be verified under
+  Email Routing → Destination addresses. `forms.sender` is any address on the
+  domain.
+
+### Forms in local development
+
+`npm run dev` runs the real endpoint: Turnstile works on `localhost`, and the
+e-mail binding is remote (`dev: { remote: true }` in `cloudflare.config.ts`),
+so a test submission sends a **real e-mail** to the club inbox. This needs
+`.dev.vars` with `TURNSTILE_SECRET_KEY` and a signed-in `cf` CLI
+(`npm install --global cf`, then `cf auth login`). Restart the dev server after
+changing `.dev.vars` or `cloudflare.config.ts`.
+
+To test without sending real e-mail, put Cloudflare's always-pass
+[test secret](https://developers.cloudflare.com/turnstile/troubleshooting/testing/)
+in `.dev.vars` and the matching test site key in `src/config.ts`
+temporarily, and remove `remote: true`; the e-mail is then only simulated
+locally.
 
 ## Deployment
 
