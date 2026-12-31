@@ -7,8 +7,13 @@ export const site = {
     plausibleDomain: '',
     /** GA4 measurement id, e.g. "G-XXXXXXX". Empty = disabled. */
     ga4: '',
-    /** Facebook pixel id. Empty = disabled. */
-    facebookPixel: '1819297051630934',
+    /**
+     * Cloudflare Web Analytics site token (public). Cookie-free, so no consent
+     * banner is needed. Site "eramiekkailu.fi" in the dashboard (Analytics &
+     * Logs > Web Analytics), set to manual snippet installation so the beacon
+     * is not injected twice. Empty = disabled.
+     */
+    cloudflareWebAnalyticsToken: '61e5346232ed4c0eb02eec6736963da3',
   },
   forms: {
     /** Endpoint that receives both forms (src/pages/api/forms.ts). */
