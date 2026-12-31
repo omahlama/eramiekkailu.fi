@@ -3,10 +3,6 @@
 export const site = {
   /** Default Open Graph image is set in BaseLayout. */
   analytics: {
-    /** Plausible domain, e.g. "eramiekkailu.fi". Empty = disabled. */
-    plausibleDomain: '',
-    /** GA4 measurement id, e.g. "G-XXXXXXX". Empty = disabled. */
-    ga4: '',
     /**
      * Cloudflare Web Analytics site token (public). Cookie-free, so no consent
      * banner is needed. Site "eramiekkailu.fi" in the dashboard (Analytics &

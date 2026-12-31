@@ -32,7 +32,7 @@ const current = (section: NavSection) => (nav === section ? 'page' : undefined);
       lang={other}
       hreflang={other}
       aria-label={t.otherLanguage}
-      data-track={`Kielivalinta: ${other}`}>{t.otherLanguageShort}</a
+      >{t.otherLanguageShort}</a
     >
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">{t.menu}</button>
     <nav class="nav" id="nav" aria-label={t.mainMenu}>
@@ -40,20 +40,20 @@ const current = (section: NavSection) => (nav === section ? 'page' : undefined);
       <a href={path('teamEvents', lang)} aria-current={current('teamEvents')}>{t.navTeamEvents}</a>
       <a href={coachesPath(lang)}>{t.navCoaches}</a>
       <a href={path('members', lang)} aria-current={current('members')}>{t.navMembers}</a>
-      <a class="nav-lang" href={otherUrl} lang={other} hreflang={other} data-track={`Kielivalinta: ${other}`}
+      <a class="nav-lang" href={otherUrl} lang={other} hreflang={other}
         >{t.otherLanguage}</a
       >
       {
         nav === 'teamEvents' ? (
-          <a class="btn btn-gold" href={`#${anchors.quote}`} data-track="Tarjouspyyntö: valikko">
+          <a class="btn btn-gold" href={`#${anchors.quote}`}>
             {t.ctaQuote}
           </a>
         ) : registrationOpen ? (
-          <a class="btn btn-gold" href={registerPath(lang)} data-track="Ilmoittaudu: valikko">
+          <a class="btn btn-gold" href={registerPath(lang)}>
             {t.ctaSignUp}
           </a>
         ) : (
-          <a class="btn btn-gold" href={registerPath(lang)} data-track="Kiinnostus: valikko">
+          <a class="btn btn-gold" href={registerPath(lang)}>
             {t.ctaNextCourse}
           </a>
         )

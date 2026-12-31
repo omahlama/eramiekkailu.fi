@@ -1,35 +1,12 @@
 ---
 import { site } from '../config';
 
-const { plausibleDomain, ga4, cloudflareWebAnalyticsToken } = site.analytics;
-// Only in built pages, so local development does not show up in the stats.
-const cfBeacon = import.meta.env.PROD && cloudflareWebAnalyticsToken
+// Cloudflare Web Analytics. Only in built pages, so local development does not
+// show up in the stats.
+const { cloudflareWebAnalyticsToken } = site.analytics;
+const beacon = import.meta.env.PROD && cloudflareWebAnalyticsToken
   ? JSON.stringify({ token: cloudflareWebAnalyticsToken })
   : '';
 ---
 
-{
-  plausibleDomain && (
-    <>
-      <script is:inline defer data-domain={plausibleDomain} src="https://plausible.io/js/script.tagged-events.js" />
-      <script is:inline>
-        window.plausible = window.plausible || function () { (window.plausible.q = window.plausible.q || []).push(arguments) }
-      </script>
-    </>
-  )
-}
-{
-  ga4 && (
-    <>
-      <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${ga4}`} />
-      <script is:inline define:vars={{ ga4 }}>
-        window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} window.gtag = gtag; gtag('js', new Date()); gtag('config', ga4);
-      </script>
-    </>
-  )
-}
-{
-  cfBeacon && (
-    <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={cfBeacon} />
-  )
-}
+{beacon && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={beacon} />}

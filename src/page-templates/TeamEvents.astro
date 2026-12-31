@@ -32,7 +32,6 @@ const fi = {
     heading: 'Miekkailua virkistyspäivään',
     lead: 'Puolentoista tunnin tutustuminen säilämiekkailuun valmentajan johdolla. Lopuksi <strong>jokainen ottelee</strong>, myös ne jotka eivät ole koskaan pitäneet miekkaa kädessä.',
     cta: 'Kysy vapaita päiviä',
-    ctaTrack: 'Tarjouspyyntö: hero',
     /** Link to the English page; only on the Finnish page. */
     inEnglish: 'In English' as string | null,
     facts: ['300 € (alv 0 %) 1–10 hengelle', '1,5 tuntia', 'Kaikki varusteet'],
@@ -107,7 +106,6 @@ const en: typeof fi = {
     heading: 'Fencing team events in Helsinki',
     lead: 'A 90-minute introduction to sabre fencing with a club coach. By the end, <strong>everyone fences a real bout</strong>, even if they have never held a sword.',
     cta: 'Request a date',
-    ctaTrack: 'Tarjouspyyntö: EN hero',
     inEnglish: null,
     facts: ['€300 (VAT 0%) for 1–10 people', '1.5 hours', 'All equipment included'],
   },
@@ -199,7 +197,7 @@ const flush = 'padding-top:0';
         <h1>{t.hero.heading}</h1>
         <p class="lead" set:html={t.hero.lead} />
         <div class="btn-row">
-          <a class="btn btn-gold" href={quote} data-track={t.hero.ctaTrack}>{t.hero.cta}</a>
+          <a class="btn btn-gold" href={quote}>{t.hero.cta}</a>
           {
             t.hero.inEnglish && (
               <a class="btn btn-ghost" href={path('teamEvents', 'en')} lang="en">

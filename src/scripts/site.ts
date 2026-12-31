@@ -2,7 +2,6 @@
 
 import { initCarousel } from './carousel';
 import { initForms } from './forms';
-import { initTracking } from './tracking';
 
 /** Mobile menu toggle. */
 function initNav(): void {
@@ -30,7 +29,6 @@ function initStickyCta(): void {
 }
 
 initNav();
-initTracking();
 initCarousel();
 initStickyCta();
 initForms();

@@ -30,7 +30,7 @@ Node version: see `.nvmrc`.
 | Page addresses in both languages | `src/i18n/routes.ts` and the thin route files in `src/pages/` |
 | Shared building blocks | `src/components/`, `src/layouts/` |
 | Styles | `src/styles/global.css` |
-| Analytics ids, form settings | `src/config.ts` |
+| Analytics token, form settings | `src/config.ts` |
 | Instagram posts (generated) | `src/content/instagram/`, see [docs/instagram.md](docs/instagram.md) |
 | Link preview image (og:image) | texts in `src/lib/og-image.ts`, layout in `integrations/og-image/` |
 

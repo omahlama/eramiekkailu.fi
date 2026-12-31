@@ -152,11 +152,11 @@ const t = { fi, en }[lang];
         <div class="btn-row">
           {
             open ? (
-              <a class="btn btn-gold" href={register} data-track="Ilmoittaudu: kurssisivun hero">
+              <a class="btn btn-gold" href={register}>
                 {t.hero.goToRegistration}
               </a>
             ) : (
-              <a class="btn btn-gold" href={register} data-track="Kiinnostus: kurssisivun hero">
+              <a class="btn btn-gold" href={register}>
                 {t.hero.notifyMe}
               </a>
             )
@@ -227,7 +227,7 @@ const t = { fi, en }[lang];
                 </ul>
                 <div class="btn-row">
                   {open && (
-                    <a class="btn btn-gold" href={register} data-track={`Ilmoittaudu: ${group.fi.name}`}>
+                    <a class="btn btn-gold" href={register}>
                       {t.course.signUp(g.name)}
                     </a>
                   )}
