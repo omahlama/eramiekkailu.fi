@@ -32,6 +32,7 @@ Node version: see `.nvmrc`.
 | Styles | `src/styles/global.css` |
 | Analytics ids, form settings | `src/config.ts` |
 | Instagram posts (generated) | `src/content/instagram/`, see [docs/instagram.md](docs/instagram.md) |
+| Link preview image (og:image) | texts in `src/lib/og-image.ts`, layout in `integrations/og-image/` |
 
 Content files are validated by the schemas in `src/content.config.ts`: a typo in
 a field name or a missing English text fails `npm run check` and the build.
@@ -63,6 +64,15 @@ under `/en/`. Every page exists in both:
    template with `lang="fi"` and `lang="en"`.
 
 The language switch and `hreflang` tags are derived from `routes.ts`.
+
+**Change the link preview image.** Pages share one card per language
+(`/og/fi.jpg`, `/og/en.jpg`), drawn at build time from the texts in
+`src/lib/og-image.ts` and the photo, logo and layout in
+`integrations/og-image/render.ts`. `npm run dev` serves it at the same address,
+so open `/og/fi.jpg` to see a change. A page can use a photo instead through
+`BaseLayout`'s `ogImage` prop. The card has no dates on purpose: Facebook and
+WhatsApp cache previews for weeks. Its fonts and the white logo are generated
+files; the scripts in `scripts/og/` remake them.
 
 ## Forms
 
