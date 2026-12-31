@@ -60,12 +60,12 @@ const season = await getSeason();
               <a
                 class="btn btn-blue"
                 href={`${path('beginnerCourses', lang)}#${group.id}`}
-                data-track={`Ryhmäkortti: ${group.fi.name}`}
+               
               >
                 {t.readMore}
               </a>
             ) : (
-              <a class="btn btn-blue" href={registerPath(lang)} data-track={`Kiinnostus: ${group.fi.name}`}>
+              <a class="btn btn-blue" href={registerPath(lang)}>
                 {t.notifyNextCourse}
               </a>
             )}

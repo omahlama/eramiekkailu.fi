@@ -1,18 +1,11 @@
 // Forms: POST to the endpoint (src/pages/api/forms.ts). On failure the form
 // stays filled in, shows an error and gets a fresh Turnstile token for a retry.
 
-import { track } from './tracking';
-
 declare global {
   interface Window {
     turnstile?: { reset: (widget?: string | HTMLElement) => void };
   }
 }
-
-const doneEvents: Record<string, string> = {
-  corporate: 'Tarjouspyyntö lähetetty',
-  interest: 'Kiinnostus lähetetty',
-};
 
 function initForm(form: HTMLFormElement): void {
   const endpoint = form.dataset.endpoint!;
@@ -32,7 +25,6 @@ function initForm(form: HTMLFormElement): void {
         headers: { Accept: 'application/json' },
       });
       if (!response.ok) throw new Error(String(response.status));
-      track(doneEvents[form.dataset.form ?? ''] ?? 'Lomake lähetetty');
       const done = form.parentNode?.querySelector<HTMLElement>('.form-done');
       if (done) {
         done.hidden = false;

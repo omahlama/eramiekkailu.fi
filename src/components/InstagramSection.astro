@@ -8,11 +8,9 @@ interface Props {
   lang: Lang;
   heading: string;
   topics?: string[];
-  /** Analytics event for the follow button. */
-  track?: string;
 }
 
-const { lang, heading, topics, track } = Astro.props;
+const { lang, heading, topics } = Astro.props;
 const t = ui(lang);
 const club = await getClub();
 ---
@@ -22,6 +20,6 @@ const club = await getClub();
     <p class="eyebrow">Instagram @{club.instagramHandle}</p>
     <h2>{heading}</h2>
   </div>
-  <a class="btn btn-ghost" href={club.instagramUrl} rel="noopener" data-track={track}>{t.followOnInstagram}</a>
+  <a class="btn btn-ghost" href={club.instagramUrl} rel="noopener">{t.followOnInstagram}</a>
 </div>
 <InstagramGrid lang={lang} topics={topics} />

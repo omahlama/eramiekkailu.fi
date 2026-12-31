@@ -22,7 +22,7 @@ const posts = selectPosts(all, { hiddenIds, topics, count });
 <div class="insta-grid">
   {
     posts.map((post) => (
-      <a class="insta-post" href={post.permalink} rel="noopener" data-track="Instagram-julkaisu">
+      <a class="insta-post" href={post.permalink} rel="noopener">
         <Image src={post.image} alt={post.alt || t.instaPost} width={Math.min(600, post.image.width)} />
         {post.type === 'VIDEO' && <span class="kind">{t.instaVideo}</span>}
         {post.type === 'CAROUSEL_ALBUM' && <span class="kind">{t.instaAlbum}</span>}

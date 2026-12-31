@@ -134,16 +134,16 @@ const t = { fi, en }[lang];
         <div class="btn-row">
           {
             open ? (
-              <a class="btn btn-gold" href={registerPath(lang)} data-track="Ilmoittaudu: hero">
+              <a class="btn btn-gold" href={registerPath(lang)}>
                 {t.hero.signUp}
               </a>
             ) : (
-              <a class="btn btn-gold" href={registerPath(lang)} data-track="Kiinnostus: hero">
+              <a class="btn btn-gold" href={registerPath(lang)}>
                 {t.hero.notifyMe}
               </a>
             )
           }
-          <a class="btn btn-ghost" href={path('teamEvents', lang)} data-track="Yritykset: hero">{t.hero.teamEvents}</a>
+          <a class="btn btn-ghost" href={path('teamEvents', lang)}>{t.hero.teamEvents}</a>
         </div>
         <ul class="facts">
           {t.hero.facts.map((fact) => <li>{fact}</li>)}
@@ -181,7 +181,7 @@ const t = { fi, en }[lang];
         <h2>{t.teamEvents.heading}</h2>
         <p class="lead">{t.teamEvents.lead}</p>
         <div class="btn-row">
-          <a class="btn btn-gold" href={path('teamEvents', lang)} data-track="Yritykset: etusivun nosto">{t.teamEvents.cta}</a>
+          <a class="btn btn-gold" href={path('teamEvents', lang)}>{t.teamEvents.cta}</a>
           {
             t.teamEvents.inEnglish && (
               <a class="btn btn-ghost" href={path('teamEvents', 'en')} lang="en">
@@ -201,7 +201,7 @@ const t = { fi, en }[lang];
 
   <section class="section">
     <div class="wrap">
-      <InstagramSection lang={lang} heading={t.instagramHeading} track="Instagram: seuraa" />
+      <InstagramSection lang={lang} heading={t.instagramHeading} />
     </div>
   </section>
 
@@ -222,7 +222,7 @@ const t = { fi, en }[lang];
         <p class="eyebrow">{t.faq.eyebrow}</p>
         <h2>{t.faq.heading}</h2>
         <p class="muted" set:html={t.faq.contact} />
-        <a class="video-card" href={club.videoUrl} rel="noopener" style="margin-top:12px" data-track="Video">
+        <a class="video-card" href={club.videoUrl} rel="noopener" style="margin-top:12px">
           <Image src={videoPoster} alt="" width={880} />
           <div><b>{t.faq.video}</b><span class="muted">YouTube</span></div>
         </a>
