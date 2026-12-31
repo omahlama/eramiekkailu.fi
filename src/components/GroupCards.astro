@@ -1,0 +1,77 @@
+---
+import { Image } from 'astro:assets';
+import { dateParts } from '../i18n/date';
+import { path, registerPath, type Lang } from '../i18n/routes';
+import { capitalize, ui } from '../i18n/ui';
+import { getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui(lang);
+const season = await getSeason();
+---
+
+<div class="groups">
+  {
+    season.groups.map((group) => {
+      const g = group[lang];
+      const start = dateParts(group.startsOn, lang, { year: true, capitalize: true });
+      return (
+        <article class="group">
+          <div class="group-photo">
+            <Image src={group.photo} alt={g.photoAlt} width={800} />
+            <span class="group-age">{g.ages}</span>
+          </div>
+          <div class="group-body">
+            <h3>{g.name}</h3>
+            <dl class="group-meta">
+              {g.times.map((time, i) => {
+                const [weekday, hours] = time.split(' ');
+                return (
+                  <div>
+                    <dt>{i === 0 && t.training}</dt>
+                    <dd>
+                      <span class="weekday">{weekday}</span>{hours}
+                    </dd>
+                  </div>
+                );
+              })}
+              <div>
+                <dt>{t.starts}</dt>
+                <dd>
+                  <span class="weekday">{start.weekday}</span>{start.date}
+                </dd>
+              </div>
+              {group.sportsVouchers && (
+                <div>
+                  <dt>{t.payment}</dt>
+                  <dd class="meta-note">{capitalize(t.sportsVouchers)}</dd>
+                </div>
+              )}
+            </dl>
+            <p class="muted">{g.description}</p>
+            <p class="price">
+              {group.price} €<small>{season[lang].wholeSeason}</small>
+            </p>
+            {season.registrationOpen ? (
+              <a
+                class="btn btn-blue"
+                href={`${path('beginnerCourses', lang)}#${group.id}`}
+                data-track={`Ryhmäkortti: ${group.fi.name}`}
+              >
+                {t.readMore}
+              </a>
+            ) : (
+              <a class="btn btn-blue" href={registerPath(lang)} data-track={`Kiinnostus: ${group.fi.name}`}>
+                {t.notifyNextCourse}
+              </a>
+            )}
+          </div>
+        </article>
+      );
+    })
+  }
+</div>

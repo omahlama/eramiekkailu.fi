@@ -1,0 +1,21 @@
+---
+import { getEntry, render } from 'astro:content';
+import type { Lang, PageKey } from '../i18n/routes';
+import ArticleLayout from '../layouts/ArticleLayout.astro';
+
+interface Props {
+  lang: Lang;
+  /** Markdown file src/content/articles/<lang>/<page>.md */
+  page: PageKey;
+}
+
+// Member guides written in Markdown, one file per language.
+const { lang, page } = Astro.props;
+const entry = await getEntry('articles', `${lang}/${page}`);
+if (!entry) throw new Error(`Missing article: src/content/articles/${lang}/${page}.md`);
+const { Content } = await render(entry);
+---
+
+<ArticleLayout lang={lang} page={page} nav="members" title={entry.data.title} description={entry.data.description}>
+  <Content />
+</ArticleLayout>

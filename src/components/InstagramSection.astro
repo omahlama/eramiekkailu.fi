@@ -1,0 +1,27 @@
+---
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { getClub } from '../lib/content';
+import InstagramGrid from './InstagramGrid.astro';
+
+interface Props {
+  lang: Lang;
+  heading: string;
+  topics?: string[];
+  /** Analytics event for the follow button. */
+  track?: string;
+}
+
+const { lang, heading, topics, track } = Astro.props;
+const t = ui(lang);
+const club = await getClub();
+---
+
+<div class="insta-head">
+  <div class="section-head" style="margin:0">
+    <p class="eyebrow">Instagram @{club.instagramHandle}</p>
+    <h2>{heading}</h2>
+  </div>
+  <a class="btn btn-ghost" href={club.instagramUrl} rel="noopener" data-track={track}>{t.followOnInstagram}</a>
+</div>
+<InstagramGrid lang={lang} topics={topics} />

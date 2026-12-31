@@ -1,0 +1,45 @@
+---
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { getSeason } from '../lib/content';
+import FormShell from './FormShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+// "Notify me when registration opens"; shown while registration is closed.
+const { lang } = Astro.props;
+const t = ui(lang);
+const season = await getSeason();
+---
+
+<FormShell lang={lang} form="interest" thanks={t.interestThanks}>
+  <div class="field">
+    <label for="i-email">{t.email}</label><input
+      id="i-email"
+      name="email"
+      type="email"
+      required
+      autocomplete="email"
+      placeholder={t.emailPlaceholder}
+    />
+  </div>
+  <fieldset class="field">
+    <legend>{t.whichGroup}</legend>
+    <div class="chips">
+      {
+        season.groups.map((group) => (
+          <label>
+            <input type="checkbox" id={`i-${group.id}`} name="groups" value={group.fi.name} /> {group[lang].name}{' '}
+            {group[lang].ages}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <Fragment slot="after">
+    <button class="btn btn-gold" type="submit">{t.notifyMe}</button>
+    <p class="note" style="margin:0">{t.emailUse}</p>
+  </Fragment>
+</FormShell>

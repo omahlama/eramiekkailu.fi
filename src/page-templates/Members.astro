@@ -1,0 +1,85 @@
+---
+import { path, type Lang, type PageKey } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getClub, getSchedule } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const shared = ui(lang);
+const club = await getClub();
+const schedule = await getSchedule();
+
+// Page texts. `en` is typed after `fi`: a missing translation is a type error.
+const fi = {
+  title: 'Jäsenille',
+  eyebrow: 'Jäsenille',
+  heading: 'Harjoitusajat',
+  guidesHeading: 'Ohjeet ja säännöt',
+  guides: {
+    gymRules: 'Käyttäytyminen, turvallisuus, varusteet ja maksut',
+    equipment: 'Mitä hankitaan ja mistä, kun lainavuosi päättyy',
+    competing: 'Lisenssit, kisakalenteri ja kisapäivän kulku',
+    fencerOfTheSeason: 'Palkitut vuodesta 2005',
+  },
+};
+const en: typeof fi = {
+  title: 'For members',
+  eyebrow: 'For members',
+  heading: 'Training times',
+  guidesHeading: 'Guides and rules',
+  guides: {
+    gymRules: 'Conduct, safety, equipment and fees',
+    equipment: 'What to buy and where, once your loan year ends',
+    competing: 'Licences, the competition calendar and how a competition day works',
+    fencerOfTheSeason: 'Award winners since 2005',
+  },
+};
+const t = { fi, en }[lang];
+const guides = Object.entries(t.guides) as [PageKey & keyof typeof t.guides, string][];
+---
+
+<BaseLayout lang={lang} page="members" nav="members" title={t.title}>
+  <section class="section">
+    <div class="wrap" style="display:grid;gap:56px">
+      <div style="display:grid;gap:24px">
+        <div class="section-head" style="margin:0">
+          <p class="eyebrow">{t.eyebrow}</p>
+          <h1 style="font-size:clamp(2.2rem,5vw,3.4rem)">{t.heading}</h1>
+          <p class="muted">{club.venue}, {club.address}</p>
+        </div>
+        <div class="schedule">
+          {
+            schedule.map((day) => (
+              <div class="day">
+                <h3>{day[lang]}</h3>
+                {day.slots.map((slot) => (
+                  <div class="slot">
+                    <b>{slot.time}</b>
+                    <span>{slot[lang]}</span>
+                  </div>
+                ))}
+              </div>
+            ))
+          }
+        </div>
+      </div>
+      <div style="display:grid;gap:20px">
+        <h2>{t.guidesHeading}</h2>
+        <div class="member-links">
+          {
+            guides.map(([page, summary]) => (
+              <a href={path(page, lang)}>
+                <b>{shared[page]}</b>
+                <span>{summary}</span>
+              </a>
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

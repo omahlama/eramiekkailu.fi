@@ -1,0 +1,16 @@
+---
+import type { ComponentProps } from 'astro/types';
+import BaseLayout from './BaseLayout.astro';
+
+type Props = ComponentProps<typeof BaseLayout>;
+---
+
+<BaseLayout {...Astro.props}>
+  <div class="section">
+    <div class="wrap">
+      <article class="article">
+        <slot />
+      </article>
+    </div>
+  </div>
+</BaseLayout>

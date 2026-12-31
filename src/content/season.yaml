@@ -1,0 +1,97 @@
+# The current season. Updating this file updates the home page, the course
+# page, the search-engine description and the mobile sign-up bar in both
+# languages. Language-specific texts live in the fi: and en: blocks.
+#
+# registrationOpen: true = sign-up buttons and the myClub form are shown,
+#   false = the "notify me" form is shown and fi/en.nextCourse is used.
+# fi/en.invoicing: when the course and membership fees are invoiced.
+# groups[].id is also the #anchor on the course page; do not rename lightly.
+registrationOpen: true
+membershipFee: 16
+membershipFeeYear: 2027
+myclubEmbedUrl: https://tapanilanera.myclub.fi/groups/18430/course_embeds/36575?token=5a413f0fe51bf5ee5861ff442ec675969161fd3e
+fi:
+  name: Kevät 2027
+  nameGenitive: kevään
+  nextCourse: Syksyn 2027 alkeiskurssit alkavat elokuussa. Ilmoittautuminen aukeaa kesällä.
+  continuesUntil: toukokuun loppuun
+  wholeSeason: koko kevään
+  invoicing: tammikuun aikana
+en:
+  name: Spring 2027
+  nameGenitive: spring
+  nextCourse: The autumn 2027 beginner courses start in August. Registration opens in the summer.
+  continuesUntil: until the end of May
+  wholeSeason: all spring
+  invoicing: during January
+groups:
+- id: minijuniorit
+  photo: "../assets/images/portraits/minijuniori.jpg"
+  startsOn: 2027-01-11
+  sessionsPerWeek: 1
+  price: 120
+  sportsVouchers: false
+  fi:
+    name: Minijuniorit
+    ages: 7–9 v
+    audience: tytöt ja pojat
+    photoAlt: Minijuniori miekkailupuvussa, maski kainalossa
+    times:
+    - Ma 18.00–19.00
+    description: Leikinomaisia harjoituksia, joissa opetellaan liikkumista, tasapainoa ja säilän käsittelyä. Kerran viikossa koko kevään.
+  en:
+    name: Mini juniors
+    ages: 7–9 yrs
+    audience: girls and boys
+    photoAlt: A young fencer in fencing whites, mask under the arm
+    times:
+    - Mon 18.00–19.00
+    description: Playful sessions where children learn to move, keep their balance and handle a sabre. Once a week all spring.
+- id: nuoret
+  photo: "../assets/images/portraits/nuori-tytto.jpg"
+  startsOn: 2027-01-13
+  sessionsPerWeek: 2
+  price: 240
+  sportsVouchers: false
+  fi:
+    name: Nuoret
+    ages: 10–15 v
+    audience: tytöt ja pojat
+    photoAlt: Nuori miekkailija miekkailupuvussa, maski kädessä
+    times:
+    - Ke 18.00–19.45
+    - Pe 18.00–19.45
+    description: Kahdet harjoitukset viikossa. Opetellaan jalkatyö, lyönnit ja väistöt, ja päästään otteluihin samanikäisten kanssa.
+  en:
+    name: Youth
+    ages: 10–15 yrs
+    audience: girls and boys
+    photoAlt: A young fencer in fencing whites, mask in hand
+    times:
+    - Wed 18.00–19.45
+    - Fri 18.00–19.45
+    description: Two sessions a week. You learn footwork, cuts and parries, and fence bouts against people your own age.
+- id: aikuiset
+  photo: "../assets/images/portraits/aikuinen-mies.jpg"
+  startsOn: 2027-01-13
+  sessionsPerWeek: 2
+  price: 280
+  sportsVouchers: true
+  fi:
+    name: Aikuiset
+    ages: 16+ v
+    audience: naiset ja miehet
+    photoAlt: Aikuinen miekkailija sähkötakissa, maski kädessä
+    times:
+    - Ke 19.30–21.00
+    - Pe 19.30–21.00
+    description: Kahdet harjoitukset viikossa. Aiempaa urheilutaustaa ei tarvita; samassa salissa treenaa kuntoilijoita ja kilpamiekkailijoita.
+  en:
+    name: Adults
+    ages: 16+ yrs
+    audience: women and men
+    photoAlt: An adult fencer in a lamé jacket, mask in hand
+    times:
+    - Wed 19.30–21.00
+    - Fri 19.30–21.00
+    description: 'Two sessions a week. No sports background needed: recreational fencers and competitive fencers train in the same hall.'

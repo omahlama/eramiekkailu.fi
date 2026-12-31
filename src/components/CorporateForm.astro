@@ -1,0 +1,94 @@
+---
+import type { Lang } from '../i18n/routes';
+import { getClub } from '../lib/content';
+import FormShell from './FormShell.astro';
+
+interface Props {
+  lang: Lang;
+}
+
+const fi = {
+  name: 'Nimi',
+  organisation: 'Yritys tai ryhmä',
+  email: 'Sähköposti',
+  phone: 'Puhelin',
+  occasion: 'Tilaisuus',
+  occasions: ['Virkistyspäivä', 'Polttarit', 'Kaveriporukka', 'Muu'],
+  groupSize: 'Ryhmän koko',
+  groupSizePlaceholder: 'esim. 8',
+  dates: 'Toivottu ajankohta',
+  datesPlaceholder: 'esim. maaliskuun lauantai',
+  message: 'Lisätiedot',
+  submit: 'Lähetä tarjouspyyntö',
+  note: 'Vastaamme yleensä muutaman päivän sisällä. Voit myös lähettää sähköpostia:',
+  thanks: 'Kiitos! Palaamme asiaan pian.',
+};
+const en: typeof fi = {
+  name: 'Your name',
+  organisation: 'Company or group',
+  email: 'Email',
+  phone: 'Phone',
+  occasion: 'Occasion',
+  occasions: ['Team day', 'Bachelor/ette party', 'Friends', 'Other'],
+  groupSize: 'Group size',
+  groupSizePlaceholder: 'e.g. 8',
+  dates: 'Preferred dates',
+  datesPlaceholder: 'e.g. a Saturday in March',
+  message: 'Anything else?',
+  submit: 'Send request',
+  note: 'We usually reply within a few days. You can also email',
+  thanks: "Thanks! We'll get back to you soon.",
+};
+
+const { lang } = Astro.props;
+const t = { fi, en }[lang];
+const club = await getClub();
+---
+
+<FormShell lang={lang} form="corporate" thanks={t.thanks}>
+  <div class="row2">
+    <div class="field"><label for="c-name">{t.name}</label><input id="c-name" name="name" required autocomplete="name" /></div>
+    <div class="field">
+      <label for="c-org">{t.organisation}</label><input id="c-org" name="organisation" autocomplete="organization" />
+    </div>
+  </div>
+  <div class="row2">
+    <div class="field">
+      <label for="c-email">{t.email}</label><input id="c-email" name="email" type="email" required autocomplete="email" />
+    </div>
+    <div class="field"><label for="c-phone">{t.phone}</label><input id="c-phone" name="phone" type="tel" autocomplete="tel" /></div>
+  </div>
+  <fieldset class="field">
+    <legend>{t.occasion}</legend>
+    <div class="chips">
+      {
+        t.occasions.map((occasion, i) => (
+          <label>
+            <input type="radio" id={`c-occasion-${i + 1}`} name="occasion" value={occasion} checked={i === 0} /> {occasion}
+          </label>
+        ))
+      }
+    </div>
+  </fieldset>
+  <div class="row2">
+    <div class="field">
+      <label for="c-size">{t.groupSize}</label><input
+        id="c-size"
+        name="groupSize"
+        type="number"
+        min="1"
+        max="60"
+        inputmode="numeric"
+        placeholder={t.groupSizePlaceholder}
+      />
+    </div>
+    <div class="field">
+      <label for="c-dates">{t.dates}</label><input id="c-dates" name="dates" placeholder={t.datesPlaceholder} />
+    </div>
+  </div>
+  <div class="field"><label for="c-message">{t.message}</label><textarea id="c-message" name="message"></textarea></div>
+  <Fragment slot="after">
+    <button class="btn btn-gold" type="submit">{t.submit}</button>
+    <p class="note" style="margin:0">{t.note} <a href={`mailto:${club.email}`}>{club.email}</a></p>
+  </Fragment>
+</FormShell>

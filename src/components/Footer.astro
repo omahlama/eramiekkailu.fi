@@ -1,0 +1,64 @@
+---
+import { Image } from 'astro:assets';
+import sectionLogo from '../assets/images/logos/logo_miekkailu.png';
+import clubLogo from '../assets/images/logos/logo_tapanilan_era.png';
+import { path, type Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { getClub } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = ui(lang);
+const club = await getClub();
+// "044 320 4841" -> "+358443204841"
+const tel = `+358${club.phone.replaceAll(' ', '').slice(1)}`;
+---
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>{t.footerHeading}</h3>
+        <p>{club.venue}<br />{club.address}</p>
+        <p style="margin-top:8px"><a href={club.mapUrl} rel="noopener">{t.footerMap}</a></p>
+        <div class="footer-logos">
+          <Image src={sectionLogo} alt={t.siteNameOg} width={300} style="height:96px" />
+        </div>
+        <div class="footer-club">
+          <Image src={clubLogo} alt="Tapanilan Erä ry" width={144} />
+          <p>{t.footerClub}</p>
+        </div>
+      </div>
+      <div>
+        <h3>{t.footerContact}</h3>
+        <ul>
+          <li>{club.contactPerson}</li>
+          <li><a href={`mailto:${club.email}`}>{club.email}</a></li>
+          <li><a href={`tel:${tel}`}>{club.phone}</a></li>
+          <li><a href={club.instagramUrl} rel="noopener">Instagram @{club.instagramHandle}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{t.footerStart}</h3>
+        <ul>
+          <li><a href={path('beginnerCourses', lang)}>{t.navBeginnerCourses}</a></li>
+          <li><a href={path('teamEvents', lang)}>{t.navTeamEvents}</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>{t.footerMembers}</h3>
+        <ul>
+          <li><a href={path('members', lang)}>{t.trainingTimes}</a></li>
+          <li><a href={path('gymRules', lang)}>{t.gymRules}</a></li>
+          <li><a href={path('equipment', lang)}>{t.equipment}</a></li>
+          <li><a href={path('competing', lang)}>{t.competing}</a></li>
+          <li><a href={path('fencerOfTheSeason', lang)}>{t.fencerOfTheSeason}</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="footer-small">{t.copyright}</p>
+  </div>
+</footer>

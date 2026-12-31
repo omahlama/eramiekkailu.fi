@@ -1,0 +1,39 @@
+---
+import { site } from '../config';
+import type { Lang } from '../i18n/routes';
+import { ui } from '../i18n/ui';
+import { HONEYPOT_FIELD, type FormId } from '../lib/forms/fields';
+
+interface Props {
+  lang: Lang;
+  form: FormId;
+  /** Shown in place of the form after a successful submission. */
+  thanks: string;
+}
+
+// Shared wrapper of both forms. Submitting is handled in src/scripts/forms.ts,
+// which POSTs to the endpoint protected by Turnstile.
+const { lang, form, thanks } = Astro.props;
+const t = ui(lang);
+const { endpoint, turnstileSiteKey } = site.forms;
+---
+
+<form class="form" data-form={form} data-endpoint={endpoint}>
+  <input type="hidden" name="form" value={form} />
+  <input type="hidden" name="lang" value={lang} />
+  <div class="hp" aria-hidden="true">
+    <label>Website <input name={HONEYPOT_FIELD} tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <slot />
+  <div
+    class="cf-turnstile"
+    data-sitekey={turnstileSiteKey}
+    data-action={form}
+    data-language={lang}
+    data-appearance="interaction-only"
+  />
+  <p class="form-error" role="alert" tabindex="-1" hidden>{t.formError}</p>
+  <slot name="after" />
+</form>
+<div class="form-done" hidden tabindex="-1"><b>{thanks}</b></div>
+<script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>

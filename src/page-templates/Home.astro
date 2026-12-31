@@ -1,0 +1,233 @@
+---
+import { Image } from 'astro:assets';
+import videoPoster from '../assets/images/video-poster.jpg';
+import BeginnerFaq from '../components/BeginnerFaq.astro';
+import Coaches from '../components/Coaches.astro';
+import GroupCards from '../components/GroupCards.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import InstagramSection from '../components/InstagramSection.astro';
+import StartPath from '../components/StartPath.astro';
+import { formatDate } from '../i18n/date';
+import { anchors, path, registerPath, type Lang } from '../i18n/routes';
+import { capitalize } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getClub, getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const season = await getSeason();
+const club = await getClub();
+const s = season[lang];
+const open = season.registrationOpen;
+const firstStart = formatDate(season.groups[0]!.startsOn, lang);
+const secondStart = formatDate(season.groups[1]!.startsOn, lang);
+const mail = `<a href="mailto:${club.email}">${club.email}</a>`;
+
+// Page texts. `en` is typed after `fi`: a missing translation is a type error.
+// Texts with markup are HTML strings.
+const fi = {
+  title: 'Miekkailuseura Helsingissä',
+  hero: {
+    eyebrowOpen: `${s.name} · ilmoittautuminen auki`,
+    eyebrowClosed: 'Seuraavat kurssit elokuussa',
+    heading: 'Miekkailijaksi Tapanilassa',
+    leadOpen: `Säilämiekkailun alkeiskurssit lapsille, nuorille ja aikuisille Helsingin Tapanilassa. ${capitalize(s.nameGenitive)} kurssit alkavat <strong>${firstStart}</strong> ja <strong>${secondStart}</strong> Paikat täytetään ilmoittautumisjärjestyksessä.`,
+    leadClosed: `Säilämiekkailun alkeiskurssit lapsille, nuorille ja aikuisille Helsingin Tapanilassa. ${s.nextCourse} Jätä sähköpostisi, niin kerromme heti kun ilmoittautuminen aukeaa.`,
+    signUp: 'Ilmoittaudu kurssille',
+    notifyMe: 'Ilmoita minulle',
+    teamEvents: 'Yritys- ja polttariryhmät',
+    facts: ['Varusteet lainaksi', `Treenit jatkuvat ${s.continuesUntil}`, 'Aiempaa kokemusta ei tarvita'],
+  },
+  groups: {
+    eyebrow: `Alkeiskurssit · ${s.name}`,
+    heading: 'Valitse ryhmä',
+    lead: 'Kaikissa ryhmissä on sama ajatus: perusteet kuntoon pätevien valmentajien kanssa, ja kurssin jälkeen jatketaan samassa ryhmässä.',
+  },
+  path: { eyebrow: 'Miten aloitan?', heading: 'Ensimmäisestä treenistä otteluun' },
+  teamEvents: {
+    eyebrow: 'Yritys-, kaveri- ja polttariryhmät',
+    heading: 'Virkistyspäivä, jossa jokainen pääsee otteluun',
+    lead: 'Puolessatoista tunnissa opetellaan jalkatyö, lyönnit ja väistöt niin, että jokainen pystyy turvallisesti ottelemaan kaveria vastaan. Valmentaja ja kaikki varusteet sisältyvät hintaan.',
+    cta: 'Katso ohjelma ja kysy päivää',
+    /** Link to the English page; only on the Finnish page. */
+    inEnglish: 'In English' as string | null,
+    price: '300 €',
+    priceNote: 'alv 0 %',
+    group: '1–10 hengen ryhmä, 1,5 tuntia',
+    perPerson: 'Kymmenen hengen ryhmälle 30 € / henkilö',
+  },
+  instagramHeading: 'Salilta',
+  coaches: {
+    eyebrow: 'Valmentajat',
+    heading: 'Opit suomenmestareilta',
+    lead: 'Tapanilan Erän miekkailujaosto on säilään keskittynyt miekkailuseura Pohjois-Helsingissä. Erällä harjoittelevat yhdessä kuntoilijat ja maailmalla kilpailevat urheilijat. Valmentajilla on vuosikymmenten kokemus ja useita suomenmestaruuksia.',
+  },
+  faq: {
+    eyebrow: 'Usein kysyttyä',
+    heading: 'Kysymyksiä ennen aloittamista',
+    contact: `Jos vastausta ei löydy, ota yhteyttä: ${mail} tai ${club.phone}.`,
+    video: 'Katso video: mitä miekkailu on?',
+  },
+};
+
+const en: typeof fi = {
+  title: 'Sabre fencing in Helsinki',
+  hero: {
+    eyebrowOpen: `${s.name} · registration open`,
+    eyebrowClosed: 'Next courses in August',
+    heading: 'Learn to fence in Tapanila',
+    leadOpen: `Sabre beginner courses for children, young people and adults in Tapanila, Helsinki. The ${s.nameGenitive} courses start on <strong>${firstStart}</strong> and <strong>${secondStart}</strong>. Places go in order of registration.`,
+    leadClosed: `Sabre beginner courses for children, young people and adults in Tapanila, Helsinki. ${s.nextCourse} Leave your email and we'll tell you as soon as registration opens.`,
+    signUp: 'Sign up for a course',
+    notifyMe: 'Notify me',
+    teamEvents: 'Team events and groups',
+    facts: ['Equipment provided', `Training continues ${s.continuesUntil}`, 'No experience needed'],
+  },
+  groups: {
+    eyebrow: `Beginner courses · ${s.name}`,
+    heading: 'Choose your group',
+    lead: 'Every group works the same way: get the basics right with qualified coaches, then carry on in the same group after the course. Courses are taught in Finnish, and English speakers are welcome.',
+  },
+  path: { eyebrow: 'How do I start?', heading: 'From your first session to your first bout' },
+  teamEvents: {
+    eyebrow: 'Team events and groups',
+    heading: 'A team day where everyone gets to fence a bout',
+    lead: 'In an hour and a half you learn footwork, cuts and parries, so that everyone can safely fence a bout against a friend. The coach and all equipment are included.',
+    cta: 'See the programme and request a date',
+    inEnglish: null,
+    price: '€300',
+    priceNote: 'VAT 0%',
+    group: 'Groups of 1–10 people, 1.5 hours',
+    perPerson: '€30 per person for a group of ten',
+  },
+  instagramHeading: 'From the hall',
+  coaches: {
+    eyebrow: 'Coaches',
+    heading: 'Learn from Finnish champions',
+    lead: 'Tapanilan Erä is a sabre fencing club in north Helsinki. At Erä, recreational fencers train alongside athletes who compete internationally. Our coaches have decades of experience and many national championships.',
+  },
+  faq: {
+    eyebrow: 'Frequently asked',
+    heading: 'Questions before you start',
+    contact: `Can't find the answer? Get in touch: ${mail} or ${club.phone}.`,
+    video: 'Watch: what is fencing?',
+  },
+};
+
+const t = { fi, en }[lang];
+---
+
+<BaseLayout lang={lang} page="home" nav="home" title={t.title} stickyCta>
+  <section class="hero hero-carousel">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">
+          <span class:list={['lamp', open ? 'lamp-green' : 'lamp-red']} aria-hidden="true"></span>{
+            open ? t.hero.eyebrowOpen : t.hero.eyebrowClosed
+          }
+        </p>
+        <h1>{t.hero.heading}</h1>
+        <p class="lead" set:html={open ? t.hero.leadOpen : t.hero.leadClosed} />
+        <div class="btn-row">
+          {
+            open ? (
+              <a class="btn btn-gold" href={registerPath(lang)} data-track="Ilmoittaudu: hero">
+                {t.hero.signUp}
+              </a>
+            ) : (
+              <a class="btn btn-gold" href={registerPath(lang)} data-track="Kiinnostus: hero">
+                {t.hero.notifyMe}
+              </a>
+            )
+          }
+          <a class="btn btn-ghost" href={path('teamEvents', lang)} data-track="Yritykset: hero">{t.hero.teamEvents}</a>
+        </div>
+        <ul class="facts">
+          {t.hero.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </div>
+    <HeroCarousel lang={lang} />
+  </section>
+
+  <section class="section" id="ryhmat">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{t.groups.eyebrow}</p>
+        <h2>{t.groups.heading}</h2>
+        <p class="lead muted">{t.groups.lead}</p>
+      </div>
+      <GroupCards lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{t.path.eyebrow}</p>
+        <h2>{t.path.heading}</h2>
+      </div>
+      <StartPath lang={lang} />
+    </div>
+  </section>
+
+  <section class="band-blue section">
+    <div class="wrap corp-teaser">
+      <div style="display:grid;gap:18px">
+        <p class="eyebrow">{t.teamEvents.eyebrow}</p>
+        <h2>{t.teamEvents.heading}</h2>
+        <p class="lead">{t.teamEvents.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href={path('teamEvents', lang)} data-track="Yritykset: etusivun nosto">{t.teamEvents.cta}</a>
+          {
+            t.teamEvents.inEnglish && (
+              <a class="btn btn-ghost" href={path('teamEvents', 'en')} lang="en">
+                {t.teamEvents.inEnglish}
+              </a>
+            )
+          }
+        </div>
+      </div>
+      <div class="corp-price">
+        <p class="price">{t.teamEvents.price}<small>{t.teamEvents.priceNote}</small></p>
+        <p>{t.teamEvents.group}</p>
+        <p style="opacity:.8">{t.teamEvents.perPerson}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <InstagramSection lang={lang} heading={t.instagramHeading} track="Instagram: seuraa" />
+    </div>
+  </section>
+
+  <section class="section" id={anchors.coaches[lang]} style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{t.coaches.eyebrow}</p>
+        <h2>{t.coaches.heading}</h2>
+        <p class="lead muted">{t.coaches.lead}</p>
+      </div>
+      <Coaches lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0" id="ukk">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="eyebrow">{t.faq.eyebrow}</p>
+        <h2>{t.faq.heading}</h2>
+        <p class="muted" set:html={t.faq.contact} />
+        <a class="video-card" href={club.videoUrl} rel="noopener" style="margin-top:12px" data-track="Video">
+          <Image src={videoPoster} alt="" width={880} />
+          <div><b>{t.faq.video}</b><span class="muted">YouTube</span></div>
+        </a>
+      </div>
+      <BeginnerFaq lang={lang} />
+    </div>
+  </section>
+</BaseLayout>

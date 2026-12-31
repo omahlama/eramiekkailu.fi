@@ -1,0 +1,27 @@
+---
+import { Image } from 'astro:assets';
+import type { Lang } from '../i18n/routes';
+import { getCoaches } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const coaches = await getCoaches();
+---
+
+<div class="coaches">
+  {
+    coaches.map((coach) => (
+      <div class="coach">
+        <Image src={coach.photo} alt={coach.name} width={84} height={84} densities={[1, 2]} />
+        <div>
+          <h3>{coach.name}</h3>
+          <p class="role">{coach[lang].role}</p>
+          <p>{coach[lang].bio}</p>
+        </div>
+      </div>
+    ))
+  }
+</div>

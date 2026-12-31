@@ -1,0 +1,132 @@
+---
+import { path, type Lang } from '../i18n/routes';
+import { getClub, getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+interface Question {
+  question: string;
+  /** Paragraphs; may contain links (HTML). */
+  answer: string[];
+}
+
+const { lang } = Astro.props;
+const season = await getSeason();
+const club = await getClub();
+const s = season[lang];
+const [mini, youth, adults] = season.groups.map((g) => g.price);
+const link = (href: string, text: string) => `<a href="${href}">${text}</a>`;
+const mail = link(`mailto:${club.email}`, club.email);
+
+const fi: Question[] = [
+  {
+    question: 'Onko miekkailu turvallista?',
+    answer: [
+      'Kaikilla on aina maski, suojapuku ja hanska, ja turvallisuussäännöt käydään läpi heti ensimmäisellä kerralla. Valmentajat valvovat kaikkia harjoituksia. Säilät ovat taipuisia ja niiden päät tylppiä.',
+    ],
+  },
+  {
+    question: 'Tarvitseeko omia varusteita?',
+    answer: [
+      'Ei. Miekkailuvarusteiden laina kuuluu kurssin hintaan, ja seuran varusteita saa käyttää ensimmäisen vuoden ajan. Mukaan tarvitset vain sisäliikuntavaatteet, sisäkengät ja juomapullon.',
+      `Kun miekkailun aloituksesta on kulunut vuosi, hankitaan omat varusteet. ${link(path('equipment', 'fi'), 'Ohjeet omien varusteiden hankintaan')}.`,
+    ],
+  },
+  {
+    question: 'Mitä kurssin jälkeen tapahtuu?',
+    answer: [
+      `Kaikki siirtyvät automaattisesti jatkoryhmään. Erillistä ilmoittautumista ei tarvita: harjoitusajat ovat täsmälleen samat, ja kurssimaksuun sisältyvä kausimaksu kattaa treenit ${s.continuesUntil}.`,
+    ],
+  },
+  {
+    question: 'Mitä kurssi maksaa kaikkiaan?',
+    answer: [
+      `Minijunioreiden kurssi maksaa ${mini} €, nuorten ${youth} € ja aikuisten ${adults} €. Lisäksi laskutetaan Tapanilan Erä ry:n vuoden ${season.membershipFeeYear} jäsenmaksu ${season.membershipFee} €. Aikuisten kurssimaksun voi maksaa myös liikuntaseteleillä tai -kortilla.`,
+    ],
+  },
+  {
+    question: 'Pitääkö kilpailla?',
+    answer: [
+      `Ei tarvitse. Moni miekkailee pelkästään treenaten. Kilpailuihin voi halutessaan lähteä jo kurssin jälkeen, eikä Erällä aseteta kenellekään tulostavoitteita. ${link(path('competing', 'fi'), 'Lisää kilpailemisesta')}.`,
+    ],
+  },
+  {
+    question: 'Mikä on säilä?',
+    answer: [
+      'Säilä on yksi miekkailun kolmesta aseesta, ja Erällä miekkaillaan vain säilällä. Säilässä osuman voi tehdä sekä lyönnillä että pistolla, ja osuma-alue on koko yläruumis vyötäröstä ylöspäin. Laji on nopea, ja ottelut kestävät vain muutamia minuutteja.',
+    ],
+  },
+  {
+    question: 'Kurssi on jo alkanut. Voiko vielä tulla mukaan?',
+    answer: [`Kysy vapaita paikkoja: ${mail} tai ${club.phone} (${club.contactPerson}).`],
+  },
+];
+
+const en: Question[] = [
+  {
+    question: 'Is fencing safe?',
+    answer: [
+      'Everyone always wears a mask, protective jacket and glove, and the safety rules are covered in the very first session. Coaches supervise every session. Sabres are flexible and their tips are blunt.',
+    ],
+  },
+  {
+    question: 'Do I need my own equipment?',
+    answer: [
+      "No. Borrowing fencing equipment is included in the course price, and you can use the club's equipment for your first year. All you need is indoor sports clothes, indoor shoes and a water bottle.",
+      `After a year of fencing, you get your own equipment. ${link(path('equipment', 'en'), 'How to buy your own equipment')}.`,
+    ],
+  },
+  {
+    question: 'What happens after the course?',
+    answer: [
+      `Everyone moves straight on to the continuing group. There is nothing extra to sign up for: the training times are exactly the same, and the season fee included in the course fee covers training ${s.continuesUntil}.`,
+    ],
+  },
+  {
+    question: 'What does the course cost in total?',
+    answer: [
+      `The mini juniors' course costs ${mini} €, youth ${youth} € and adults ${adults} €. On top of that comes the Tapanilan Erä ry membership fee for ${season.membershipFeeYear}, ${season.membershipFee} €. Adults can also pay the course fee with sports vouchers or cards.`,
+    ],
+  },
+  {
+    question: 'Do I have to compete?',
+    answer: [
+      `No. Many people fence just for training. You can enter competitions right after the course if you want to, and nobody at Erä is set results targets. ${link(path('competing', 'en'), 'More about competing')}.`,
+    ],
+  },
+  {
+    question: 'What is sabre?',
+    answer: [
+      "Sabre is one of fencing's three weapons, and at Erä we only fence sabre. In sabre you can score with both cuts and thrusts, and the target is the whole upper body from the waist up. It is fast, and bouts last only a few minutes.",
+    ],
+  },
+  {
+    question: 'Is the course in English?',
+    answer: [
+      "The courses are taught in Finnish, but English speakers are welcome. Some of our members don't speak Finnish, and our coaches can explain things in English during training.",
+    ],
+  },
+  {
+    question: 'The course has already started. Can I still join?',
+    answer: [`Ask whether there are places left: ${mail} or ${club.phone} (${club.contactPerson}).`],
+  },
+];
+const questions = { fi, en }[lang];
+---
+
+<div class="faq">
+  {
+    questions.map((q) => (
+      <details>
+        <summary>{q.question}</summary>
+        <div>
+          {q.answer.map((paragraph) => (
+            <p set:html={paragraph} />
+          ))}
+        </div>
+      </details>
+    ))
+  }
+</div>

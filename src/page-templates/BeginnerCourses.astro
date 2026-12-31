@@ -1,0 +1,323 @@
+---
+import { Image } from 'astro:assets';
+import BeginnerFaq from '../components/BeginnerFaq.astro';
+import HeroCarousel from '../components/HeroCarousel.astro';
+import InstagramSection from '../components/InstagramSection.astro';
+import InterestForm from '../components/InterestForm.astro';
+import StartPath from '../components/StartPath.astro';
+import { formatDate } from '../i18n/date';
+import { anchors, type Lang } from '../i18n/routes';
+import { capitalize, ui } from '../i18n/ui';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getClub, getSeason } from '../lib/content';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const shared = ui(lang);
+const season = await getSeason();
+const club = await getClub();
+const s = season[lang];
+const open = season.registrationOpen;
+const firstStart = formatDate(season.groups[0]!.startsOn, lang);
+const secondStart = formatDate(season.groups[1]!.startsOn, lang);
+const venue = `${club.venue}, ${club.address}`;
+const mail = `<a href="mailto:${club.email}">${club.email}</a>`;
+const register = `#${anchors.register}`;
+
+// Page texts. `en` is typed after `fi`: a missing translation is a type error.
+// Texts with markup are HTML strings.
+const fi = {
+  title: 'Miekkailukurssit Helsingissä',
+  hero: {
+    eyebrowOpen: 'Ilmoittautuminen auki',
+    eyebrowClosed: 'Ilmoittautuminen kiinni',
+    heading: `${capitalize(s.nameGenitive)} alkeiskurssit`,
+    leadOpen: `Minijuniorit aloittavat <strong>${firstStart}</strong>, nuoret ja aikuiset <strong>${secondStart}</strong> Kurssille otetaan ilmoittautumisjärjestyksessä, joten nopeimmat saavat paikan.`,
+    leadClosed: `${s.nextCourse} Jätä sähköpostisi alla, niin saat tiedon ensimmäisten joukossa.`,
+    goToRegistration: 'Siirry ilmoittautumiseen',
+    notifyMe: 'Ilmoita minulle',
+    facts: [venue],
+  },
+  course: {
+    training: 'Harjoitukset',
+    starts: 'Alkaa',
+    price: 'Hinta',
+    included: (sessions: number) => [
+      `Kurssi ja kausimaksu ${s.continuesUntil}`,
+      'Miekkailuvarusteiden laina',
+      `${sessions} ${sessions === 1 ? 'harjoitus' : 'harjoitusta'} viikossa ${s.wholeSeason}`,
+    ],
+    signUp: (group: string) => `Ilmoittaudu: ${group.toLowerCase()}`,
+    membershipFee: `Kurssimaksun lisäksi laskutetaan Tapanilan Erä ry:n vuoden ${season.membershipFeeYear} jäsenmaksu ${season.membershipFee} €.`,
+  },
+  register: {
+    eyebrow: 'Ilmoittautuminen',
+    heading: 'Näin ilmoittaudut',
+    steps: [
+      ['Valitse ryhmä lomakkeelta', 'Ilmoittautuminen tehdään seuran myClub-järjestelmässä.'],
+      ['Täytä tiedot', 'Nimi, syntymäaika, osoite, sähköposti ja puhelinnumero (alaikäisiltä myös huoltajan).'],
+      ['Tule ensimmäiseen treeniin', `${venue}. Mukaan sisäliikuntavarusteet ja juomapullo.`],
+      [
+        'Maksa lasku',
+        `Kurssimaksun ja jäsenmaksun lasku tulee ${s.invoicing}. Aikuisten maksun voi maksaa myös liikuntaseteleillä.`,
+      ],
+    ],
+    questions: `Kysyttävää? ${club.contactPerson}, ${mail}, ${club.phone}.`,
+    formMissing: 'Lomake ei näy?',
+    openInMyclub: 'Avaa ilmoittautuminen myClubissa',
+  },
+  interest: {
+    eyebrow: 'Seuraava kurssi',
+    heading: 'Haluatko tiedon, kun ilmoittautuminen aukeaa?',
+    text: `${s.nextCourse} Lähetämme yhden viestin, kun ilmoittautuminen aukeaa. Kurssit täyttyvät usein nopeasti.`,
+  },
+  path: { eyebrow: 'Kurssin jälkeen', heading: 'Ensimmäisestä treenistä otteluun' },
+  faq: { eyebrow: 'Usein kysyttyä', heading: 'Kysymyksiä kurssista' },
+  instagramHeading: 'Alkeiskursseilta',
+};
+
+const en: typeof fi = {
+  title: 'Beginner fencing courses in Helsinki',
+  hero: {
+    eyebrowOpen: 'Registration open',
+    eyebrowClosed: 'Registration closed',
+    heading: `${s.name} beginner courses`,
+    leadOpen: `Mini juniors start on <strong>${firstStart}</strong>, youth and adults on <strong>${secondStart}</strong>. Places go in order of registration, so the quickest get in.`,
+    leadClosed: `${s.nextCourse} Leave your email below and you'll be among the first to know.`,
+    goToRegistration: 'Go to registration',
+    notifyMe: 'Notify me',
+    facts: [venue, 'Taught in Finnish, English speakers welcome'],
+  },
+  course: {
+    training: 'Training',
+    starts: 'Starts',
+    price: 'Price',
+    included: (sessions: number) => [
+      `Course and season fee ${s.continuesUntil}`,
+      'Fencing equipment on loan',
+      `${sessions} ${sessions === 1 ? 'session' : 'sessions'} a week ${s.wholeSeason}`,
+    ],
+    signUp: (group: string) => `Sign up: ${group.toLowerCase()}`,
+    membershipFee: `In addition to the course fee, you will be invoiced the Tapanilan Erä ry membership fee for ${season.membershipFeeYear}, ${season.membershipFee} €.`,
+  },
+  register: {
+    eyebrow: 'Registration',
+    heading: 'How to sign up',
+    steps: [
+      [
+        'Choose a group on the form',
+        'Registration happens in the club\'s myClub system. The form is in Finnish: "Ilmoittaudu" means "sign up".',
+      ],
+      [
+        'Fill in your details',
+        "Name, date of birth, address, email and phone number (for under-18s, also a parent's or guardian's).",
+      ],
+      ['Come to your first session', `${venue}. Bring indoor sports clothes and a water bottle.`],
+      [
+        'Pay the invoice',
+        `The invoice for the course fee and membership fee arrives ${s.invoicing}. Adults can also pay with sports vouchers.`,
+      ],
+    ],
+    questions: `Questions, in English or Finnish? ${club.contactPerson}, ${mail}, ${club.phone}.`,
+    formMissing: 'Form not showing?',
+    openInMyclub: 'Open registration in myClub',
+  },
+  interest: {
+    eyebrow: 'Next course',
+    heading: 'Want to know when registration opens?',
+    text: `${s.nextCourse} We'll send you one email when registration opens. Courses often fill up quickly.`,
+  },
+  path: { eyebrow: 'After the course', heading: 'From your first session to your first bout' },
+  faq: { eyebrow: 'Frequently asked', heading: 'Questions about the course' },
+  instagramHeading: 'From the beginner courses',
+};
+
+const t = { fi, en }[lang];
+---
+
+<BaseLayout lang={lang} page="beginnerCourses" nav="beginnerCourses" title={t.title} stickyCta>
+  <section class="hero page-hero hero-carousel">
+    <div class="wrap">
+      <div class="hero-text">
+        <p class="eyebrow">
+          <span class:list={['lamp', open ? 'lamp-green' : 'lamp-red']} aria-hidden="true"></span>{
+            open ? t.hero.eyebrowOpen : t.hero.eyebrowClosed
+          }
+        </p>
+        <h1>{t.hero.heading}</h1>
+        <p class="lead" set:html={open ? t.hero.leadOpen : t.hero.leadClosed} />
+        <div class="btn-row">
+          {
+            open ? (
+              <a class="btn btn-gold" href={register} data-track="Ilmoittaudu: kurssisivun hero">
+                {t.hero.goToRegistration}
+              </a>
+            ) : (
+              <a class="btn btn-gold" href={register} data-track="Kiinnostus: kurssisivun hero">
+                {t.hero.notifyMe}
+              </a>
+            )
+          }
+        </div>
+        <ul class="facts">
+          {t.hero.facts.map((fact) => <li>{fact}</li>)}
+        </ul>
+      </div>
+    </div>
+    <HeroCarousel lang={lang} />
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      {
+        season.groups.map((group) => {
+          const g = group[lang];
+          return (
+            <article class="course" id={group.id}>
+              <div class="course-photo">
+                <Image src={group.photo} alt={g.photoAlt} width={800} />
+              </div>
+              <div class="course-body">
+                <p class="eyebrow">
+                  {g.ages} · {g.audience}
+                </p>
+                <h2>{g.name}</h2>
+                <p>{g.description}</p>
+                <dl class="course-table">
+                  <div>
+                    <dt>{t.course.training}</dt>
+                    <dd>
+                      {g.times.map((time, i) => {
+                        const [weekday, hours] = time.split(' ');
+                        return (
+                          <>
+                            {i > 0 && <br />}
+                            <span class="weekday">{weekday}</span>{hours}
+                          </>
+                        );
+                      })}
+                    </dd>
+                  </div>
+                  <div>
+                    <dt>{t.course.starts}</dt>
+                    <dd>{formatDate(group.startsOn, lang, { year: true, capitalize: true })}</dd>
+                  </div>
+                  <div>
+                    <dt>{t.course.price}</dt>
+                    <dd>
+                      {group.price} €
+                      {group.sportsVouchers && (
+                        <>
+                          <br />
+                          <span class="muted" style="font-weight:500">
+                            {shared.sportsVouchers}
+                          </span>
+                        </>
+                      )}
+                    </dd>
+                  </div>
+                </dl>
+                <ul class="checklist">
+                  {t.course.included(group.sessionsPerWeek).map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+                <div class="btn-row">
+                  {open && (
+                    <a class="btn btn-gold" href={register} data-track={`Ilmoittaudu: ${group.fi.name}`}>
+                      {t.course.signUp(g.name)}
+                    </a>
+                  )}
+                </div>
+              </div>
+            </article>
+          );
+        })
+      }
+      <p class="muted" style="margin-top:20px">{t.course.membershipFee}</p>
+    </div>
+  </section>
+
+  <section class="section register" id={anchors.register} style="padding-top:0">
+    <div class="wrap split">
+      {
+        open ? (
+          <>
+            <div style="display:grid;gap:22px">
+              <div class="section-head" style="margin:0">
+                <p class="eyebrow">{t.register.eyebrow}</p>
+                <h2>{t.register.heading}</h2>
+              </div>
+              <ol class="howto">
+                {t.register.steps.map(([title, text]) => (
+                  <li>
+                    <div>
+                      <strong>{title}</strong>
+                      {text}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+              <p class="muted" set:html={t.register.questions} />
+            </div>
+            <div class="panel">
+              <div class="myclub-embed" data-url={season.myclubEmbedUrl} />
+              <script is:inline>
+                (function(d, s, id) { var js, mjs = d.getElementsByTagName(s)[0]; if (d.getElementById(id)) return; js = d.createElement(s); js.id = id; js.async = true; js.src = "https://d2ubdm6yoox6gh.cloudfront.net/assets/myclub-embed.js"; mjs.parentNode.insertBefore(js, mjs); }(document, 'script', 'myclub-embed-js'));
+              </script>
+              <p class="note">
+                {t.register.formMissing}{' '}
+                <a href={season.myclubEmbedUrl} rel="noopener">
+                  {t.register.openInMyclub}
+                </a>
+                .
+              </p>
+            </div>
+          </>
+        ) : (
+          <>
+            <div style="display:grid;gap:16px">
+              <div class="section-head" style="margin:0">
+                <p class="eyebrow">{t.interest.eyebrow}</p>
+                <h2>{t.interest.heading}</h2>
+              </div>
+              <p class="muted">{t.interest.text}</p>
+            </div>
+            <div class="panel">
+              <InterestForm lang={lang} />
+            </div>
+          </>
+        )
+      }
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">{t.path.eyebrow}</p>
+        <h2>{t.path.heading}</h2>
+      </div>
+      <StartPath lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap split">
+      <div class="section-head">
+        <p class="eyebrow">{t.faq.eyebrow}</p>
+        <h2>{t.faq.heading}</h2>
+      </div>
+      <BeginnerFaq lang={lang} />
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="wrap">
+      <InstagramSection lang={lang} heading={t.instagramHeading} topics={['eraalkeet']} />
+    </div>
+  </section>
+</BaseLayout>
