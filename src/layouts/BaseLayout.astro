@@ -4,7 +4,6 @@ import '@fontsource-variable/archivo/wdth-italic.css';
 import '@fontsource-variable/figtree';
 import '../styles/global.css';
 import { getImage } from 'astro:assets';
-import defaultOgImage from '../assets/images/portraits/aikuinen-nainen-2.jpg';
 import Analytics from '../components/Analytics.astro';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -13,6 +12,7 @@ import { formatDate } from '../i18n/date';
 import { otherLang, path, type Lang, type NavSection, type PageKey } from '../i18n/routes';
 import { ui } from '../i18n/ui';
 import { getSeason } from '../lib/content';
+import { OG_HEIGHT, OG_WIDTH, ogAlt, ogImagePath } from '../lib/og-image';
 
 interface Props {
   lang: Lang;
@@ -21,12 +21,13 @@ interface Props {
   title: string;
   /** Defaults to the course description with the season start date. */
   description?: string;
+  /** Defaults to the share card for the language (integrations/og-image/). */
   ogImage?: ImageMetadata;
   /** Show the mobile sign-up bar. */
   stickyCta?: boolean;
 }
 
-const { lang, page, nav, title, description, ogImage = defaultOgImage, stickyCta = false } = Astro.props;
+const { lang, page, nav, title, description, ogImage, stickyCta = false } = Astro.props;
 const t = ui(lang);
 const season = await getSeason();
 const other = otherLang(lang);
@@ -37,7 +38,9 @@ const otherUrl = absolute(path(page, other));
 const start = formatDate(season.groups[0]!.startsOn, lang, { year: true });
 const metaDescription = (description ?? t.description.replace('%START%', start)).trim();
 const fullTitle = `${title} · ${t.siteName}`;
-const og = await getImage({ src: ogImage, format: 'jpg' });
+const og = ogImage
+  ? { src: (await getImage({ src: ogImage, format: 'jpg' })).src, width: ogImage.width, height: ogImage.height, alt: null }
+  : { src: ogImagePath(lang), width: OG_WIDTH, height: OG_HEIGHT, alt: ogAlt(lang) };
 ---
 
 <!doctype html>
@@ -50,6 +53,10 @@ const og = await getImage({ src: ogImage, format: 'jpg' });
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={metaDescription} />
     <meta property="og:image" content={absolute(og.src)} />
+    <meta property="og:image:width" content={String(og.width)} />
+    <meta property="og:image:height" content={String(og.height)} />
+    {og.alt && <meta property="og:image:alt" content={og.alt} />}
+    <meta name="twitter:card" content="summary_large_image" />
     <meta property="og:url" content={url} />
     <meta property="og:site_name" content={t.siteNameOg} />
     <meta property="og:locale" content={t.ogLocale} />

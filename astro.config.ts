@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import cloudflare from '@astrojs/cloudflare';
+import ogImage from './integrations/og-image';
 
 export default defineConfig({
   site: 'https://eramiekkailu.fi',
@@ -8,6 +9,8 @@ export default defineConfig({
   output: 'static',
   // Images on prerendered pages are optimized with Sharp at build time.
   adapter: cloudflare({ imageService: 'compile' }),
+  // Share cards (og:image) at /og/fi.jpg and /og/en.jpg.
+  integrations: [ogImage()],
   i18n: {
     defaultLocale: 'fi',
     locales: ['fi', 'en'],
