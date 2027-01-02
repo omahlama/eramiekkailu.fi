@@ -1,6 +1,6 @@
 /**
  * Choosing which Instagram posts a page shows. Posts get topic tags when they
- * are synced (scripts/instagram/common.mjs); pages ask for topics in priority
+ * are imported (scripts/instagram/common.mjs); pages ask for topics in priority
  * order and the grid is filled up with the newest other posts.
  */
 

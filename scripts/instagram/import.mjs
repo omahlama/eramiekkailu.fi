@@ -1,8 +1,7 @@
 #!/usr/bin/env node
 // Imports posts from an Instaloader export directory into
 // src/content/instagram/posts.json and the images into
-// src/assets/images/instagram/. An alternative to sync.mjs for when there is
-// no API token.
+// src/assets/images/instagram/. Run daily by mac/run.sh, see docs/instagram.md.
 //
 //   node scripts/instagram/import.mjs <directory> [--limit 24]
 //
@@ -10,7 +9,7 @@
 // team-event posts so that those pages have photos of their own.
 // Requires the xz command. Images are downscaled with ImageMagick or macOS sips.
 
-import { mkdir, readdir, rm, readFile, copyFile } from "node:fs/promises";
+import { access, mkdir, readdir, rm, readFile, copyFile } from "node:fs/promises";
 import { execFileSync } from "node:child_process";
 import path from "node:path";
 import { IMG_DIR, altFrom, imageRef, tagsFor, writePosts } from "./common.mjs";
@@ -66,6 +65,8 @@ await mkdir(IMG_DIR, { recursive: true });
 const resizer = which("magick") ? "magick" : which("convert") ? "convert" : which("sips") ? "sips" : null;
 for (const p of chosen) {
   const dest = path.join(IMG_DIR, path.basename(p.image));
+  // Encoding again could change the bytes and show up as a change every day.
+  if (await exists(dest)) continue;
   if (resizer === "sips") {
     execFileSync("sips", ["-s", "format", "jpeg", "-s", "formatOptions", "72", "-Z", "800", p.source, "--out", dest], { stdio: "ignore" });
   } else if (resizer) {
@@ -82,6 +83,8 @@ const posts = chosen.map(({ source, ...p }) => p);
 await writePosts(posts);
 const count = (t) => posts.filter((p) => p.tags.includes(t)).length;
 console.log(`Saved ${posts.length} posts (beginners ${count("eraalkeet")}, team events ${count("erayritys")}, training ${count("eratreenit")}).`);
+
+async function exists(p) { try { await access(p); return true; } catch { return false; } }
 
 function which(cmd) {
   try { execFileSync("which", [cmd], { stdio: "ignore" }); return true; } catch { return false; }

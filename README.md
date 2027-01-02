@@ -128,8 +128,9 @@ other branches get preview deployments. The Worker (name, bindings) is described
 in `cloudflare.config.ts`; `npm run deploy` (`cf deploy`) builds and deploys
 from a local machine.
 
-GitHub Actions runs the checks on pull requests (`.github/workflows/ci.yml`)
-and the daily Instagram sync (`.github/workflows/instagram-sync.yml`).
+GitHub Actions runs the checks on pull requests (`.github/workflows/ci.yml`).
+New Instagram posts are pushed to `main` by a daily job on a Mac, see
+[docs/instagram.md](docs/instagram.md).
 
 ## Licence
 

@@ -1,4 +1,4 @@
-// Shared by sync.mjs (Instagram API) and import.mjs (Instaloader export).
+// Topics, texts and file locations for the Instagram import (import.mjs).
 
 import { writeFile } from "node:fs/promises";
 import path from "node:path";

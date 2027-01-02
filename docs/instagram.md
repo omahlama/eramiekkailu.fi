@@ -1,11 +1,20 @@
 # Instagram posts on the site
 
-The site shows the club's Instagram posts without a third-party widget. A
-GitHub Action (`.github/workflows/instagram-sync.yml`) fetches the posts once a
-day from the official Instagram API, saves the images to
-`src/assets/images/instagram/` and the post data to
-`src/content/instagram/posts.json` (generated; do not edit by hand). The new
-commit triggers a deploy.
+The site shows the club's Instagram posts without a third-party widget. A daily
+job on a Mac (`scripts/instagram/mac/run.sh`):
+
+1. updates an [Instaloader](https://instaloader.github.io) archive of
+   @tapanilanerafencing, downloading only posts it does not have yet
+2. imports the archive with `scripts/instagram/import.mjs`, which saves images
+   to `src/assets/images/instagram/` and post data to
+   `src/content/instagram/posts.json` (generated; do not edit by hand)
+3. commits and pushes to `main` if something changed, which triggers a deploy.
+
+It runs on a Mac because Instagram often blocks anonymous requests from cloud
+servers such as GitHub Actions and Cloudflare Workers.
+
+The import takes the 24 newest posts and, when needed, older beginner-course and
+team-event posts (at most 3 years old).
 
 ## Topics route posts to pages
 
@@ -28,46 +37,50 @@ keyword. The selection logic is `selectPosts` in `src/lib/instagram.ts`.
 
 Add the post's id (the last part of `instagram.com/p/<id>/`) to
 `src/content/instagram/hidden.yaml`. It stays hidden when posts are fetched again.
+A post deleted on Instagram stays in the archive, so hide it the same way.
 
-## Importing from an Instaloader export
+## The daily job
 
-Without an API token, posts can be imported from a directory downloaded with
-Instaloader:
-
-```sh
-node scripts/instagram/import.mjs ~/code/personal/instagram-pictures/tapanilanerafencing
-```
-
-The import takes the 24 newest posts and, when needed, older beginner-course and
-team-event posts (at most 3 years old). Once the API sync runs, it replaces the
-imported posts.
-
-## One-time setup
-
-Meta changes its developer portal often, so check the steps against the current
-guide: <https://developers.facebook.com/docs/instagram-platform/instagram-api-with-instagram-login>.
-The old Instagram Basic Display API was shut down in December 2024 and cannot be used.
-
-1. Make @tapanilanerafencing a **professional account** (Business or Creator):
-   Instagram app → Settings → Account type and tools.
-2. Create an app at <https://developers.facebook.com/apps> (type Business) and
-   add the **Instagram** product → *API setup with Instagram login*.
-3. Add the club's Instagram account as a tester of the app (Roles → Instagram
-   testers) and accept the invitation in Instagram. Reading your own posts does
-   not require Meta's app review.
-4. In the app settings, generate a **long-lived access token** for the account
-   (permission `instagram_business_basic`).
-5. In the GitHub repository settings (Settings → Secrets and variables → Actions) add:
-   - `IG_ACCESS_TOKEN`: the token from the previous step
-   - `GH_PAT`: a fine-grained personal access token for this repository with
-     *Secrets: Read and write*. The Action uses it to refresh the Instagram
-     token monthly so that it does not expire after 60 days.
-6. On the Actions tab run **Instagram sync → Run workflow** and check that
-   `src/content/instagram/posts.json` was updated.
-
-## Running locally
+Install it from a checkout of this repository, once the scripts are on `main`:
 
 ```sh
-IG_ACCESS_TOKEN=... npm run instagram:sync
-npm run dev
+brew install instaloader xz
+scripts/instagram/mac/install.sh [archive-directory]
 ```
+
+The archive directory is the one Instaloader is run in, by default
+`~/code/personal/instagram-pictures`. It must already contain a
+`tapanilanerafencing` directory; create it with `instaloader tapanilanerafencing`.
+
+The job runs daily at 9:00, or when the Mac next wakes up. If the Mac was
+switched off, the next run catches up. It works in its own clone in
+`~/Library/Application Support/eramiekkailu-instagram/`, which is reset on every
+run, and pushes with your SSH key.
+
+```sh
+launchctl kickstart gui/$UID/fi.eramiekkailu.instagram   # run now
+tail -50 ~/Library/Logs/eramiekkailu-instagram.log       # see what happened
+scripts/instagram/mac/install.sh --uninstall             # remove (keeps the archive)
+```
+
+Run `install.sh` again if `node` moves, e.g. after removing an nvm version.
+
+## When it fails
+
+A failed run shows a macOS notification. The site keeps its current posts. Check
+the log:
+
+- **Instaloader errors:** Instagram has probably changed something or is limiting
+  requests. Run `brew upgrade instaloader`, then try again later.
+- **Git errors:** check that `git push` works with your SSH key.
+
+To import without the job, run
+`npm run instagram:import -- ~/code/personal/instagram-pictures/tapanilanerafencing`
+and commit the result.
+
+## The official API
+
+Anonymous downloading is unofficial and can stop working. Meta's official API is
+sturdier but requires @tapanilanerafencing to be a professional account. If it
+becomes one, an earlier API version of the import is in git history
+(`scripts/instagram/sync.mjs`, removed in January 2027).
