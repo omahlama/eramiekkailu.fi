@@ -13,7 +13,6 @@
     "check": "astro check",
     "test": "vitest run",
     "deploy": "cf deploy",
-    "instagram:sync": "node scripts/instagram/sync.mjs",
     "instagram:import": "node scripts/instagram/import.mjs"
   },
   "dependencies": {

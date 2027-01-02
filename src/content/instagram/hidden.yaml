@@ -1,4 +1,4 @@
 # Instagram posts that are not shown on the site. id is the last part of the
-# post address: instagram.com/p/<id>/. Survives syncs.
+# post address: instagram.com/p/<id>/. Survives new imports.
 - id: DgXPQ2nt4v0
   reason: Tempo-areenan tapahtumaviikonloppu, ei miekkailua kuvassa
